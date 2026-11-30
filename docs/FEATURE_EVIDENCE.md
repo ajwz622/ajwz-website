@@ -4,7 +4,7 @@ Every product claim in the portfolio, deck and video must map to a row here.
 Status values: **Implemented + verified (mock)** = code exists and was exercised by automated tests and/or the real UI with mock services;
 **Implemented, not live-verified** = code exists but has not run against the real external service; **Not implemented**.
 
-App commit at capture time: see `portfolio/media-src/manifest.json` (`app_commit`). Screens: `portfolio/public/media/screens/`.
+App commit at capture time: see `media-src/manifest.json` (`app_commit`). Screens: `public/media/screens/`.
 
 | Capability | Status | How verified | Evidence for the portfolio |
 |---|---|---|---|

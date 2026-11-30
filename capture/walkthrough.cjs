@@ -9,17 +9,21 @@
  * live text (no audio); Jira / Confluence / email = MOCK systems inside the app.
  *
  * Output: high-quality frames via Chrome screencast → ffmpeg H.264, plus chapter/step markers (seconds).
- * Usage (repo root, after `npm run build`): node portfolio/capture/walkthrough.cjs
+ * Usage (repo root, after `npm run build`): APP_DIR=../ai-meeting-delivery-assistant node capture/walkthrough.cjs
  */
 const { chromium } = require("playwright");
 const { spawn, execSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const ROOT = path.resolve(__dirname, "../..");
-const WORK = path.join(ROOT, "var/walkthrough");
+// The app lives in its own repository. Point APP_DIR at a checkout of ajwz622/ai-meeting-delivery-assistant
+// (default: a sibling folder next to this repository). Run `npm run build` there first.
+const SITE = path.resolve(__dirname, "..");
+const ROOT = path.resolve(process.env.APP_DIR || path.join(SITE, "../ai-meeting-delivery-assistant"));
+if (!fs.existsSync(path.join(ROOT, "server/index.ts"))) throw new Error(`App checkout not found at ${ROOT}; set APP_DIR`);
+const WORK = path.join(SITE, "var/walkthrough");
 const FRAMES = path.join(WORK, "frames");
-const OUT_DIR = path.join(ROOT, "portfolio/media-src/recordings");
+const OUT_DIR = path.join(SITE, "media-src/recordings");
 const PORT = 8898;
 const BASE = `http://127.0.0.1:${PORT}`;
 const VIEW = { width: 1600, height: 1000 };

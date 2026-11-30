@@ -4,20 +4,24 @@
  * - Starts the app (production build) on a fresh, throw-away database seeded only with
  *   SYNTHETIC demo data. All external services run in MOCK mode (no credentials are used).
  * - Drives the normal user interface with Playwright (no DOM manipulation of results).
- * - Writes PNG screenshots (2x) to portfolio/public/media/screens, WebM recordings to
- *   portfolio/media-src/recordings, and a manifest with what each asset shows.
+ * - Writes PNG screenshots (2x) to public/media/screens, WebM recordings to
+ *   media-src/recordings, and a manifest with what each asset shows.
  *
- * Usage (from repo root, after `npm run build`):  node portfolio/capture/capture.cjs
+ * Usage (from repo root, after `npm run build`):  APP_DIR=../ai-meeting-delivery-assistant node capture/capture.cjs
  */
 const { chromium } = require("playwright");
 const { spawn, execSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const ROOT = path.resolve(__dirname, "../..");
-const OUT = path.join(ROOT, "portfolio/public/media/screens");
-const REC = path.join(ROOT, "portfolio/media-src/recordings");
-const DATA = path.join(ROOT, "var/capture-db");
+// The app lives in its own repository. Point APP_DIR at a checkout of ajwz622/ai-meeting-delivery-assistant
+// (default: a sibling folder next to this repository). Run `npm run build` there first.
+const SITE = path.resolve(__dirname, "..");
+const ROOT = path.resolve(process.env.APP_DIR || path.join(SITE, "../ai-meeting-delivery-assistant"));
+if (!fs.existsSync(path.join(ROOT, "server/index.ts"))) throw new Error(`App checkout not found at ${ROOT}; set APP_DIR`);
+const OUT = path.join(SITE, "public/media/screens");
+const REC = path.join(SITE, "media-src/recordings");
+const DATA = path.join(SITE, "var/capture-db");
 const PORT = 8899;
 const BASE = `http://127.0.0.1:${PORT}`;
 const VIEW = { width: 1600, height: 1000 };
@@ -233,7 +237,7 @@ async function main() {
   } finally {
     try { process.kill(-server.pid, "SIGTERM"); } catch {}
   }
-  fs.writeFileSync(path.join(ROOT, "portfolio/media-src/manifest.json"), JSON.stringify({ captured_at: new Date().toISOString(), app_commit: commit, viewport: VIEW, notes: "All screens are from the running application with synthetic demo data; Jira, Confluence, email and AI run in clearly labelled MOCK mode.", assets: manifest }, null, 2));
+  fs.writeFileSync(path.join(SITE, "media-src/manifest.json"), JSON.stringify({ captured_at: new Date().toISOString(), app_commit: commit, viewport: VIEW, notes: "All screens are from the running application with synthetic demo data; Jira, Confluence, email and AI run in clearly labelled MOCK mode.", assets: manifest }, null, 2));
   console.log(`done: ${manifest.length} assets`);
 }
 main().catch((e) => {

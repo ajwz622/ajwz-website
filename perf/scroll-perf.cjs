@@ -4,7 +4,7 @@
  * - Smoothly scrolls the whole page with real wheel events, then idles on the animated slide.
  * - Records: rAF frame intervals (dropped frames), long tasks (>50 ms), and a Chrome trace
  *   from which we sum Layout / Paint / Composite / style recalc time.
- * Usage: node portfolio/perf/scroll-perf.cjs <url> <label> [throttle]
+ * Usage: node perf/scroll-perf.cjs <url> <label> [throttle]
  */
 const { chromium } = require("playwright");
 const fs = require("node:fs");

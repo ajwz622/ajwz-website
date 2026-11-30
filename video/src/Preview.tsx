@@ -5,7 +5,7 @@ import { PREVIEW_SCENES, type Scene } from "./scenes";
 
 /**
  * Home preview: "meeting start → bilingual transcript → live summary".
- * Every pixel inside the window is the real app, recorded by portfolio/capture/walkthrough.cjs.
+ * Every pixel inside the window is the real app, recorded by capture/walkthrough.cjs.
  * Only time is changed (speed labels are shown on screen) and the camera zooms.
  */
 export const INTRO_S = 2.6;

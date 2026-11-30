@@ -1,0 +1,14 @@
+{
+  "name": "ajwz-website",
+  "private": true,
+  "description": "Zhen Jia's portfolio website, deck and videos, built around the AI Meeting & Delivery Assistant (separate repository).",
+  "scripts": {
+    "capture": "node capture/capture.cjs",
+    "walkthrough": "node capture/walkthrough.cjs",
+    "previews": "node previews/build.cjs",
+    "perf": "node perf/scroll-perf.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

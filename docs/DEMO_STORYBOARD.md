@@ -3,12 +3,12 @@
 One continuous walkthrough of the **real app**. It is recorded by a script, so anyone can run it again and get the same result:
 
 ```bash
-npm run build && node portfolio/capture/walkthrough.cjs
+(cd ../ai-meeting-delivery-assistant && npm run build) && node capture/walkthrough.cjs
 ```
 
 The script writes two files:
 
-- `portfolio/media-src/recordings/walkthrough-full.mp4` — the video. It is git-ignored and regenerated each run.
+- `media-src/recordings/walkthrough-full.mp4` — the video. It is git-ignored and regenerated each run.
 - `walkthrough-markers.json` — the chapter markers, the modes used and the app commit.
 
 Every video, preview and deck slide that shows the product is cut from this recording. Only two things are ever added on top: time changes (always labelled on screen) and camera zooms.
@@ -63,7 +63,7 @@ Nothing is reordered. No result is shown before the action that produces it.
 
 ## Three viewing levels
 
-1. **Home preview (~24 s, loops)**: meeting start → bilingual transcript → live summary. These are chapters 1–2 with chapter captions and speed chips. Source: `portfolio/video/src/Preview.tsx`, composition `HomePreview`.
+1. **Home preview (~24 s, loops)**: meeting start → bilingual transcript → live summary. These are chapters 1–2 with chapter captions and speed chips. Source: `video/src/Preview.tsx`, composition `HomePreview`.
 2. **Full walkthrough (3–5 min)**: all nine chapters, with chapter navigation, play/pause, progress, replay and fullscreen. EN subtitles are burned in or shipped as WebVTT, plus a ZH `.vtt`.
 3. **Deck (~16 slides)**: uses stills and short loops from the same recording.
 

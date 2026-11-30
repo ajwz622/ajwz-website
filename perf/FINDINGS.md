@@ -1,6 +1,6 @@
 # Scroll performance findings (previews v1)
 
-Method: `node portfolio/perf/scroll-perf.cjs <url> <label> 4` — headless Chromium (Playwright), viewport 1440×900,
+Method: `node perf/scroll-perf.cjs <url> <label> 4` — headless Chromium (Playwright), viewport 1440×900,
 **CPU throttled 4×**, page scrolled top→bottom with real wheel events (120 px / 16 ms), then 3 s idle on the slide.
 Metrics: rAF frame intervals (fps, p95, frames >33/50 ms), Long Tasks API, Chrome trace sums.
 Headless Chromium rasterises in software, so absolute numbers are pessimistic; the *relative* effect of each change is what matters.

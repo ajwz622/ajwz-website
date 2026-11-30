@@ -1,6 +1,6 @@
 // Renders a Remotion composition from the real walkthrough recording.
 // Usage: node render.mjs <compositionId> [--still=<frame>]
-// Inputs: ../media-src/recordings/walkthrough-full.mp4 + walkthrough-markers.json (from portfolio/capture/walkthrough.cjs)
+// Inputs: ../media-src/recordings/walkthrough-full.mp4 + walkthrough-markers.json (from capture/walkthrough.cjs)
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
