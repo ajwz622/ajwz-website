@@ -6,6 +6,7 @@
     "capture": "node capture/capture.cjs",
     "walkthrough": "node capture/walkthrough.cjs",
     "previews": "node previews/build.cjs",
+    "site": "node scripts/build-site.cjs",
     "perf": "node perf/scroll-perf.cjs"
   },
   "devDependencies": {

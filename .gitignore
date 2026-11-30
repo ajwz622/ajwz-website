@@ -9,3 +9,4 @@ video/src/walkthrough-markers.json
 video/out/
 # perf traces are large; the summarised JSON results are kept
 perf/results/*.trace.json
+_site/

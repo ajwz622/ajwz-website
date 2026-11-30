@@ -65,3 +65,15 @@ node previews/build.cjs
 ## History
 
 Before this repository existed, these files lived in `portfolio/` inside the app repository. They were moved with `git subtree split`, so the earlier commits are kept.
+
+## Deployment
+
+Every push to `main` triggers `.github/workflows/pages.yml`. The workflow runs `node scripts/build-site.cjs`, which builds `_site/`, and deploys it to GitHub Pages at **https://ajwz.com.au**.
+
+The home page is `previews/src/pearl-rose-v2.html`, and its media come from `previews/media/`.
+
+To preview the build locally:
+
+```bash
+node scripts/build-site.cjs && npx serve _site
+```
