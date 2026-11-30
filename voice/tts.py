@@ -38,12 +38,19 @@ def zh_phonemes(text):
             out.append(r[0] if isinstance(r, tuple) else r)
     return "".join(out)
 
+def voice_of(spec):
+    """'af_heart' or a blend like 'af_heart:0.6+af_nova:0.4' (weighted average of style vectors)."""
+    if "+" not in spec:
+        return spec
+    parts = [p.split(":") for p in spec.split("+")]
+    return sum(k.get_voice_style(n) * float(w) for n, w in parts)
+
 def main(lines_path, out_dir):
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     timings = {}
     for line in json.loads(pathlib.Path(lines_path).read_text()):
         ph = zh_phonemes(line["text"]) if line["lang"] == "zh" else en_phonemes(line["text"])
-        audio, sr = k.create(ph, voice=line["voice"], speed=line.get("speed", 1.0), lang="en-us" if line["lang"] == "en" else "zh", is_phonemes=True)
+        audio, sr = k.create(ph, voice=voice_of(line["voice"]), speed=line.get("speed", 1.0), lang="en-us" if line["lang"] == "en" else "zh", is_phonemes=True)
         pad = np.zeros(int(sr * line.get("pause_after", 0.35)), dtype=audio.dtype)
         audio = np.concatenate([audio, pad])
         sf.write(out / f"{line['id']}.wav", audio, sr)

@@ -1,0 +1,74 @@
+{
+ "model": "whisper-medium (openai-whisper 20250625, MIT)",
+ "hardware": "4 vCPU x86_64, no GPU, PyTorch 2.15 CPU",
+ "audio_seconds": 56,
+ "transcribe_seconds": 105,
+ "segments": [
+  {
+   "ref": "S001",
+   "start_ms": 330,
+   "language": "en",
+   "text": "Thanks for joining."
+  },
+  {
+   "ref": "S002",
+   "start_ms": 1860,
+   "language": "en",
+   "text": "First topic, refund rules for points redemption orders."
+  },
+  {
+   "ref": "S003",
+   "start_ms": 5670,
+   "language": "en",
+   "text": "The existing ticket is LOY 101."
+  },
+  {
+   "ref": "S004",
+   "start_ms": 9060,
+   "language": "zh",
+   "text": "LOY 101现在只覆盖 full cancellation, partial refund 还没有做。"
+  },
+  {
+   "ref": "S005",
+   "start_ms": 16020,
+   "language": "en",
+   "text": "Decision if a redemption order is cancelled before shipment."
+  },
+  {
+   "ref": "S006",
+   "start_ms": 19830,
+   "language": "en",
+   "text": "We refund 100% of the redeemed points to the original account."
+  },
+  {
+   "ref": "S007",
+   "start_ms": 27030,
+   "language": "en",
+   "text": "I propose we also refund the cash portion of points-plus-cash orders within 7 days."
+  },
+  {
+   "ref": "S008",
+   "start_ms": 35040,
+   "language": "en",
+   "text": "Let's keep that as a proposal for now."
+  },
+  {
+   "ref": "S009",
+   "start_ms": 37560,
+   "language": "en",
+   "text": "Finance needs to check the settlement impact first."
+  },
+  {
+   "ref": "S010",
+   "start_ms": 43020,
+   "language": "zh",
+   "text": "我建议客服,可以直接手动退积分不用走审批。"
+  },
+  {
+   "ref": "S011",
+   "start_ms": 50070,
+   "language": "zh",
+   "text": "这个不行没有审批的手动,退积分有合规风险这个方案我们否决。"
+  }
+ ]
+}

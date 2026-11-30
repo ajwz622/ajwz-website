@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zhen Jia · Technical Project Manager</title>
+<meta name="description" content="Zhen Jia, Technical Project Manager with hands-on AI capability. Turns complex business needs into coordinated delivery, and uses AI to build practical tools that support it." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+/* Career life-tree prototype. Performance rules: no filter/backdrop-filter/blend; static gradients;
+   one transform transition on the scene per step change; IntersectionObserver instead of scroll handlers;
+   audio only after a user gesture; reduced motion respected. */
+:root {
+  --pearl: #fbf7f5; --paper: #fff; --mist: #f4e4e9; --rose: #e5a1b5; --rose-soft: #f3cdd8;
+  --berry: #a8325e; --berry-deep: #5a1d39; --ink: #33232c; --muted: #75606b; --line: rgba(90, 29, 57, .14);
+  --leaf: #7fa27a; --leaf-deep: #4f7a5a; --sky: #cfe3ef; --sky-deep: #9cc3dc; --gold: #e8b65c; --bark: #8a6a58;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Instrument Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--pearl); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--berry); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--berry); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; z-index: 50; }
+.skip:focus { left: 8px; }
+
+/* Top navigation: direct path */
+header.nav { position: sticky; top: 0; z-index: 30; background: rgba(251, 247, 245, .97); border-bottom: 1px solid var(--line); }
+.nav-in { display: flex; align-items: center; gap: 16px; height: 60px; width: min(1240px, 100% - 32px); margin: 0 auto; }
+.brand { font-weight: 600; text-decoration: none; color: var(--berry-deep); white-space: nowrap; }
+.brand small { color: var(--muted); font-weight: 500; margin-left: 6px; }
+.nav-links { display: flex; gap: 2px; margin-left: auto; }
+.nav-links a { text-decoration: none; color: var(--muted); padding: 7px 11px; border-radius: 999px; font-size: 14px; transition: background .2s, color .2s; }
+.nav-links a:hover, .nav-links a[aria-current="true"] { background: var(--mist); color: var(--berry-deep); }
+.seg { display: flex; padding: 3px; border-radius: 999px; background: var(--mist); }
+.seg button { border: 0; background: transparent; padding: 4px 11px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--berry-deep); box-shadow: 0 1px 3px rgba(90, 29, 57, .15); }
+@media (max-width: 900px) { .nav-links { display: none; } .seg { margin-left: auto; } }
+
+/* Layout: painted scene (sticky) + content column */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); width: min(1240px, 100% - 32px); margin: 0 auto; gap: 40px; }
+.scene { position: sticky; top: 76px; height: calc(100vh - 92px); min-height: 520px; border-radius: 28px; overflow: hidden; margin: 16px 0; box-shadow: 0 30px 60px -40px rgba(90, 29, 57, .5), 0 0 0 1px var(--line); }
+.scene { background: linear-gradient(180deg, #bcd8ea 0%, #dcebf2 42%, #f7ece6 100%); }
+#garden { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fallback { position: absolute; inset: 0; display: grid; place-items: end center; padding: 60px; color: var(--muted); background: radial-gradient(60% 40% at 50% 70%, #b9d3a6, transparent 70%); }
+.stage-chip { position: absolute; left: 16px; top: 14px; background: rgba(255,255,255,.92); border-radius: 999px; padding: 6px 14px; font-weight: 600; color: var(--berry-deep); font-size: 14px; box-shadow: 0 6px 16px -10px rgba(90,29,57,.6); }
+.scene-cap button { border: 0; background: rgba(255,255,255,.85); padding: 4px 10px; border-radius: 999px; font-size: 12px; color: var(--muted); }
+.sky-unused { position: absolute; inset: 0; background:
+  radial-gradient(60% 40% at 78% 12%, rgba(255, 240, 210, .95), rgba(255, 240, 210, 0) 70%),
+  radial-gradient(70% 50% at 20% 0%, rgba(243, 205, 216, .7), rgba(243, 205, 216, 0) 70%),
+  linear-gradient(180deg, #bcd8ea 0%, #dcebf2 38%, #f7ece6 70%, #f3e3dc 100%); }
+.cam { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1 / 3; transition: transform 1.1s var(--ease); will-change: transform; }
+.cam svg { width: 100%; height: 100%; display: block; }
+.node { cursor: pointer; }
+.node circle.halo { fill: var(--gold); opacity: 0; transition: opacity .5s var(--ease); }
+.node.on circle.halo { opacity: .35; }
+.node circle.dot { fill: #fffaf2; stroke: var(--berry); stroke-width: 3; transition: fill .3s; }
+.node.on circle.dot, .node:hover circle.dot { fill: var(--gold); }
+.node text { font: 600 22px var(--sans); fill: var(--berry-deep); paint-order: stroke; stroke: rgba(255, 250, 244, .9); stroke-width: 6px; }
+.node text.sub { font: 500 17px var(--sans); fill: var(--muted); }
+.scene-cap { position: absolute; left: 16px; bottom: 14px; right: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+.scene-cap span { background: rgba(255, 255, 255, .85); padding: 4px 10px; border-radius: 999px; }
+
+.content { padding: 24px 0 120px; }
+section.ch { min-height: 78vh; padding: 40px 0; display: flex; flex-direction: column; justify-content: center; }
+section.ch.short { min-height: 0; }
+.eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--berry); }
+h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -.02em; margin: 12px 0 14px; color: var(--berry-deep); font-weight: 600; }
+.h-sub { display: block; font-size: .52em; color: var(--ink); letter-spacing: -.01em; margin-top: 6px; }
+.tagline { font-size: 22px; margin: 0 0 12px; color: var(--berry-deep); font-weight: 500; }
+.tagline em { font-family: var(--serif); font-style: italic; color: var(--leaf-deep); font-weight: 400; font-size: 1.12em; }
+.star { display: grid; gap: 4px; font-size: 14.5px; }
+.star b { color: var(--leaf-deep); font-weight: 600; margin-right: 6px; }
+h1 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: 0; color: var(--leaf-deep); }
+h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.12; letter-spacing: -.01em; margin: 8px 0 10px; color: var(--berry-deep); font-weight: 600; }
+.lede { font-size: 18.5px; color: var(--muted); max-width: 52ch; margin: 0; }
+.role { display: grid; gap: 2px; margin: 18px 0 12px; }
+.role b { font-size: 18px; color: var(--ink); }
+.role span { color: var(--muted); font-size: 14.5px; }
+.when { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--leaf-deep); background: #edf4ea; border-radius: 999px; padding: 3px 10px; display: inline-block; }
+ul.facts { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+ul.facts li { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 12px 40px; position: relative; font-size: 15.5px; }
+ul.facts li::before { content: ""; position: absolute; left: 15px; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 4px #e5efe2; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tag { font-size: 12.5px; font-weight: 500; border-radius: 999px; padding: 4px 10px; background: var(--mist); color: var(--berry-deep); }
+.tag.g { background: #e7f0e4; color: var(--leaf-deep); }
+.tag.s { background: #e3eef5; color: #2f5f7d; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: #fff; padding: 11px 18px; border-radius: 999px; font-weight: 500; text-decoration: none; color: var(--ink); transition: transform .18s var(--ease), box-shadow .18s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -14px rgba(90, 29, 57, .7); }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--berry); border-color: var(--berry); color: #fff; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.card h3 { margin: 0 0 4px; font-size: 16.5px; color: var(--berry-deep); }
+.card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.case { background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; margin-top: 14px; }
+.case video { width: 100%; display: block; aspect-ratio: 16/10; background: var(--mist); }
+.case .in { padding: 16px; }
+.proof { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14.5px; margin-top: 10px; }
+.proof b { color: var(--leaf-deep); font-weight: 600; }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.contact a.big { font-size: 20px; font-weight: 600; text-decoration: none; }
+footer { width: min(1240px, 100% - 32px); margin: 0 auto; padding: 32px 0 120px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer .sig { font-family: var(--serif); font-size: 26px; color: var(--berry-deep); }
+
+/* Guide: fixed bottom-left over the scene column, never over the content column on desktop */
+.guide { position: fixed; z-index: 40; left: max(16px, calc((100vw - 1240px) / 2 + 16px)); bottom: 16px; width: min(420px, calc(50vw - 48px)); display: flex; gap: 12px; align-items: flex-end; transition: opacity .3s, transform .3s var(--ease); }
+.guide.hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.avatar { flex: none; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fbe9e0 0 34%, transparent 35%), radial-gradient(circle at 50% 30%, #2b2024 0 47%, transparent 48%), linear-gradient(180deg, #f6e6df, #f3d6dd); border: 3px solid #fff; box-shadow: 0 10px 24px -12px rgba(90, 29, 57, .6); position: relative; transition: transform .4s var(--ease); }
+.avatar::after { content: "Guide art pending"; position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); font-size: 9.5px; white-space: nowrap; color: var(--muted); }
+.guide.talking .avatar { animation: bob 1.4s var(--ease) infinite; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+.bubble { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 12px 14px 10px; box-shadow: 0 16px 34px -22px rgba(90, 29, 57, .7); }
+.bubble p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; }
+.gbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gbar button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12.5px; transition: background .15s; }
+.gbar button:hover { background: var(--mist); }
+.gbar button.primary { background: var(--berry); color: #fff; border-color: var(--berry); }
+.gbar .syn { margin-left: auto; font-size: 11px; color: var(--muted); }
+.reopen { position: fixed; z-index: 40; left: 16px; bottom: 16px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13px; box-shadow: 0 8px 20px -14px rgba(90, 29, 57, .7); }
+.reopen[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .scene { top: 64px; height: 34vh; min-height: 220px; margin: 10px 0 0; border-radius: 20px; z-index: 5; }
+  .node text { font-size: 30px; } .node text.sub { font-size: 24px; }
+  section.ch { min-height: 0; padding: 36px 0; }
+  .guide { left: 12px; right: 12px; width: auto; bottom: 12px; }
+  .content { padding-bottom: 160px; }
+  .guide.min .bubble p, .guide.min .gbar button:not(.keep) { display: none; }
+  .avatar { width: 56px; height: 56px; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Zhen Jia <small data-i18n="nav.role">Technical Project Manager</small></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#experience" data-i18n="nav.exp">Experience</a>
+      <a href="#how" data-i18n="nav.how">How I work</a>
+      <a href="#ai" data-i18n="nav.proj">Projects</a>
+      <a href="#certs" data-i18n="nav.certs">Certifications</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <aside class="scene" aria-hidden="true">
+    <canvas id="garden"></canvas>
+    <div class="fallback" id="fallback" hidden>Career garden · static view</div>
+    <div class="stage-chip" id="stageChip">Welcome</div>
+    <div class="scene-cap"><span data-i18n="scene.cap">Career tree · real dates · real-time 3D</span><button type="button" id="lite" data-i18n="scene.lite">Lite mode</button></div>
+  </aside>
+
+  <main class="content" id="content">
+    <section class="ch" data-step="hero" id="hero">
+      <div class="eyebrow" data-i18n="hero.eyebrow">Sydney, Australia · English &amp; 中文 · ESTJ</div>
+      <h1 data-i18n-html="hero.h">Zhen Jia <span class="h-sub">Technical Project Manager</span></h1>
+      <p class="tagline" data-i18n-html="hero.tag">Structured thinking. Clear communication. <em>AI-enabled delivery.</em></p>
+      <p class="lede" data-i18n="hero.lede">I turn complex business needs into coordinated delivery, and use AI to build practical tools that support the process.</p>
+      <div class="cta">
+        <button class="btn primary" type="button" id="startTour" data-i18n="hero.tour">Take the guided tour</button>
+        <a class="btn" href="#experience" data-i18n="hero.jump">Jump to experience</a>
+        <a class="btn" href="#contact" data-i18n="hero.contact">Contact</a>
+      </div>
+      <div class="tags">
+        <span class="tag" data-i18n="t.delivery">Technical delivery</span><span class="tag" data-i18n="t.ba">Business analysis</span><span class="tag" data-i18n="t.coord">Cross-functional coordination</span><span class="tag g" data-i18n="t.jira">Jira workflow design</span><span class="tag s" data-i18n="t.ai">AI-assisted building</span>
+      </div>
+    </section>
+
+    <section class="ch" data-step="roots" id="roots">
+      <div class="eyebrow" data-i18n="roots.eyebrow">Roots</div>
+      <h2 data-i18n="roots.h">Technology, business sense and two working languages</h2>
+      <ul class="facts">
+        <li data-i18n="roots.f1">Bachelor of Computer Science (Information Systems), University of Sydney, 2019</li>
+        <li data-i18n="roots.f2">English and Mandarin fluent; Japanese conversational</li>
+        <li data-i18n="roots.f3">Hands-on with SQL, Postman, Power BI and Git, so I can talk with developers in their own terms</li>
+      </ul>
+    </section>
+
+    <div id="experience"></div>
+    <section class="ch" data-step="lb1" id="lb1">
+      <span class="when">Oct 2020 – Apr 2021</span>
+      <div class="role"><b>Programmer Analyst · LifeByte Systems</b><span data-i18n="lb1.sub">Fintech software for trading clients</span></div>
+      <ul class="facts">
+        <li data-i18n="lb1.f1">Started close to the code, learning how requirements turn into systems</li>
+        <li data-i18n="lb1.f2">Promoted to Project Manager (Technical) within six months</li>
+      </ul>
+    </section>
+
+    <section class="ch" data-step="lb2" id="lb2">
+      <span class="when">Apr 2021 – Nov 2023</span>
+      <div class="role"><b>Project Manager (Technical) · LifeByte Systems</b><span data-i18n="lb2.sub">Key client: TMGM · loyalty and rewards</span></div>
+      <ul class="facts">
+        <li data-i18n="lb2.f1">Delivered TMGM's loyalty and rewards platform in just over three months with 5–6 developers and 2 designers: points earning, conversion, redemption, inventory and approvals</li>
+        <li data-i18n="lb2.f2">Turned sales, marketing and risk requirements into points rules and solutions</li>
+        <li data-i18n="lb2.f3">Found calculation errors and API / front-end mismatches before launch, coordinated the fixes and still launched on schedule</li>
+        <li data-i18n="lb2.f4">Designed Jira boards, workflows and automated task allocation used by four PMs and all project staff, still in use after I left</li>
+        <li data-i18n="lb2.f5">Handled 2–3 enhancement requests a week after launch</li>
+      </ul>
+      <div class="tags"><span class="tag" data-i18n="t.ba">Business analysis</span><span class="tag g" data-i18n="t.jira">Jira workflow design</span><span class="tag" data-i18n="t.risk">Risk &amp; quality</span></div>
+    </section>
+
+    <section class="ch" data-step="xgimi" id="xgimi">
+      <span class="when">2021 – present · part-time</span>
+      <div class="role"><b>Business Operations &amp; Commercial Manager · XGIMI Australia</b><span data-i18n="xg.sub">Co-founder</span></div>
+      <ul class="facts">
+        <li data-i18n="xg.f1">Runs sales channels including Amazon and JB Hi-Fi, and works with Harvey Norman</li>
+        <li data-i18n="xg.f2">Coordinates inventory, fulfilment and channel plans with headquarters in China</li>
+        <li data-i18n="xg.f3">Gives me the commercial view: margins, stock and customers, not only tickets</li>
+      </ul>
+    </section>
+
+    <section class="ch" data-step="starx" id="starx">
+      <span class="when">May 2024 – Jun 2026</span>
+      <div class="role"><b>Project Manager (Technical) · STAR X Technology Solutions</b><span data-i18n="sx.sub">Custom software for national distributors</span></div>
+      <ul class="facts">
+        <li data-i18n="sx.f1">Managed 3–5 concurrent projects with teams of 5–10</li>
+        <li data-i18n="sx.f2">Delivered a custom automotive CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use</li>
+        <li data-i18n="sx.f3">For a second national distributor: CRM, website and WeChat mini-program; led planning, risk and the first demo</li>
+        <li data-i18n="sx.f4">Brought in the client through my own network and handled quotes, contract and budget</li>
+        <li data-i18n="sx.f5">Ran UAT and releases in Jira and monday.com</li>
+      </ul>
+      <div class="tags"><span class="tag" data-i18n="t.delivery">Technical delivery</span><span class="tag" data-i18n="t.client">Client management</span><span class="tag" data-i18n="t.prio">Priorities &amp; change</span></div>
+    </section>
+
+    <section class="ch" data-step="ai" id="ai">
+      <span class="when">2026 · AI practice</span>
+      <h2 data-i18n="ai.h">Case study: AI Meeting &amp; Delivery Assistant</h2>
+      <p class="lede" data-i18n="ai.lede">A working tool I directed and built with Claude and Codex. It turns a bilingual meeting into requirements, a Confluence page, Jira issues and owner emails, and a person approves each step.</p>
+      <div class="case">
+        <video muted playsinline loop preload="none" poster="../../media/home-preview-poster.webp" data-src="../../media/home-preview.mp4" aria-label="Real app recording: meeting start, bilingual transcript and live summary"></video>
+        <div class="in">
+          <div class="proof">
+            <b data-i18n="ai.p1k">PM skill</b><span data-i18n="ai.p1">Requirements with acceptance criteria and a citation for every fact</span>
+            <b data-i18n="ai.p2k">Control</b><span data-i18n="ai.p2">Approval bound to a version; editing after approval makes it stale</span>
+            <b data-i18n="ai.p3k">Delivery</b><span data-i18n="ai.p3">Creates or updates Jira, publishes Confluence and emails each owner in their language</span>
+            <b data-i18n="ai.p4k">Quality</b><span data-i18n="ai.p4">42 automated tests; idempotent execution with retries checked before repeating</span>
+          </div>
+          <p class="note" data-i18n="ai.note">Recording: real app with a synthetic meeting. AI analysis and Jira / Confluence / email run in mock mode here; the live test integration is being set up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" data-step="how" id="how">
+      <div class="eyebrow" data-i18n="how.eyebrow">How I work</div>
+      <h2 data-i18n="how.h">From a messy brief to something the team can ship</h2>
+      <div class="grid2">
+        <div class="card"><h3 data-i18n="how.c1h">Understand the business</h3><p data-i18n="how.c1">Start from the goal and the rules, like points, refunds and approvals, before talking about screens.</p></div>
+        <div class="card"><h3 data-i18n="how.c2h">Pin down requirements</h3><p data-i18n="how.c2">Write them so developers and testers read the same thing, with acceptance criteria and open questions listed.</p></div>
+        <div class="card"><h3 data-i18n="how.c3h">Line up the people</h3><p data-i18n="how.c3">Clients, developers, designers, QA and business teams each get the information they need, in their language.</p></div>
+        <div class="card"><h3 data-i18n="how.c4h">Priorities, change and risk</h3><p data-i18n="how.c4">Make trade-offs visible, track changes in Jira and raise risks early, so launch dates hold.</p></div>
+        <div class="card"><h3 data-i18n="how.c5h">Use AI where it helps</h3><p data-i18n="how.c5">Draft, check and build faster with Claude and Codex, and keep a person responsible for every decision.</p></div>
+        <div class="card"><h3 data-i18n="how.c6h">Leave tools behind</h3><p data-i18n="how.c6">Jira workflows and CRMs I set up are still in use after handover.</p></div>
+      </div>
+    </section>
+
+
+    <section class="ch" data-step="how" id="strengths">
+      <div class="eyebrow" data-i18n="st.eyebrow">Strengths, with evidence</div>
+      <h2 data-i18n="st.h">Situation → what I did → result</h2>
+      <div class="grid2">
+        <div class="card"><h3 data-i18n="s1.h">Structured thinking</h3><div class="star"><span><b data-i18n="k.s">Situation</b><span data-i18n="s1.s">TMGM wanted points earning, conversion, redemption, inventory and approvals in one platform.</span></span><span><b data-i18n="k.a">Action</b><span data-i18n="s1.a">Broke the rules into modules with clear dependencies, and checked the calculations end to end.</span></span><span><b data-i18n="k.r">Result</b><span data-i18n="s1.r">Found calculation and API mismatches before launch; shipped on schedule in just over three months.</span></span></div></div>
+        <div class="card"><h3 data-i18n="s2.h">Communication &amp; coordination</h3><div class="star"><span><b data-i18n="k.s">Situation</b><span data-i18n="s2.s">Sales, marketing, risk, developers and designers each wanted different things.</span></span><span><b data-i18n="k.a">Action</b><span data-i18n="s2.a">Turned each request into shared requirements and points rules everyone could read.</span></span><span><b data-i18n="k.r">Result</b><span data-i18n="s2.r">One agreed scope, and 2–3 enhancements a week after launch without chaos.</span></span></div></div>
+        <div class="card"><h3 data-i18n="s3.h">Delivery &amp; execution</h3><div class="star"><span><b data-i18n="k.s">Situation</b><span data-i18n="s3.s">A national automotive distributor needed a custom CRM, fast.</span></span><span><b data-i18n="k.a">Action</b><span data-i18n="s3.a">Fixed the scope, ran a team of 1 designer and 3 developers, managed UAT and release.</span></span><span><b data-i18n="k.r">Result</b><span data-i18n="s3.r">About two months from agreed scope to production; still in daily use.</span></span></div></div>
+        <div class="card"><h3 data-i18n="s4.h">Process improvement</h3><div class="star"><span><b data-i18n="k.s">Situation</b><span data-i18n="s4.s">Four PMs shared one delivery team with no common workflow.</span></span><span><b data-i18n="k.a">Action</b><span data-i18n="s4.a">Designed Jira boards, workflows and automated task allocation.</span></span><span><b data-i18n="k.r">Result</b><span data-i18n="s4.r">Used by all four PMs and project staff, and still in use after I left.</span></span></div></div>
+        <div class="card"><h3 data-i18n="s5.h">Business understanding</h3><div class="star"><span><b data-i18n="k.s">Situation</b><span data-i18n="s5.s">Loyalty points, CRM pipelines and retail channels each have their own rules.</span></span><span><b data-i18n="k.a">Action</b><span data-i18n="s5.a">Learned the commercial side first-hand as co-founder of XGIMI Australia.</span></span><span><b data-i18n="k.r">Result</b><span data-i18n="s5.r">Requirements framed around margin, stock and customers, not only screens.</span></span></div></div>
+        <div class="card"><h3 data-i18n="s6.h">AI in practice</h3><div class="star"><span><b data-i18n="k.s">Situation</b><span data-i18n="s6.s">Meetings in two languages lose decisions before they reach Jira.</span></span><span><b data-i18n="k.a">Action</b><span data-i18n="s6.a">Defined the problem, directed Claude and Codex, tested every step and kept human approval.</span></span><span><b data-i18n="k.r">Result</b><span data-i18n="s6.r">A working assistant with 42 automated tests; see the case study above.</span></span></div></div>
+      </div>
+    </section>
+
+    <section class="ch short" data-step="how" id="estj">
+      <div class="eyebrow">MBTI · ESTJ</div>
+      <h2 data-i18n="mb.h">Self-described ESTJ. Translation: there will be a plan.</h2>
+      <ul class="facts">
+        <li data-i18n="mb.1">Likes a clear plan with owners and dates</li>
+        <li data-i18n="mb.2">Cares that things actually get done, and says so early when they won't</li>
+        <li data-i18n="mb.3">Prefers direct, clear communication</li>
+        <li data-i18n="mb.4">Happy to organise people and resources and drive a decision through</li>
+      </ul>
+      <p class="note" data-i18n="mb.note">A light way in. The evidence is in the experience above.</p>
+    </section>
+
+    <section class="ch short" data-step="how" id="certs">
+      <div class="eyebrow" data-i18n="certs.eyebrow">Certifications</div>
+      <div class="grid2">
+        <div class="card"><h3>PSM II · Scrum.org</h3><p>Nov 2026 · <a href="https://www.credly.com/badges/ce30f5f1-3075-41be-a631-d5a423a7e08c/linked_in_profile" rel="noopener" target="_blank" data-i18n="certs.verify">Verify</a></p></div>
+        <div class="card"><h3>Google AI Professional Certificate</h3><p>17 Nov 2026 · <a href="https://coursera.org/verify/professional-cert/3K0NB06QYLG7" rel="noopener" target="_blank" data-i18n="certs.verify">Verify</a></p></div>
+        <div class="card"><h3>PMP</h3><p data-i18n="certs.pmp">In progress</p></div>
+      </div>
+    </section>
+
+    <section class="ch" data-step="contact" id="contact">
+      <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
+      <h2 data-i18n="contact.h">Let's talk about your next delivery</h2>
+      <p class="lede" data-i18n="contact.lede">Open to Technical Project Manager roles and project collaborations in Sydney or remote.</p>
+      <div class="cta contact">
+        <a class="btn primary" href="https://www.linkedin.com/in/zhen-jia-pm" rel="noopener" target="_blank">LinkedIn</a>
+        <a class="btn" href="mailto:jiazhen8023@gmail.com" data-i18n="contact.email">Email</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="sig">Project management at the core. AI in practice.</div>
+  <p data-i18n="foot.p">Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The guide's voice is synthetic (Kokoro, open-source model).</p>
+</footer>
+
+<div class="guide hidden" id="guide" role="region" aria-label="Guide">
+  <div class="avatar" aria-hidden="true"></div>
+  <div class="bubble">
+    <p id="gText"></p>
+    <div class="gbar">
+      <button type="button" class="primary keep" id="gNext" data-i18n="g.next">Next</button>
+      <button type="button" class="keep" id="gSound" aria-pressed="false" data-i18n="g.soundOn">Sound on</button>
+      <button type="button" id="gRestart" data-i18n="g.restart">Restart</button>
+      <button type="button" id="gSkip" data-i18n="g.skip">Skip tour</button>
+      <button type="button" class="keep" id="gClose" aria-label="Close guide">✕</button>
+      <span class="syn" data-i18n="g.syn">Synthetic voice</span>
+    </div>
+  </div>
+</div>
+<button class="reopen" id="reopen" type="button" hidden data-i18n="g.reopen">Show guide</button>
+
+<script type="module">
+import { createGarden } from "./scene.js";
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STEPS = ["hero", "roots", "lb1", "lb2", "xgimi", "starx", "ai", "how", "contact"];
+  // Camera targets: node y in the 1800-unit tree, centred in the scene.
+  const CAM_Y = { hero: 1180, roots: 1640, lb1: 1170, lb2: 960, xgimi: 830, starx: 610, ai: 360, how: 520, contact: 330 };
+  const AUDIO = { hero: "hero", roots: "roots", lb1: "lb1", lb2: "lb2", xgimi: "xgimi", starx: "starx", ai: "ai", how: "how", contact: "contact" };
+  const LINES = {
+    en: {
+      hero: "Hi, I'm Zhen's guide. The voice is synthetic. The career is real. Want the guided tour, or would you rather jump straight to the facts? Both are fine. I won't take it personally.",
+      roots: "Every tree starts underground. Zhen's roots are a Computer Science degree from the University of Sydney, and two working languages: English and Mandarin.",
+      lb1: "First stop: LifeByte Systems, as a Programmer Analyst. Within six months, she was promoted to Project Manager. Fast growth, for a sapling.",
+      lb2: "At LifeByte, Zhen led delivery of TMGM's loyalty and rewards platform: points, redemption, inventory and approvals. She also built the Jira workflows that four project managers relied on.",
+      xgimi: "This side branch is XGIMI Australia. As a part-time co-founder, Zhen works on sales channels like Amazon and JB Hi-Fi. It's where she sees the business side up close.",
+      starx: "At STAR X, Zhen ran three to five projects at once. One custom CRM went from agreed scope to production in about two months, and it's still in daily use.",
+      ai: "And here's the newest branch. Zhen uses Claude and Codex to build and test real tools. This one turns a bilingual meeting into approved Jira issues, a Confluence page, and owner emails.",
+      how: "So, how does she work? Understand the business. Pin down the requirements. Line up the people. Keep risks visible. Then use AI where it really saves effort.",
+      contact: "That's the tour. If you need a Technical Project Manager who can also build with AI, you know where to find her."
+    },
+    zh: {
+      hero: "你好，我是 Zhen 的导览助手。声音是合成的，经历是真实的。想跟我走一遍，还是直接看重点？都可以，我不会介意的。",
+      roots: "每棵树都从地下开始。Zhen 的根，是悉尼大学的计算机科学学位，以及中英双语的工作能力。",
+      lb1: "第一站是 LifeByte Systems，职位是程序分析师。不到半年，她就晋升为项目经理。",
+      lb2: "在 LifeByte，Zhen 负责 TMGM 积分与奖励平台的交付，包括积分、兑换、库存和审批。她还搭建了四位项目经理共同使用的 Jira 流程。",
+      xgimi: "这条侧枝是 XGIMI Australia。作为兼职联合创始人，Zhen 负责 Amazon、JB Hi-Fi 等销售渠道，在这里近距离体会业务的一面。",
+      starx: "在 STAR X，Zhen 同时推进三到五个项目。其中一套定制 CRM，从确定范围到上线只用了大约两个月，至今仍在每天使用。",
+      ai: "这是最新长出的枝条。Zhen 用 Claude 和 Codex 构建并测试真实的工具。这一个，能把双语会议变成经过审批的 Jira 工单、Confluence 页面和负责人邮件。",
+      how: "她是怎么工作的？先理解业务，再理清需求，把人协调好，让风险看得见。然后，在真正省力的地方用上 AI。",
+      contact: "导览到这里就结束了。如果你需要一位也能用 AI 动手构建的技术项目经理，你知道去哪里找她。"
+    }
+  };
+  const ZH = {
+    "nav.role": "技术项目经理", "nav.exp": "职业经历", "nav.how": "工作方式", "nav.proj": "项目", "nav.certs": "证书", "nav.contact": "联系",
+    "scene.cap": "职业生命树 · 真实时间线", "scene.art": "手绘场景待确认",
+    "hero.eyebrow": "澳大利亚悉尼 · English & 中文 · ESTJ",
+    "hero.h": "Zhen Jia <span class=\"h-sub\">技术项目经理</span>", "hero.tag": "思路清晰，沟通直接，<em>用 AI 推动交付。</em>", "scene.lite": "轻量模式", "scene.cap": "职业生命树 · 真实时间线 · 实时 3D",
+    "hero.lede": "我把复杂的业务需求转化为协调有序的交付，并用 AI 构建支持这个过程的实用工具。",
+    "hero.tour": "跟随导览", "hero.jump": "直接看经历", "hero.contact": "联系方式",
+    "t.delivery": "技术交付", "t.ba": "业务分析", "t.coord": "跨团队协调", "t.jira": "Jira 流程设计", "t.ai": "AI 辅助构建", "t.risk": "风险与质量", "t.client": "客户管理", "t.prio": "优先级与变更",
+    "roots.eyebrow": "根基", "roots.h": "技术、业务理解和双语沟通",
+    "roots.f1": "悉尼大学计算机科学学士（信息系统方向），2019", "roots.f2": "英语、普通话流利；日语可日常交流", "roots.f3": "会用 SQL、Postman、Power BI 和 Git，能用开发者的语言沟通",
+    "lb1.sub": "面向交易客户的金融科技软件", "lb1.f1": "从靠近代码的位置起步，理解需求如何变成系统", "lb1.f2": "六个月内晋升为技术项目经理",
+    "lb2.sub": "主要客户：TMGM · 积分与奖励",
+    "lb2.f1": "带领 5–6 名开发和 2 名设计，用三个多月交付 TMGM 积分与奖励平台：积分获取、兑换、商品兑换、库存与审批",
+    "lb2.f2": "把销售、市场和风控的需求转化为积分规则和解决方案",
+    "lb2.f3": "上线前发现计算错误以及接口与前端不一致的问题，协调修复后仍按期上线",
+    "lb2.f4": "设计 Jira 看板、流程和自动分派，供四位项目经理及全体项目成员使用，离职后仍在沿用",
+    "lb2.f5": "上线后每周处理 2–3 个优化需求",
+    "xg.sub": "联合创始人", "xg.f1": "负责 Amazon、JB Hi-Fi 等销售渠道，并与 Harvey Norman 合作", "xg.f2": "与中国总部协调库存、履约和渠道计划", "xg.f3": "让我从商业角度看问题：利润、库存和客户，而不只是工单",
+    "sx.sub": "为全国性经销商定制软件", "sx.f1": "同时管理 3–5 个项目，团队规模 5–10 人",
+    "sx.f2": "为一家全国性经销商交付定制汽车 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用",
+    "sx.f3": "为另一家全国性经销商建设 CRM、官网和微信小程序，负责规划、风险和首次演示",
+    "sx.f4": "通过个人人脉引入客户，负责报价、合同与预算", "sx.f5": "在 Jira 和 monday.com 中组织 UAT 与发布",
+    "ai.h": "案例：AI 会议与交付助手",
+    "ai.lede": "一个由我主导、借助 Claude 和 Codex 构建的可用工具。它把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。",
+    "ai.p1k": "PM 能力", "ai.p1": "需求附验收标准，每条事实都能追溯到原话",
+    "ai.p2k": "可控", "ai.p2": "审批绑定版本，审批后再改内容，审批即失效",
+    "ai.p3k": "交付", "ai.p3": "新建或更新 Jira，发布 Confluence，并按语言给每位负责人发邮件",
+    "ai.p4k": "质量", "ai.p4": "42 项自动化测试；执行具备幂等性，重试前先核实结果",
+    "ai.note": "录屏：真实应用 + 合成会议。此处 AI 分析与 Jira / Confluence / 邮件为模拟模式，真实测试集成正在配置中。",
+    "how.eyebrow": "工作方式", "how.h": "从模糊的需求，到团队能交付的方案",
+    "how.c1h": "理解业务", "how.c1": "先弄清目标和规则，比如积分、退款和审批，再谈页面。",
+    "how.c2h": "理清需求", "how.c2": "让开发和测试读到同一份理解，附上验收标准和待确认问题。",
+    "how.c3h": "协调各方", "how.c3": "客户、开发、设计、测试和业务团队，各自拿到需要的信息，用他们习惯的语言。",
+    "how.c4h": "优先级、变更与风险", "how.c4": "让取舍看得见，在 Jira 中跟踪变更，尽早暴露风险，守住上线日期。",
+    "how.c5h": "在有用的地方用 AI", "how.c5": "用 Claude 和 Codex 更快地起草、检查和构建，每个决定仍由人负责。",
+    "how.c6h": "留下能用的工具", "how.c6": "我搭建的 Jira 流程和 CRM，交接后仍在使用。",
+    "certs.eyebrow": "证书", "certs.verify": "验证", "certs.pmp": "进行中",
+    "contact.eyebrow": "联系", "contact.h": "聊聊你的下一个交付", "contact.lede": "寻找悉尼或远程的技术项目经理职位与项目合作。", "contact.email": "邮件",
+    "foot.p": "借助 AI 制作，由 Zhen Jia 主导、审阅和验证。导览配音为合成声音（Kokoro 开源模型）。",
+    "st.eyebrow": "能力与证据", "st.h": "情境 → 我的行动 → 结果",
+    "k.s": "情境", "k.a": "行动", "k.r": "结果",
+    "s1.h": "结构化思考", "s1.s": "TMGM 希望在一个平台里完成积分获取、兑换、商品兑换、库存和审批。", "s1.a": "把规则拆成依赖清晰的模块，并端到端核对计算。", "s1.r": "上线前发现计算错误和接口不一致；三个多月按期交付。",
+    "s2.h": "沟通与协调", "s2.s": "销售、市场、风控、开发和设计各有诉求。", "s2.a": "把每个诉求整理成大家都能读懂的共同需求和积分规则。", "s2.r": "范围达成一致；上线后每周 2–3 个优化需求有序推进。",
+    "s3.h": "推进与执行", "s3.s": "一家全国性汽车经销商急需定制 CRM。", "s3.a": "锁定范围，带领 1 名设计和 3 名开发，组织 UAT 与发布。", "s3.r": "从确定范围到上线约两个月，至今仍每天使用。",
+    "s4.h": "流程改进", "s4.s": "四位项目经理共用一个交付团队，却没有统一流程。", "s4.a": "设计 Jira 看板、流程和自动分派。", "s4.r": "四位项目经理和项目成员都在使用，离职后仍在沿用。",
+    "s5.h": "业务理解", "s5.s": "积分、CRM 销售流程和零售渠道各有规则。", "s5.a": "作为 XGIMI Australia 联合创始人，亲身经营商业一线。", "s5.r": "需求围绕利润、库存和客户来定义，而不只是页面。",
+    "s6.h": "AI 实践", "s6.s": "双语会议里的决定，常常到不了 Jira。", "s6.a": "定义问题，驾驭 Claude 和 Codex，逐步测试，并保留人工审批。", "s6.r": "做出可用的助手，42 项自动化测试；见上方案例。",
+    "mb.h": "自评 ESTJ。翻译一下：一定会有计划。", "mb.1": "喜欢有负责人、有日期的清晰计划", "mb.2": "在乎事情是否真正落地，做不到会提早说", "mb.3": "倾向直接、清楚的沟通", "mb.4": "愿意组织人和资源，推动决定执行", "mb.note": "轻松了解我的入口，能力证据都在上面的经历里。",
+    "g.next": "下一步", "g.soundOn": "开启声音", "g.soundOff": "关闭声音", "g.restart": "重新开始", "g.skip": "跳过导览", "g.syn": "合成语音", "g.reopen": "显示导览", "g.done": "完成"
+  };
+  const EN = {};
+  document.querySelectorAll("[data-i18n]").forEach((el) => (EN[el.dataset.i18n] = el.textContent));
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => (EN[el.dataset.i18nHtml] = el.innerHTML));
+  Object.assign(EN, { "g.soundOff": "Sound off", "g.done": "Done" });
+  let lang = "en";
+  const t = (k) => (lang === "zh" ? ZH[k] : EN[k]) ?? EN[k] ?? k;
+
+  const chip = document.getElementById("stageChip");
+  const LABEL = { hero: "Welcome", roots: "Roots · 2019", lb1: "LifeByte · 2020", lb2: "LifeByte · TMGM · 2021–2023", xgimi: "XGIMI AU · 2021–", starx: "STAR X · 2024–2026", ai: "AI practice · 2026", how: "How I work", contact: "Contact" };
+  let garden = null;
+  const canvasEl = document.getElementById("garden");
+  const lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) || !window.WebGLRenderingContext;
+  let lite = false; try { lite = localStorage.getItem("lite") === "1"; } catch {}
+  function startGarden() { if (garden || lite || lowEnd) { document.getElementById("fallback").hidden = !(lite || lowEnd); return; } try { garden = createGarden(canvasEl); garden.setStation(step, true); } catch (e) { document.getElementById("fallback").hidden = false; } }
+  document.getElementById("lite").addEventListener("click", () => { lite = !lite; try { localStorage.setItem("lite", lite ? "1" : "0"); } catch {} location.reload(); });
+  const guide = document.getElementById("guide");
+  const gText = document.getElementById("gText");
+  const gSound = document.getElementById("gSound");
+  const reopen = document.getElementById("reopen");
+    const sections = [...document.querySelectorAll("section.ch")];
+  let step = "hero", touring = false, sound = false, closed = false;
+  const audio = new Audio();
+  audio.preload = "none";
+
+  function moveCamera(s) {
+    chip.textContent = LABEL[s] ?? "";
+    garden?.setStation(s);
+  }
+  function speak() {
+    gText.textContent = LINES[lang][step] ?? "";
+    if (!sound || closed) return;
+    audio.src = `audio/${lang}-${AUDIO[step]}.m4a`;
+    audio.play().catch(() => {});
+  }
+  audio.addEventListener("play", () => guide.classList.add("talking"));
+  audio.addEventListener("pause", () => guide.classList.remove("talking"));
+  audio.addEventListener("ended", () => guide.classList.remove("talking"));
+
+  function setStep(s) {
+    if (s === step) return;
+    step = s;
+    moveCamera(s);
+    if (!closed) speak();
+    document.querySelectorAll(".nav-links a").forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + (s === "lb1" || s === "lb2" || s === "xgimi" || s === "starx" || s === "roots" ? "experience" : s === "ai" ? "ai" : s === "contact" ? "contact" : s === "how" ? "how" : ""))));
+  }
+  // Step tracking: IntersectionObserver on sections (no scroll listener, no layout reads while scrolling).
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setStep(e.target.dataset.step); }, { rootMargin: "-45% 0px -45% 0px" });
+  sections.forEach((s) => io.observe(s));
+
+  function showGuide() { closed = false; guide.classList.remove("hidden"); reopen.hidden = true; speak(); }
+  function closeGuide() { closed = true; audio.pause(); guide.classList.add("hidden"); reopen.hidden = false; try { localStorage.setItem("guide-closed", "1"); } catch {} }
+  function go(s) { document.getElementById(s === "hero" ? "hero" : s)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+
+  document.getElementById("startTour").addEventListener("click", () => { touring = true; showGuide(); go("roots"); });
+  document.getElementById("gNext").addEventListener("click", () => {
+    const i = STEPS.indexOf(step);
+    if (i >= STEPS.length - 1) { closeGuide(); return; }
+    go(STEPS[i + 1]);
+  });
+  document.getElementById("gRestart").addEventListener("click", () => { go("hero"); setTimeout(() => go("roots"), reduce ? 0 : 500); });
+  document.getElementById("gSkip").addEventListener("click", () => { closeGuide(); go("experience"); });
+  document.getElementById("gClose").addEventListener("click", closeGuide);
+  reopen.addEventListener("click", () => { try { localStorage.removeItem("guide-closed"); } catch {} showGuide(); });
+  gSound.addEventListener("click", () => {
+    sound = !sound;
+    gSound.setAttribute("aria-pressed", String(sound));
+    gSound.textContent = sound ? t("g.soundOff") : t("g.soundOn");
+    if (sound) speak(); else audio.pause();
+  });
+  // Mobile: tap the avatar to collapse / expand the guide.
+  guide.querySelector(".avatar").addEventListener("click", () => guide.classList.toggle("min"));
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    gSound.textContent = sound ? t("g.soundOff") : t("g.soundOn");
+    audio.pause();
+    gText.textContent = LINES[lang][step] ?? "";
+    try { localStorage.setItem("lang", l); } catch {}
+  }
+  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  // Case-study video: load and play only when visible.
+  const vid = document.querySelector(".case video");
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!vid.src) vid.src = vid.dataset.src; if (!reduce) vid.play().catch(() => {}); }
+    else vid.pause();
+  }, { threshold: .3 }).observe(vid);
+
+  let saved = "en", wasClosed = false;
+  try { saved = localStorage.getItem("lang") || "en"; wasClosed = localStorage.getItem("guide-closed") === "1"; } catch {}
+  setLang(saved === "zh" ? "zh" : "en");
+  startGarden();
+  moveCamera("hero");
+  if (matchMedia("(max-width: 900px)").matches) guide.classList.add("min");
+  // The guide greets on the home section; it never plays sound until the visitor turns it on.
+  if (wasClosed) { closed = true; reopen.hidden = false; } else { guide.classList.remove("hidden"); gText.textContent = LINES[lang].hero; }
+})();
+</script>
+</body>
+</html>
