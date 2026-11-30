@@ -10,3 +10,8 @@ video/out/
 # perf traces are large; the summarised JSON results are kept
 perf/results/*.trace.json
 _site/
+
+# generated narration (regenerate with voice/tts.py)
+voice/out/
+video/public/sample/
+video/src/sample-timings.json
