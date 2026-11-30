@@ -15,6 +15,11 @@ const still = process.argv.find((a) => a.startsWith("--still="))?.slice(8);
 fs.mkdirSync(path.join(here, "public"), { recursive: true });
 fs.copyFileSync(path.join(rec, "walkthrough-full.mp4"), path.join(here, "public/walkthrough-full.mp4"));
 fs.copyFileSync(path.join(rec, "walkthrough-markers.json"), path.join(here, "src/walkthrough-markers.json"));
+// Narration from voice/tts.py (python voice/tts.py voice/sample-lines.json voice/out/sample)
+const narr = path.join(here, "../voice/out/sample");
+fs.mkdirSync(path.join(here, "public/sample"), { recursive: true });
+for (const f of fs.readdirSync(narr)) fs.copyFileSync(path.join(narr, f), path.join(here, "public/sample", f));
+fs.copyFileSync(path.join(narr, "timings.json"), path.join(here, "src/sample-timings.json"));
 
 const browserExecutable = ["/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell", "/opt/pw-browsers/chromium"].find((p) => fs.existsSync(p)) ?? null;
 const serveUrl = await bundle({ entryPoint: path.join(here, "src/index.ts") });
