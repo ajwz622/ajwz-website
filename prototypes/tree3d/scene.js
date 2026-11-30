@@ -551,6 +551,35 @@ float dNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   scene.add(motes);
   const dummy = new THREE.Object3D();
 
+  // ---------- guide character: 2D pose sprites standing in the 3D scene ----------
+  // Painted cut-outs (approved character sheet → poses), always facing the camera, with a soft contact shadow.
+  const guide = new THREE.Group(); scene.add(guide);
+  const loader = new THREE.TextureLoader();
+  const poseTex = {};
+  for (const k of ["wave", "present"]) { poseTex[k] = loader.load(`img/guide-${k}.webp`, () => { placeGuide(active); wake(); }); poseTex[k].colorSpace = THREE.SRGBColorSpace; }
+  const guideMat = new THREE.SpriteMaterial({ map: poseTex.wave, alphaTest: 0.4, fog: false });
+  const guideSprite = new THREE.Sprite(guideMat);
+  guideSprite.center.set(0.5, 0.0);
+  const GUIDE_H = 2.2; // storybook scale (house door is 1.35)
+  guide.add(guideSprite);
+  const gShadow = new THREE.Mesh(new THREE.CircleGeometry(0.42, 20), new THREE.MeshBasicMaterial({ color: 0x2f4a2a, transparent: true, opacity: 0.25, depthWrite: false }));
+  gShadow.rotation.x = -Math.PI / 2; gShadow.scale.y = 0.55; gShadow.position.y = 0.03; guide.add(gShadow);
+  const spot = (x, z) => V(x, height(x, z), z);
+  // Where she stands per station; branch close-ups hide her (the guide box carries her there).
+  const GUIDE_AT = {
+    hero: [spot(9.4, 10.6), "wave"], how: [spot(12.5, -3), "present"], contact: [spot(3.4, 12.0), "wave"],
+    roots: [spot(-1.5, 5.6), "present"],
+  };
+  function placeGuide(name) {
+    const g = GUIDE_AT[name];
+    guide.visible = !!g;
+    if (!g) return;
+    guide.position.copy(g[0]);
+    guideMat.map = poseTex[g[1]]; guideMat.needsUpdate = true;
+    const img = poseTex[g[1]].image, aspect = img && img.width ? img.width / img.height : 0.4;
+    guideSprite.scale.set(GUIDE_H * aspect, GUIDE_H, 1);
+  }
+
   // ---------- camera stations ----------
   const lift = (p, min = 1.6) => { p.y = Math.max(p.y, height(p.x, p.z) + min); return p; };
   const station = (name, dist, up) => {
@@ -561,7 +590,7 @@ float dNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   };
   treeGroup.updateMatrixWorld(true);
   const STATIONS = {
-    hero: [V(10, 6.5, 29), V(2.2, 9.6, 0)],
+    hero: [V(10, 6.2, 29), V(2.6, 8.4, 0)],
     roots: [lift(V(4.5, 4.2, 18)), V(-1.2, 2.4, 3.0)],
     lb1: station("lb1", 12, -1.2),
     lb2: station("lb2", 12, -1.2),
@@ -577,6 +606,7 @@ float dNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   function setStation(name, instant = false) {
     target = STATIONS[name] ?? STATIONS.hero; active = name;
     if (instant) { camPos.copy(target[0]); camLook.copy(target[1]); }
+    placeGuide(name);
     for (const [k, m] of Object.entries(lanterns)) { const on = k === name; m.material.emissiveIntensity = on ? 1.6 : 0.5; glows[k].material.opacity = on ? 0.6 : 0.3; glows[k].scale.setScalar(on ? 2.2 : 1.5); }
     wake();
   }

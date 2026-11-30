@@ -115,8 +115,7 @@ footer .sig { font-family: var(--serif); font-size: 26px; color: var(--berry-dee
 /* Guide: fixed bottom-left over the scene column, never over the content column on desktop */
 .guide { position: fixed; z-index: 40; left: max(16px, calc((100vw - 1240px) / 2 + 16px)); bottom: 16px; width: min(420px, calc(50vw - 48px)); display: flex; gap: 12px; align-items: flex-end; transition: opacity .3s, transform .3s var(--ease); }
 .guide.hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
-.avatar { flex: none; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fbe9e0 0 34%, transparent 35%), radial-gradient(circle at 50% 30%, #2b2024 0 47%, transparent 48%), linear-gradient(180deg, #f6e6df, #f3d6dd); border: 3px solid #fff; box-shadow: 0 10px 24px -12px rgba(90, 29, 57, .6); position: relative; transition: transform .4s var(--ease); }
-.avatar::after { content: "Guide art pending"; position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); font-size: 9.5px; white-space: nowrap; color: var(--muted); }
+.avatar { flex: none; width: 76px; height: 76px; border-radius: 50%; background: #f3d6dd url(img/guide-avatar.webp) center / cover no-repeat; border: 3px solid #fff; box-shadow: 0 10px 24px -12px rgba(90, 29, 57, .6); position: relative; transition: transform .4s var(--ease); }
 .guide.talking .avatar { animation: bob 1.4s var(--ease) infinite; }
 @keyframes bob { 50% { transform: translateY(-3px); } }
 .bubble { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 12px 14px 10px; box-shadow: 0 16px 34px -22px rgba(90, 29, 57, .7); }
