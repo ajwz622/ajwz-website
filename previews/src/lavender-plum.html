@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lavender & Plum — portfolio preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* === TOKENS: Lavender & Plum === */
+:root {
+  --warm: #fbf8f6;
+  --lav: #eee8f3;
+  --lav-2: #ddd2ea;
+  --lilac: #c4aedc;
+  --violet: #7d5bb0;
+  --plum: #3b1d39;
+  --plum-2: #57294f;
+  --ink: #2e2233;
+  --muted: #7a6d80;
+  --line: rgba(87, 41, 79, 0.14);
+  --serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+  --sans: "Instrument Sans", "Noto Sans SC", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow: 0 40px 90px -40px rgba(59, 29, 57, 0.55), 0 12px 30px -20px rgba(59, 29, 57, 0.35);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--warm); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 8px; }
+
+/* === NAV: quiet, left-weighted === */
+nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px max(24px, calc((100vw - 1240px) / 2)); transition: background .5s, backdrop-filter .5s, color .5s; }
+nav.solid { background: rgba(251, 248, 246, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--line); }
+nav.dark { color: #f3e9f2; background: rgba(59, 29, 57, 0.6); }
+.wordmark { font-family: var(--serif); font-size: 26px; text-decoration: none; }
+.links { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+.links a { text-decoration: none; opacity: .75; transition: opacity .3s; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .4s var(--ease), opacity .3s; }
+.links a:hover { opacity: 1; background-size: 100% 1px; }
+.lang { border: 1px solid currentColor; border-radius: 999px; padding: 2px; display: inline-flex; opacity: .85; }
+.lang button { border: 0; background: none; color: inherit; font: 500 13px var(--sans); padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: background .3s; }
+.lang button[aria-pressed="true"] { background: var(--violet); color: #fff; }
+@media (max-width: 760px) { .links a { display: none; } }
+
+/* === HERO: asymmetric, layered screens in depth === */
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; padding: 120px max(24px, calc((100vw - 1240px) / 2)) 80px; overflow: hidden; }
+@media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 110px; } }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(800px 600px at 85% 30%, var(--lav) 0%, transparent 70%), radial-gradient(600px 500px at 10% 90%, #f4ecf0 0%, transparent 70%); z-index: -1; }
+.glow { position: absolute; width: 560px; height: 560px; right: 8%; top: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(196,174,220,.55), transparent 65%); filter: blur(40px); z-index: -1; animation: breathe 14s ease-in-out infinite alternate; }
+@keyframes breathe { to { transform: translate(-60px, 40px) scale(1.15); opacity: .75; } }
+.eyebrow { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+.eyebrow b { color: var(--plum-2); font-weight: 600; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 6.4vw, 96px); line-height: 1.02; letter-spacing: -0.015em; margin: 0; color: var(--plum); }
+h1 .w { display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(18px); animation: wordIn 1.1s var(--ease) forwards; }
+:lang(zh) h1 { font-size: clamp(40px, 5.4vw, 78px); line-height: 1.2; letter-spacing: 0; }
+@keyframes wordIn { to { opacity: 1; filter: blur(0); transform: none; } }
+.lede { max-width: 540px; color: var(--muted); font-size: 19px; margin: 26px 0 0; opacity: 0; animation: up 1s 1s var(--ease) forwards; }
+@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.ctas { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; opacity: 0; animation: up 1s 1.15s var(--ease) forwards; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 16px; font: 500 16px var(--sans); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, color .3s; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--plum); color: #fff; box-shadow: 0 16px 30px -16px rgba(59,29,57,.8); }
+.btn-primary:hover { background: var(--plum-2); transform: translateY(-2px); }
+.btn-line { border-color: var(--lilac); color: var(--plum); background: rgba(255,255,255,.6); }
+.btn-line:hover { background: #fff; transform: translateY(-2px); }
+
+.stack { position: relative; height: min(560px, 62vw); perspective: 1800px; }
+.layer { position: absolute; width: 82%; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 6px solid rgba(255,255,255,.92); background: #fff; transform-style: preserve-3d; opacity: 0; transition: transform 1.2s var(--ease); will-change: transform; }
+.layer img { display: block; width: 100%; }
+.layer.l1 { left: 18%; top: 0; animation: layerIn 1.3s .5s var(--ease) forwards; --t: translate3d(0,0,-140px) rotateY(-14deg) rotateX(6deg); transform: var(--t); }
+.layer.l2 { left: 8%; top: 22%; animation: layerIn 1.3s .75s var(--ease) forwards; --t: translate3d(0,0,-60px) rotateY(-14deg) rotateX(6deg); transform: var(--t); }
+.layer.l3 { left: 0; top: 44%; animation: layerIn 1.3s 1s var(--ease) forwards; --t: translate3d(0,0,20px) rotateY(-14deg) rotateX(6deg); transform: var(--t); }
+@keyframes layerIn { from { opacity: 0; transform: var(--t) translateY(60px); } to { opacity: 1; transform: var(--t); } }
+.tag { position: absolute; right: 0; bottom: -44px; font-size: 13px; color: var(--muted); }
+
+/* === DEEP PLUM CHAPTER: pinned, screens pass through one focal position === */
+.chapter { position: relative; height: 420vh; background: radial-gradient(1200px 700px at 70% 20%, #5e2c56 0%, transparent 60%), linear-gradient(180deg, var(--plum) 0%, #2c1429 100%); color: #f3e9f2; }
+.chapter .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; padding: 96px max(24px, calc((100vw - 1240px) / 2)) 40px; }
+.chapter h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 62px); margin: 0; max-width: 760px; line-height: 1.05; }
+.chapter h2 em { font-style: italic; color: var(--lilac); }
+.track { position: relative; margin-top: 24px; }
+.frame { position: absolute; left: 50%; top: 50%; width: min(860px, 82vw); aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 50px 100px -40px rgba(0,0,0,.6); transition: transform 1.1s var(--ease), opacity 1.1s var(--ease), filter 1.1s var(--ease); will-change: transform, opacity; }
+.frame img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.timeline { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.timeline button { border: 1px solid rgba(243,233,242,.25); background: rgba(255,255,255,.04); color: #e6d7e8; font: 500 14px var(--sans); padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: all .5s var(--ease); }
+.timeline button.on { background: var(--lilac); color: var(--plum); border-color: var(--lilac); }
+.timeline button:hover { border-color: var(--lilac); }
+.cap { text-align: center; color: #d8c6db; font-size: 16px; min-height: 28px; margin: 14px 0 6px; transition: opacity .4s; }
+
+/* === SLIDE: dark plum stage, source-tracing sequence === */
+.slide-wrap { padding: 120px 24px 140px; background: var(--warm); }
+.slide-wrap h2 { font-family: var(--serif); font-weight: 400; color: var(--plum); font-size: clamp(32px, 4vw, 52px); text-align: center; margin: 0 0 30px; }
+.stage-box { position: relative; max-width: 1180px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); background: var(--plum); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: radial-gradient(1000px 700px at 90% 0%, #6a3262 0%, transparent 60%), radial-gradient(800px 600px at 0% 100%, #4a2347 0%, transparent 60%), var(--plum); color: #f5ecf4; overflow: hidden; }
+.sk { position: absolute; left: 110px; top: 100px; font-size: 26px; color: #cbb3d2; }
+.st { position: absolute; left: 110px; top: 142px; margin: 0; font-family: var(--serif); font-weight: 400; font-size: 92px; line-height: 1; max-width: 1200px; }
+.shot { position: absolute; left: 110px; top: 330px; width: 980px; height: 612px; border-radius: 26px; overflow: hidden; box-shadow: 0 50px 100px -40px rgba(0,0,0,.7); background: #fff; }
+.shot img { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; transition: transform 1.6s var(--ease); }
+.hl { position: absolute; border: 3px solid #e2c6f3; border-radius: 14px; box-shadow: 0 0 0 4px rgba(226,198,243,.25); opacity: 0; transition: opacity .6s; }
+.quote { position: absolute; left: 1180px; top: 360px; width: 630px; padding: 40px 44px; border-radius: 30px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(226,198,243,.35); backdrop-filter: blur(8px); opacity: 0; transform: translateX(40px); transition: all 1s var(--ease); }
+.quote .meta { font-size: 22px; color: #cbb3d2; margin-bottom: 14px; }
+.quote p { margin: 0; font-size: 30px; line-height: 1.45; }
+.quote mark { background: rgba(196,174,220,.35); color: #fff; padding: 0 6px; border-radius: 6px; }
+.checks { position: absolute; left: 1180px; top: 800px; display: flex; flex-direction: column; gap: 14px; }
+.check { font-size: 26px; display: flex; gap: 14px; align-items: center; opacity: 0; transform: translateY(12px); transition: all .7s var(--ease); }
+.check i { width: 36px; height: 36px; border-radius: 50%; background: #b796d6; color: var(--plum); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 20px; }
+.connector { position: absolute; inset: 0; pointer-events: none; }
+.connector path { fill: none; stroke: #d7b8ee; stroke-width: 3.5; stroke-dasharray: 8 10; stroke-dashoffset: 400; opacity: 0; transition: stroke-dashoffset 1.2s var(--ease), opacity .3s; }
+.sf { position: absolute; left: 110px; bottom: 60px; font-size: 22px; color: #bfa6c6; }
+.sp { position: absolute; right: 110px; bottom: 60px; font-size: 22px; color: #bfa6c6; }
+/* sequence states (set by JS): s1 zoom → s2 highlight → s3 connector + quote → s4 checks */
+.stage-box.s1 .shot img { transform: translate(-3.2%, -47.9%) scale(1.9); }
+.stage-box.s2 .hl { opacity: 1; }
+.stage-box.s3 .quote { opacity: 1; transform: none; }
+.stage-box.s3 .connector path { opacity: 1; stroke-dashoffset: 0; }
+.stage-box.s4 .check { opacity: 1; transform: none; }
+.stage-box.s4 .check:nth-child(2) { transition-delay: .25s; }
+.stage-box.s4 .check:nth-child(3) { transition-delay: .5s; }
+.controls { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 24px 50px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation: none; }
+  h1 .w, .lede, .ctas, .layer { animation: none !important; opacity: 1 !important; filter: none !important; }
+  .frame, .shot img, .quote, .check, .connector path, .hl { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Main">
+  <a class="wordmark" href="#top" data-i18n="name">Your Name</a>
+  <div class="links">
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#demo" data-i18n="nav.demo">Demo</a>
+    <a href="#top" data-i18n="nav.contact">Contact</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- === HERO === -->
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div>
+      <div class="eyebrow" data-i18n-html="eyebrow"><b>Technical project manager</b> who builds with AI</div>
+      <h1 id="h1" data-i18n="headline">Turning business workflows into practical AI products.</h1>
+      <p class="lede" data-i18n="lede">Business analysis, delivery management and hands-on AI development — so meetings end in traceable requirements, human approval and work that actually ships.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#work" data-i18n="cta.work">See the flagship project</a>
+        <a class="btn btn-line" href="#demo" data-i18n="cta.demo">Watch the demo</a>
+      </div>
+    </div>
+    <div class="stack" id="stack">
+      <div class="layer l1"><img src="img/mindmap.webp" alt="Final mind map of the synthetic meeting" /></div>
+      <div class="layer l2"><img src="img/requirements.webp" alt="Requirements with cited acceptance criteria" /></div>
+      <div class="layer l3"><img src="img/source-drawer.webp" alt="Original transcript segment opened from a citation" /></div>
+      <span class="tag" data-i18n="tag">Real screens · synthetic demo data</span>
+    </div>
+  </section>
+
+  <!-- === CHAPTER === -->
+  <section class="chapter" id="work" aria-label="Product flow">
+    <div class="pin">
+      <h2 data-i18n-html="ch.title">A meeting goes in. <em>Accountable work</em> comes out.</h2>
+      <div class="track" id="track"></div>
+      <div>
+        <div class="cap" id="cap" aria-live="polite"></div>
+        <div class="timeline" id="timeline" role="tablist" aria-label="Product steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SLIDE === -->
+  <section class="slide-wrap" id="demo">
+    <h2 data-i18n="sl.section">From the product demo</h2>
+    <div class="stage-box" id="stageBox" aria-roledescription="slide" aria-label="Slide 7 of 16: every requirement keeps its source">
+      <div class="deck-stage" id="stage">
+        <div class="sk" data-i18n="sl.kicker">From transcript to requirement</div>
+        <h3 class="st" data-i18n="sl.title">Every requirement keeps its source</h3>
+        <div class="shot"><img src="img/requirements.webp" alt="" /><div class="hl" style="left:86px;top:226px;width:806px;height:157px"></div></div>
+        <svg class="connector" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1090 560 C 1130 560, 1140 470, 1180 470" /></svg>
+        <div class="quote">
+          <div class="meta">S014 · 01:39 · Emily Chen (Speaker 1) · EN</div>
+          <p data-i18n-html="sl.quote">“Let's change the earlier decision: if the original expiry date is within <mark>30 days</mark> of the refund date, extend it to <mark>30 days</mark> after the refund date.”</p>
+        </div>
+        <div class="checks">
+          <div class="check"><i>✓</i><span data-i18n="sl.c1">Quote matches the original segment</span></div>
+          <div class="check"><i>✓</i><span data-i18n="sl.c2">“30 days” found in the cited source</span></div>
+          <div class="check"><i>✓</i><span data-i18n="sl.c3">Replaces DEC-004 — the change is kept</span></div>
+        </div>
+        <div class="sf" data-i18n="sl.foot">Synthetic demo data · real application screen</div>
+        <div class="sp">07 / 16</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn btn-line" id="playBtn" type="button" data-i18n="ctl.pause">Pause</button>
+      <button class="btn btn-line" id="replayBtn" type="button" data-i18n="ctl.replay">Replay</button>
+    </div>
+  </section>
+  <footer data-i18n="foot">Visual direction preview · Lavender &amp; Plum</footer>
+</main>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STEPS = [
+  { img: "img/live-replay.webp", en: "Live bilingual capture: transcript, translation and summary update as people talk.", zh: "实时双语采集：边说边更新转录、译文和摘要。", label: { en: "Capture", zh: "采集" } },
+  { img: "img/mindmap.webp", en: "The mind map grows from decisions, proposals, risks and questions.", zh: "思维导图由决策、提议、风险和问题逐步展开。", label: { en: "Organise", zh: "整理" } },
+  { img: "img/requirements.webp", en: "Requirements and acceptance criteria, each fact linked to its source.", zh: "需求与验收标准，每个事实都链接到出处。", label: { en: "Specify", zh: "成文" } },
+  { img: "img/jira-diff.webp", en: "Jira updates are diffed, approved by a person, and blocked by open questions.", zh: "Jira 更新先比对差异，由人审批，遇阻塞问题即暂停。", label: { en: "Approve", zh: "审批" } },
+  { img: "img/emails.webp", en: "Each owner gets their own follow-up, in their own language.", zh: "每位负责人收到属于自己、用自己语言写的跟进邮件。", label: { en: "Deliver", zh: "交付" } },
+];
+const COPY = { zh: {
+  name: "你的名字", "nav.work": "作品", "nav.demo": "演示", "nav.contact": "联系",
+  eyebrow: "<b>技术项目经理</b>，用 AI 做产品",
+  headline: "把业务流程，变成真正可用的 AI 产品。",
+  lede: "业务分析、交付管理，加上亲手的 AI 开发——让会议的结论变成可追溯的需求、经过人工审批、并且真正落地的工作。",
+  "cta.work": "查看代表作品", "cta.demo": "观看演示", tag: "真实界面 · 模拟演示数据",
+  "ch.title": "会议进来，<em>可追责的工作</em>出去。",
+  "sl.section": "产品演示节选", "sl.kicker": "从转录到需求", "sl.title": "每一条需求都保留出处",
+  "sl.quote": "“我们修改之前的决定：如果原过期日期距离退款日期不足 <mark>30 天</mark>，则延长到退款日期后 <mark>30 天</mark>。”",
+  "sl.c1": "引用与原始片段一致", "sl.c2": "在引用来源中找到“30 天”", "sl.c3": "替代 DEC-004——变更关系被保留",
+  "sl.foot": "模拟演示数据 · 真实软件画面", "ctl.pause": "暂停", "ctl.play": "播放", "ctl.replay": "重播", foot: "视觉方向预览 · Lavender & Plum",
+} };
+let lang = "en";
+
+/* === HERO: split headline into words for the blur-in === */
+const h1 = document.getElementById("h1");
+function splitWords() {
+  const text = h1.textContent;
+  const parts = lang === "zh" ? text.match(/[A-Za-z0-9]+|[^\sA-Za-z0-9]/gu) : text.split(" ");
+  h1.innerHTML = parts.map((w, i) => `<span class="w" style="animation-delay:${0.1 + i * (lang === "zh" ? 0.09 : 0.11)}s">${w}</span>`).join(lang === "zh" ? "" : " ");
+}
+
+/* === I18N === */
+document.querySelectorAll("[data-i18n],[data-i18n-html]").forEach((el) => (el.dataset.en = el.dataset.i18nHtml ? el.innerHTML : el.textContent));
+function setLang(l) {
+  const y = scrollY;
+  lang = l;
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = l === "zh" ? COPY.zh[el.dataset.i18n] ?? el.dataset.en : el.dataset.en));
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = l === "zh" ? COPY.zh[el.dataset.i18nHtml] : el.dataset.en));
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  splitWords();
+  buildTimeline();
+  show(current, true);
+  playBtn.textContent = playing ? (l === "zh" ? "暂停" : "Pause") : (l === "zh" ? "播放" : "Play");
+  scrollTo(0, y);
+}
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+/* === NAV adapts to the dark chapter === */
+const nav = document.getElementById("nav");
+const chapter = document.querySelector(".chapter");
+
+/* === CHAPTER: frames move through one focal position (shared-element style) === */
+const track = document.getElementById("track");
+const frames = STEPS.map((s, i) => {
+  const f = document.createElement("div");
+  f.className = "frame";
+  f.innerHTML = `<img src="${s.img}" alt="" loading="lazy" />`;
+  track.appendChild(f);
+  return f;
+});
+const cap = document.getElementById("cap");
+const timeline = document.getElementById("timeline");
+function buildTimeline() {
+  timeline.innerHTML = STEPS.map((s, i) => `<button type="button" role="tab" data-i="${i}">${s.label[lang]}</button>`).join("");
+  timeline.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    const r = chapter.getBoundingClientRect();
+    const total = chapter.offsetHeight - innerHeight;
+    scrollTo({ top: scrollY + r.top + ((Number(b.dataset.i) + 0.5) / STEPS.length) * total, behavior: reduce ? "auto" : "smooth" });
+  }));
+}
+let current = -1;
+function show(i, force) {
+  if (i === current && !force) return;
+  current = i;
+  frames.forEach((f, k) => {
+    const d = k - i;
+    const x = d * 62, s = d === 0 ? 1 : 0.72, o = Math.abs(d) > 1 ? 0 : d === 0 ? 1 : 0.35;
+    f.style.transform = `translate(calc(-50% + ${x}%), -50%) scale(${s}) rotateY(${d * -8}deg)`;
+    f.style.opacity = o;
+    f.style.filter = d === 0 ? "none" : "blur(2px) saturate(.7)";
+    f.style.zIndex = 10 - Math.abs(d);
+  });
+  timeline.querySelectorAll("button").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", String(k === i)); });
+  cap.textContent = STEPS[i][lang];
+}
+let raf = false;
+function onScroll() {
+  if (raf) return;
+  raf = true;
+  requestAnimationFrame(() => {
+    raf = false;
+    nav.classList.toggle("solid", scrollY > 40);
+    const r = chapter.getBoundingClientRect();
+    nav.classList.toggle("dark", r.top < 60 && r.bottom > 60);
+    const p = Math.min(0.999, Math.max(0, -r.top / (chapter.offsetHeight - innerHeight)));
+    show(Math.floor(p * STEPS.length));
+    // hero layers spread apart as the hero scrolls away
+    const h = Math.min(1, scrollY / innerHeight);
+    document.querySelectorAll(".layer").forEach((l, k) => (l.style.transform = reduce ? "none" : `${getComputedStyle(l).getPropertyValue("--t")} translate(${(k - 1) * h * 60}px, ${-h * 80 * (k + 1)}px)`));
+  });
+}
+addEventListener("scroll", onScroll, { passive: true });
+
+/* === SLIDE: scaled stage; zoom → highlight → connect → verify; hold; loop === */
+const box = document.getElementById("stageBox");
+const stage = document.getElementById("stage");
+const fit = () => (stage.style.transform = `scale(${box.clientWidth / 1920})`);
+new ResizeObserver(fit).observe(box);
+const playBtn = document.getElementById("playBtn");
+let playing = !reduce, timers = [];
+const SEQ = [["s1", 600], ["s2", 1900], ["s3", 3000], ["s4", 4300]];
+function clear() { timers.forEach(clearTimeout); timers = []; }
+function cycle() {
+  clear();
+  box.classList.remove("s1", "s2", "s3", "s4");
+  if (!playing) return;
+  SEQ.forEach(([c, t]) => timers.push(setTimeout(() => box.classList.add(c), t)));
+  timers.push(setTimeout(() => { box.classList.remove("s4", "s3", "s2"); timers.push(setTimeout(() => { box.classList.remove("s1"); timers.push(setTimeout(cycle, 1400)); }, 700)); }, 10500));
+}
+function setPlaying(v) {
+  playing = v;
+  playBtn.textContent = v ? (lang === "zh" ? "暂停" : "Pause") : (lang === "zh" ? "播放" : "Play");
+  if (v) cycle(); else clear();
+}
+playBtn.addEventListener("click", () => setPlaying(!playing));
+document.getElementById("replayBtn").addEventListener("click", () => setPlaying(true));
+new IntersectionObserver(([e]) => { if (reduce) return; if (e.isIntersecting && playing) cycle(); else clear(); }, { threshold: 0.35 }).observe(box);
+if (reduce) { box.classList.add("s1", "s2", "s3", "s4"); playBtn.textContent = "Play"; }
+
+document.querySelectorAll(".layer").forEach((l) => l.addEventListener("animationend", () => { l.style.animation = "none"; l.style.opacity = "1"; onScroll(); }));
+splitWords();
+buildTimeline();
+show(0, true);
+fit();
+onScroll();
+</script>
+</body>
+</html>

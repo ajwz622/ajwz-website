@@ -1,0 +1,185 @@
+{
+  "captured_at": "2026-11-30T11:23:41.719Z",
+  "app_commit": "5d8c94d",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "notes": "All screens are from the running application with synthetic demo data; Jira, Confluence, email and AI run in clearly labelled MOCK mode.",
+  "assets": [
+    {
+      "file": "media/screens/live-replay.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_9c8a8f732bb0b4ac",
+      "ui_language": "en",
+      "shows": "Live capture of the synthetic bilingual meeting: interim + stable segments, side-by-side translation, live summary and mind map updating",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media-src/recordings/01-live-replay.webm",
+      "kind": "recording",
+      "shows": "Starting the live demo replay from the home page; transcript, translation, live summary and mind map update in real time",
+      "data": "synthetic",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/transcript-bilingual.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=live",
+      "ui_language": "en",
+      "shows": "Transcript with original and translation side by side; code-switched Chinese/English segment S002",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/home.png",
+      "kind": "screenshot",
+      "page": "/#/",
+      "ui_language": "en",
+      "shows": "Home page: launcher tiles, recent meetings, synthetic demo scenarios, mock-mode service badges",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/summary.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=summary",
+      "ui_language": "en",
+      "shows": "Final summary with discussion by topic and changes since the live version",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/mindmap.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=summary",
+      "ui_language": "en",
+      "shows": "Final mind map: topics, decisions, rejected/superseded items, actions, questions, conflicts and requirements",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/actions-owners.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=actions",
+      "ui_language": "en",
+      "shows": "Speaker identities confirmed by a human; action items with explicit owners, pending assignment, and due dates resolved from 'next Friday / 下周五'",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/requirements.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=requirements",
+      "ui_language": "en",
+      "shows": "Requirements with Given/When/Then criteria, per-fact citations, blocking questions and conflicts",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/source-drawer.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=requirements",
+      "ui_language": "en",
+      "shows": "Clicking a citation opens the original segment with speaker, timestamp, translation and highlight",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/jira-candidates.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=jira",
+      "ui_language": "en",
+      "shows": "Jira candidates: LOY-101 mentioned in the meeting (update) vs LOY-130 mentioned as separate work; similarity with stated uncertainty",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/jira-diff.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=jira",
+      "ui_language": "en",
+      "shows": "Proposed update for LOY-101: description is appended (existing human content kept); validation warnings; execution blocked by a question",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/emails.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=emails",
+      "ui_language": "en",
+      "shows": "Per-recipient email drafts: different focus and language per owner; unverified recipient blocked; items waiting for an owner",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/confluence-preview.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=confluence",
+      "ui_language": "en",
+      "shows": "Confluence page preview in storage format (mock Confluence), awaiting approval",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/execution-blocked.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=jira",
+      "ui_language": "en",
+      "shows": "Approved Jira update refused at execution: blocking open question OQ-002 must be resolved first",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/approvals-audit.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=approvals",
+      "ui_language": "en",
+      "shows": "Approvals & results: executed Jira update, execution record, external link, audit log",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/evaluation.png",
+      "kind": "screenshot",
+      "page": "/#/evaluation",
+      "ui_language": "en",
+      "shows": "Evaluation page: manual vs AI-assisted runs, scoring definitions",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media/screens/requirements-zh.png",
+      "kind": "screenshot",
+      "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=requirements",
+      "ui_language": "zh",
+      "shows": "Same requirements screen with the Simplified Chinese interface",
+      "source": "real application UI (production build)",
+      "data": "synthetic demo data, mock external services",
+      "commit": "5d8c94d"
+    },
+    {
+      "file": "media-src/recordings/02-review-approve-execute.webm",
+      "kind": "recording",
+      "shows": "Finalize → requirements → open citation → request/approve Jira update → execution blocked → resolve question → execute → per-recipient emails",
+      "data": "synthetic",
+      "commit": "5d8c94d"
+    }
+  ]
+}
