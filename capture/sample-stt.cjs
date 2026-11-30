@@ -143,12 +143,13 @@ async function main() {
     mark("all transcribed and translated", { result: true });
     await sleep(9000);
     mark("end");
+    const stopEpoch = Date.now() / 1000; // screencast sends no frames while the page is static: hold the last one until here
     await cdp.send("Page.stopScreencast");
     await sleep(300);
 
     const b = await api(`/api/meetings/${meetingId}`);
     fs.writeFileSync(path.join(OUT_DIR, "sample-stt-transcript.json"), JSON.stringify(b.segments, null, 2));
-    const list = frames.map((ts, i) => `file '${path.join(FRAMES, `f${String(i).padStart(6, "0")}.jpg`)}'\nduration ${Math.max(0.001, (frames[i + 1] ?? ts + 0.5) - ts).toFixed(4)}`).join("\n");
+    const list = frames.map((ts, i) => `file '${path.join(FRAMES, `f${String(i).padStart(6, "0")}.jpg`)}'\nduration ${Math.max(0.001, (frames[i + 1] ?? stopEpoch) - ts).toFixed(4)}`).join("\n");
     fs.writeFileSync(path.join(WORK, "frames.txt"), `${list}\nfile '${path.join(FRAMES, `f${String(frames.length - 1).padStart(6, "0")}.jpg`)}'\n`);
     const out = path.join(OUT_DIR, "sample-stt-raw.mp4");
     execSync(`ffmpeg -y -loglevel error -f concat -safe 0 -i ${path.join(WORK, "frames.txt")} -vf "fps=30,scale=1920:1200:flags=lanczos,format=yuv420p" -c:v libx264 -preset slow -crf 20 -movflags +faststart ${out}`);
