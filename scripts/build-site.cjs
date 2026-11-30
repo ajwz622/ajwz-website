@@ -13,6 +13,10 @@ fs.mkdirSync(out, { recursive: true });
 fs.copyFileSync(path.join(root, "previews/src/pearl-rose-v2.html"), path.join(out, "index.html"));
 fs.cpSync(path.join(root, "previews/media"), path.join(out, "media"), { recursive: true });
 
+// Prototypes awaiting review (noindex).
+fs.cpSync(path.join(root, "prototypes/tree"), path.join(out, "preview/tree"), { recursive: true });
+fs.cpSync(path.join(root, "prototypes/review"), path.join(out, "preview/review"), { recursive: true });
+
 fs.writeFileSync(path.join(out, "CNAME"), "ajwz.com.au\n");
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 fs.copyFileSync(path.join(root, "site/404.html"), path.join(out, "404.html"));

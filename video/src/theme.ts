@@ -15,6 +15,8 @@ export const C = {
   ink: "#3a2430",
   muted: "#8b6f7b",
   line: "rgba(168, 50, 94, 0.14)",
+  gold: "#e8b65c",
+  leaf: "#7fa27a",
 };
 export const SANS = '"Instrument Sans", "WenQuanYi Zen Hei", "Noto Sans SC", system-ui, sans-serif';
 export const SERIF = '"Instrument Serif", Georgia, serif';

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "en-0",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "Hi! I'm Zhen's guide. My voice is synthetic, and so am I.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "en-1",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "Zhen Jia is a Technical Project Manager.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "en-2",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "She turns complex business needs into delivery that teams can actually act on.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "en-3",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "Here's one of her projects: an AI meeting assistant.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "en-4",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "The meeting starts.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "en-5",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "Every speaker is transcribed, with a timestamp.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "en-6",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "And each line is translated: English to Chinese, and Chinese to English.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "en-7",
+  "lang": "en",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "text": "Nothing reaches Jira or Confluence until a person approves it.",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-0",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "你好！我是 Zhen 的导览助手，我的声音是合成的。",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-1",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "Zhen Jia 是一名技术项目经理。",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-2",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "她擅长把复杂的业务需求，变成团队可以执行的交付。",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-3",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "来看她的一个项目：AI 会议助手。",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-4",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "会议开始。",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-5",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "每位发言人的话都会被转录，并带上时间戳。",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-6",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "每一句都会翻译：英文译成中文，中文译成英文。",
+  "pause_after": 0.45
+ },
+ {
+  "id": "zh-7",
+  "lang": "zh",
+  "voice": "zf_xiaoxiao",
+  "text": "在有人审批之前，任何内容都不会写入 Jira 或 Confluence。",
+  "pause_after": 0.45
+ }
+]
