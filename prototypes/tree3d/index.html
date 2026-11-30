@@ -49,7 +49,8 @@ header.nav { position: sticky; top: 0; z-index: 30; background: rgba(251, 247, 2
 .scene { position: sticky; top: 76px; height: calc(100vh - 92px); min-height: 520px; border-radius: 28px; overflow: hidden; margin: 16px 0; box-shadow: 0 30px 60px -40px rgba(90, 29, 57, .5), 0 0 0 1px var(--line); }
 .scene { background: linear-gradient(180deg, #bcd8ea 0%, #dcebf2 42%, #f7ece6 100%); }
 #garden { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.fallback { position: absolute; inset: 0; display: grid; place-items: end center; padding: 60px; color: var(--muted); background: radial-gradient(60% 40% at 50% 70%, #b9d3a6, transparent 70%); }
+.fallback[hidden] { display: none; }
+.fallback { position: absolute; inset: 0; display: grid; place-items: end center; padding: 60px; color: var(--muted); background: #9cc7e8 url(img/scene-still.webp) center / cover no-repeat; }
 .stage-chip { position: absolute; left: 16px; top: 14px; background: rgba(255,255,255,.92); border-radius: 999px; padding: 6px 14px; font-weight: 600; color: var(--berry-deep); font-size: 14px; box-shadow: 0 6px 16px -10px rgba(90,29,57,.6); }
 .scene-cap button { border: 0; background: rgba(255,255,255,.85); padding: 4px 10px; border-radius: 999px; font-size: 12px; color: var(--muted); }
 .sky-unused { position: absolute; inset: 0; background:
@@ -167,7 +168,7 @@ footer .sig { font-family: var(--serif); font-size: 26px; color: var(--berry-dee
 <div class="layout" id="top">
   <aside class="scene" aria-hidden="true">
     <canvas id="garden"></canvas>
-    <div class="fallback" id="fallback" hidden>Career garden · static view</div>
+    <div class="fallback" id="fallback" hidden role="img" aria-label="Career tree above a seaside town (static view)"></div>
     <div class="stage-chip" id="stageChip">Welcome</div>
     <div class="scene-cap"><span data-i18n="scene.cap">Career tree · real dates · real-time 3D</span><button type="button" id="lite" data-i18n="scene.lite">Lite mode</button></div>
   </aside>
@@ -438,7 +439,7 @@ import { createGarden } from "./scene.js";
   const canvasEl = document.getElementById("garden");
   const lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) || !window.WebGLRenderingContext;
   let lite = false; try { lite = localStorage.getItem("lite") === "1"; } catch {}
-  function startGarden() { if (garden || lite || lowEnd) { document.getElementById("fallback").hidden = !(lite || lowEnd); return; } try { garden = createGarden(canvasEl); garden.setStation(step, true); } catch (e) { document.getElementById("fallback").hidden = false; } }
+  function startGarden() { if (garden || lite || lowEnd) { document.getElementById("fallback").hidden = !(lite || lowEnd); return; } try { garden = createGarden(canvasEl); garden.setStation(step, true); if (new URLSearchParams(location.search).has("debug")) window.__garden = garden; } catch (e) { document.getElementById("fallback").hidden = false; } }
   document.getElementById("lite").addEventListener("click", () => { lite = !lite; try { localStorage.setItem("lite", lite ? "1" : "0"); } catch {} location.reload(); });
   const guide = document.getElementById("guide");
   const gText = document.getElementById("gText");

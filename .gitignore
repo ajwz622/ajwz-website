@@ -15,3 +15,6 @@ _site/
 voice/out/
 video/public/sample/
 video/src/sample-timings.json
+
+# generated meeting audio (regenerate with voice/meeting_audio.py)
+media-src/amda/*.wav

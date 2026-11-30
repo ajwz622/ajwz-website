@@ -1,0 +1,5 @@
+[
+  {"id": "stt-intro", "lang": "en", "voice": "af_bella", "speed": 1.1, "text": "This is a real run. A synthetic bilingual meeting plays into the app's microphone."},
+  {"id": "stt-mid", "lang": "en", "voice": "af_bella", "speed": 1.1, "text": "Whisper transcribes each chunk on this machine. Claude translates every line."},
+  {"id": "stt-outro", "lang": "en", "voice": "af_bella", "speed": 1.1, "text": "Every line now has both languages, ready for a person to review."}
+]

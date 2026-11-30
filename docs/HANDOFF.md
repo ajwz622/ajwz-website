@@ -39,6 +39,22 @@ Read this first in a new session. The full requirements are in Zhen's latest bri
 - Narration scripts: `docs/FULL_DEMO_SCRIPT.md`, 17 chapters EN/ZH. Extend it to the function list in the latest brief.
 - Measured scroll performance on v2: 58.9 fps at 4× CPU throttle.
 
+## Progress on 2026-11-30 (second session)
+- **Done: step 1.** The scenario variant `points-refund-amda` is in the app (`data/demo/scenarios/points-refund-amda.json` and `data/eval-keys/points-refund-amda.key.json`). It is generated from `points-refund` with LOY-101 → AMDA-1 and LOY-130 → AMDA-2. All 42 tests pass.
+  - Meeting audio: `media-src/amda/meeting-amda-full.wav` (full meeting) and `media-src/amda/sample-meeting.wav` (30 s: lines 0, 1, 5, 6 and 7, packed with `--lines 0,1,5,6,7 --gap 0.7`). Both are git-ignored; regenerate them with `voice/meeting_audio.py`.
+- **App fixes found while recording:**
+  - `LivePanel` treated only `stt.mode === "real"` as available, so in `local-whisper` mode both the microphone and the upload were disabled.
+  - The header badge showed "STT · OFF"; it now shows "STT · LOCAL".
+- **Step 2 is built but not finished:** the Claude part still needs a session that has the key.
+  - `capture/sample-stt.cjs` records the real app. Chromium's fake mic plays the meeting audio into browser-mic capture, which goes to local Whisper and then to the translation jobs.
+  - `voice/sample_cut.py` makes the final cut, about 45 s: intro, meeting in real time, the Whisper wait sped up with the factor shown on screen, then the result. Narration is in Bella (`voice/sample-stt-lines.json`).
+  - Validated with mock AI: the badge reads "translation: NOT CONNECTED (mock)". **To finish, in a new session where the key is present:**
+    1. Start Whisper.
+    2. Run `APP_DIR=../ai-meeting-delivery-assistant node capture/sample-stt.cjs`.
+    3. Run `python3 voice/sample_cut.py`.
+    4. Check `media-src/recordings/sample-stt.mp4`.
+- **Step 3 has a first version:** `prototypes/tree3d/scene.js` is rewritten to the approved reference. Lite mode now shows a painted still (`img/scene-still.webp`) instead of a plain gradient. A pre-existing bug is fixed: `.fallback{display:grid}` overrode `[hidden]`, so a haze always covered the canvas. Measured: 55 draw calls and about 73k triangles; scene build is about 1.2–1.5 s of main thread at 4× CPU throttle (SwiftShader, no GPU here).
+
 ## Next steps, in order
 1. **Scenario variant `points-refund-amda`:** replace LOY-101 → AMDA-1 and LOY-130 → AMDA-2 in the app's demo scenario and its references.
    - Regenerate the meeting audio: `voice/meeting_audio.py`. Speaker 4 uses `zf_xiaobei`, which Whisper transcribed better.
