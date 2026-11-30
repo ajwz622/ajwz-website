@@ -1,0 +1,20 @@
+{
+  "label": "ablate-lp-no-glow",
+  "url": "file:///tmp/claude-0/-home-user-ai-meeting-delivery-assistant/9ddfd78d-5bba-5ef8-892e-cd6957238798/scratchpad/abl/lp-no-glow.html",
+  "cpu_throttle": "4x",
+  "scroll_ms": 3366,
+  "frames": 354,
+  "avg_fps": 46.6,
+  "p95_frame_ms": 50,
+  "frames_over_33ms": 40,
+  "frames_over_50ms": 13,
+  "long_tasks": 0,
+  "long_task_ms_total": 0,
+  "trace_ms": {
+    "layout": 7,
+    "recalc_style": 247,
+    "paint": 327,
+    "composite_layers": 88,
+    "image_decode": 47
+  }
+}

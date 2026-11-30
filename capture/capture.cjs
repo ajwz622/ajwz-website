@@ -38,7 +38,8 @@ async function main() {
   fs.rmSync(DATA, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(REC, { recursive: true });
-  const server = spawn("npx", ["tsx", "server/index.ts"], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), DATA_DIR: DATA, NODE_ENV: "production", AI_PROVIDER: "mock", JIRA_MODE: "mock", CONFLUENCE_MODE: "mock", EMAIL_MODE: "mock", OPENAI_API_KEY: "", ANTHROPIC_API_KEY: "" }, stdio: "ignore" });
+  try { execSync(`kill $(lsof -t -i:${PORT}) 2>/dev/null || true`); } catch {}
+  const server = spawn("npx", ["tsx", "server/index.ts"], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), DATA_DIR: DATA, NODE_ENV: "production", AI_PROVIDER: "mock", JIRA_MODE: "mock", CONFLUENCE_MODE: "mock", EMAIL_MODE: "mock", OPENAI_API_KEY: "", ANTHROPIC_API_KEY: "" }, stdio: "ignore", detached: true });
   try {
     for (let i = 0; i < 40; i++) {
       try {
@@ -230,7 +231,7 @@ async function main() {
 
     await browser.close();
   } finally {
-    server.kill();
+    try { process.kill(-server.pid, "SIGTERM"); } catch {}
   }
   fs.writeFileSync(path.join(ROOT, "portfolio/media-src/manifest.json"), JSON.stringify({ captured_at: new Date().toISOString(), app_commit: commit, viewport: VIEW, notes: "All screens are from the running application with synthetic demo data; Jira, Confluence, email and AI run in clearly labelled MOCK mode.", assets: manifest }, null, 2));
   console.log(`done: ${manifest.length} assets`);

@@ -1,0 +1,20 @@
+{
+  "label": "ablate-pr-no-ambient-no-navblur",
+  "url": "file:///tmp/claude-0/-home-user-ai-meeting-delivery-assistant/9ddfd78d-5bba-5ef8-892e-cd6957238798/scratchpad/abl/no-ambient-no-navblur.html",
+  "cpu_throttle": "4x",
+  "scroll_ms": 1880,
+  "frames": 358,
+  "avg_fps": 59,
+  "p95_frame_ms": 16.8,
+  "frames_over_33ms": 2,
+  "frames_over_50ms": 1,
+  "long_tasks": 0,
+  "long_task_ms_total": 0,
+  "trace_ms": {
+    "layout": 44,
+    "recalc_style": 215,
+    "paint": 362,
+    "composite_layers": 120,
+    "image_decode": 85
+  }
+}
