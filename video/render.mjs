@@ -28,6 +28,6 @@ if (still !== undefined) {
   }
 } else {
   const output = path.join(here, `out/${id}.mp4`);
-  await renderMedia({ composition, serveUrl, codec: "h264", crf: 20, output, browserExecutable, concurrency: 4, onProgress: ({ progress }) => process.stdout.write(`\r${Math.round(progress * 100)}%`) });
+  await renderMedia({ composition, serveUrl, codec: "h264", crf: 20, outputLocation: output, browserExecutable, concurrency: 4, onProgress: ({ progress }) => { const p = Math.round(progress * 100); if (p % 10 === 0 && p !== globalThis.__p) { globalThis.__p = p; console.log(`${p}%`); } } });
   console.log(`\n${output}`);
 }

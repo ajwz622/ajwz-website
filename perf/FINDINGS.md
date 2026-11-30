@@ -38,3 +38,28 @@ Cause: CSS filters on large, transitioning image layers; secondary: per-frame `g
 4. Scroll handlers: one rAF-coalesced read per frame; writes only when the step changes; no layout reads after writes.
 5. Animations run only while their section is visible (IntersectionObserver), are cancelled on exit, and honour `prefers-reduced-motion`.
 6. Video and heavy images load on demand (`preload="none"`, `loading="lazy"`, sized `width/height`), one playing video at a time.
+
+## After: Pearl & Rose v2 (`previews/src/pearl-rose-v2.html`)
+The method is the same as above: the same script, 1440×900 viewport and 4× CPU throttle, scrolling the whole page with the wheel. The hero video plays while it is visible, and the information-flow section runs its step transitions and citation-link drawing during the scroll.
+
+| Page | avg fps | p95 frame | frames >33 ms | frames >50 ms | long tasks |
+|---|---|---|---|---|---|
+| Pearl & Rose v1 (before) | 7.4 | 216.7 ms | 87 | 87 | 0 |
+| **Pearl & Rose v2 (after)** | **58.9** | **16.8 ms** | 2 | 0 | 0 |
+| Pearl & Rose v2, 6× throttle (stress) | 54.7 | 33.3 ms | 7 | 2 | 0 |
+
+Trace time during the scroll (ms), v1 → v2:
+- layout: 24 → 21
+- style: 122 → 152
+- paint: 278 → 251
+- composite: 43 → 77
+- image decode: 78 → 0
+
+Style and composite time rose a little. That comes from the sticky board and the video layer, and stays well inside the frame budget.
+
+What changed in v2, by rule:
+1. There are no `filter: blur()`, `backdrop-filter` or `mix-blend-mode` declarations anywhere. The hero light is two static radial gradients.
+2. The flow section has no scroll listener. An IntersectionObserver detects step changes, and layout is read (`getBoundingClientRect`) only on a step change or a resize, inside one rAF.
+3. The shared-element "travel" uses a Web Animations API transform/opacity animation on one small element. Citation links are a single small SVG animated with `stroke-dashoffset`.
+4. The video plays only while it is at least 25% visible. Sections that are off-screen get `.paused`, which stops their CSS animations. `prefers-reduced-motion` disables motion and autoplay.
+5. Only one video is on the page. The poster is a 23 KB WebP, and the video is 2 MB (1440×900, H.264 CRF 25, faststart).

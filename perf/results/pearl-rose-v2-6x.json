@@ -1,0 +1,20 @@
+{
+  "label": "pearl-rose-v2-6x",
+  "url": "http://localhost:8777/pearl-rose-v2.html",
+  "cpu_throttle": "6x",
+  "scroll_ms": 2483,
+  "frames": 353,
+  "avg_fps": 54.7,
+  "p95_frame_ms": 33.3,
+  "frames_over_33ms": 7,
+  "frames_over_50ms": 2,
+  "long_tasks": 0,
+  "long_task_ms_total": 0,
+  "trace_ms": {
+    "layout": 41,
+    "recalc_style": 285,
+    "paint": 341,
+    "composite_layers": 140,
+    "image_decode": 0
+  }
+}

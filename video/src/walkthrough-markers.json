@@ -1,0 +1,207 @@
+{
+  "app_commit": "686a6be",
+  "recorded_at": "2026-11-30T12:35:27.430Z",
+  "meeting_id": "mtg_42b42b0d37a0111c",
+  "duration_s": 283.766667,
+  "frames": 3876,
+  "screencast_start_epoch": 1796041675.578346,
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "scale": 1.5,
+  "modes": {
+    "ai": "mock heuristic provider",
+    "transcript": "synthetic demo script replayed as live text (no audio)",
+    "jira": "mock",
+    "confluence": "mock",
+    "email": "mock outbox"
+  },
+  "overlay": "Cursor and click ripple drawn by the recorder (demo aid, not part of the product UI)",
+  "markers": [
+    {
+      "chapter": 1,
+      "label": "Home: start a new meeting",
+      "t": 1.52
+    },
+    {
+      "chapter": 1,
+      "label": "Title, date, time zone",
+      "t": 3.4
+    },
+    {
+      "chapter": 1,
+      "label": "Participants",
+      "t": 10.61
+    },
+    {
+      "chapter": 1,
+      "label": "Languages: bilingual live translation and outputs",
+      "t": 24.68
+    },
+    {
+      "chapter": 1,
+      "label": "Choose the demo source",
+      "t": 31.73
+    },
+    {
+      "chapter": 1,
+      "label": "Start meeting (consent)",
+      "t": 34.16,
+      "end": 40.004
+    },
+    {
+      "chapter": 2,
+      "label": "Live: transcript + translation + summary + mind map",
+      "t": 40
+    },
+    {
+      "chapter": 2,
+      "label": "Code-switched speech and Chinese → English",
+      "t": 70.54
+    },
+    {
+      "chapter": 2,
+      "label": "Mind map grows as items are recognised",
+      "t": 111.81
+    },
+    {
+      "chapter": 2,
+      "label": "Confirm speaker identities (human step)",
+      "t": 121.62,
+      "end": 132.477
+    },
+    {
+      "chapter": 3,
+      "label": "End meeting & finalize",
+      "t": 132.48
+    },
+    {
+      "chapter": 3,
+      "label": "Processing: real job states",
+      "t": 135.31,
+      "end": 137.316
+    },
+    {
+      "chapter": 4,
+      "label": "Final summary and changes since live",
+      "t": 137.32
+    },
+    {
+      "chapter": 4,
+      "label": "Final mind map",
+      "t": 140.88
+    },
+    {
+      "chapter": 4,
+      "label": "Decisions, actions and owners",
+      "t": 145.17
+    },
+    {
+      "chapter": 4,
+      "label": "Requirements and acceptance criteria",
+      "t": 151.77
+    },
+    {
+      "chapter": 4,
+      "label": "Open a citation: original words",
+      "t": 154.93,
+      "end": 159.911
+    },
+    {
+      "chapter": 5,
+      "label": "Blocking question: 500 what?",
+      "t": 159.91
+    },
+    {
+      "chapter": 5,
+      "label": "Human correction of the criterion",
+      "t": 167.27
+    },
+    {
+      "chapter": 5,
+      "label": "Updated draft: new version, other language flagged for review",
+      "t": 177.54,
+      "end": 180.635
+    },
+    {
+      "chapter": 6,
+      "label": "Confluence preview",
+      "t": 180.63
+    },
+    {
+      "chapter": 6,
+      "label": "Approve this version and publish",
+      "t": 186.06
+    },
+    {
+      "chapter": 6,
+      "label": "Open the created page (mock Confluence)",
+      "t": 193.12,
+      "end": 203.918
+    },
+    {
+      "chapter": 7,
+      "label": "New issue: project, type, summary, description, criteria",
+      "t": 203.92
+    },
+    {
+      "chapter": 7,
+      "label": "Approve and create",
+      "t": 209.09
+    },
+    {
+      "chapter": 7,
+      "label": "Returned key LOY-143: open the issue",
+      "t": 217.01
+    },
+    {
+      "chapter": 7,
+      "label": "Existing issue: LOY-101 matched from the meeting",
+      "t": 222.12
+    },
+    {
+      "chapter": 7,
+      "label": "Diff: append keeps existing text",
+      "t": 227.72
+    },
+    {
+      "chapter": 7,
+      "label": "Approve and update",
+      "t": 232.03
+    },
+    {
+      "chapter": 7,
+      "label": "Check LOY-101 after the update",
+      "t": 239,
+      "end": 244.588
+    },
+    {
+      "chapter": 8,
+      "label": "Owner emails with real links",
+      "t": 244.59
+    },
+    {
+      "chapter": 8,
+      "label": "Wang Lei: check recipient and body",
+      "t": 247.59
+    },
+    {
+      "chapter": 8,
+      "label": "David Park: check recipient and body",
+      "t": 258.1
+    },
+    {
+      "chapter": 8,
+      "label": "Sent: mock outbox",
+      "t": 268.64,
+      "end": 275.867
+    },
+    {
+      "chapter": 9,
+      "label": "Delivery overview: one meeting, every result",
+      "t": 275.87,
+      "end": 285.708
+    }
+  ]
+}

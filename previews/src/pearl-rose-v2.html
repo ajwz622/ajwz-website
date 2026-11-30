@@ -57,7 +57,8 @@ h1 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-
 .btn.primary:hover { background: #962a52; }
 
 .stage { margin-top: 32px; position: relative; }
-.window { position: relative; border-radius: 22px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow), 0 0 0 1px var(--line); aspect-ratio: 16 / 10; }
+/* The video already contains the framed app window (rendered by Remotion), so no extra frame here. */
+.window { position: relative; border-radius: 22px; overflow: hidden; background: var(--pearl); aspect-ratio: 16 / 10; }
 .window video, .window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .vctl { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 2; }
 .vctl button { border: 0; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); box-shadow: 0 4px 14px -6px rgba(90, 29, 57, 0.55); cursor: pointer; display: grid; place-items: center; transition: transform 0.15s var(--ease); }
@@ -107,7 +108,7 @@ h2 { font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; le
 .cite { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 1px 8px; margin-left: 4px; font: 600 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--berry); cursor: pointer; transition: background 0.15s, transform 0.15s var(--ease); }
 .cite:hover { background: var(--mist); }
 .cite:active { transform: scale(0.94); }
-.mind { position: relative; height: 140px; }
+.mind { position: relative; height: 172px; }
 .node { position: absolute; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); white-space: nowrap; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
 .node.root { left: 0; top: 52px; background: var(--berry-deep); color: #fff; border-color: var(--berry-deep); }
 .node.t1 { left: 36%; top: 8px; }
@@ -283,11 +284,11 @@ footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-dee
           <div class="panel p-mind p-off" id="pMind">
             <div class="lbl"><span data-i18n="b.mind">Mind map</span><span>live</span></div>
             <div class="mind">
-              <svg aria-hidden="true"><path d="M70 66 C110 66 110 24 150 24" stroke="#e5a1b5" fill="none"/><path d="M70 66 C110 66 110 110 150 110" stroke="#e5a1b5" fill="none"/></svg>
+              <svg aria-hidden="true"><path d="M70 66 C110 66 110 24 150 24" stroke="#e5a1b5" fill="none"/><path d="M70 66 C110 66 110 110 150 110" stroke="#e5a1b5" fill="none"/><path d="M170 124 C170 140 120 140 110 150" stroke="#e5a1b5" fill="none"/></svg>
               <div class="node root">Meeting</div>
               <div class="node t1">Refund rules</div>
               <div class="node t2">Customer service tooling</div>
-              <div class="node leaf off" id="leaf" style="top:132px;left:42%">Points refund tool <button class="cite" type="button" data-ref="u29">S029</button></div>
+              <div class="node leaf off" id="leaf" style="top:138px;left:22%">Points refund tool <button class="cite" type="button" data-ref="u29">S029</button></div>
             </div>
           </div>
           <div class="panel p-req p-off" id="pReq">
@@ -342,7 +343,7 @@ footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-dee
       <article class="st exec" aria-label="External execution">
         <div class="kind"><span class="dot" style="background:#f3cdd8"></span><span data-i18n="st.exec">External execution · mock Jira</span></div>
         <div id="exIdle"><h3 data-i18n="st.exec.wait">Waiting for an approval</h3><p data-i18n="st.exec.p">Runs only for an approved, current version. It is idempotent: an unknown outcome is checked before any retry.</p></div>
-        <div id="exDone" hidden><div style="display:flex;align-items:center;gap:10px"><span class="check" aria-hidden="true">✓</span><span class="key">LOY-143</span></div><p data-i18n="st.exec.done">Created in mock Jira · idempotency key amda-39bf8faef0</p></div>
+        <div id="exDone" hidden><div style="display:flex;align-items:center;gap:10px"><span class="check" aria-hidden="true">✓</span><span class="key">LOY-143</span></div><p data-i18n="st.exec.done">Created in mock Jira. The execution record keeps an idempotency key, so a retry cannot create a second issue.</p></div>
         <div class="row"><button class="btn" type="button" id="exBtn" disabled data-i18n="st.run">Execute</button></div>
       </article>
     </div>
@@ -395,7 +396,7 @@ footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-dee
     "st.proc": "后台处理", "st.proc.h": "正在生成会议终稿", "job.sum": "最终摘要", "job.req": "需求与验收标准", "job.jira": "Jira 匹配", "job.queued": "排队中",
     "st.proc.p": "持久化任务队列：重启后不丢失，失败按退避策略重试。此阶段不会有任何内容发出应用。",
     "st.appr": "人工审批", "st.appr.h": "新建 Jira 工单", "st.stale": "审批后内容已改动，原审批失效，请重新审批。", "st.approve": "审批此版本", "st.edit": "修改内容",
-    "st.exec": "外部执行 · 模拟 Jira", "st.exec.wait": "等待审批", "st.exec.p": "只对已审批的当前版本执行，且具备幂等性：结果未知时，会先核实再决定是否重试。", "st.exec.done": "已在模拟 Jira 中创建 · 幂等键 amda-39bf8faef0", "st.run": "执行",
+    "st.exec": "外部执行 · 模拟 Jira", "st.exec.wait": "等待审批", "st.exec.p": "只对已审批的当前版本执行，且具备幂等性：结果未知时，会先核实再决定是否重试。", "st.exec.done": "已在模拟 Jira 中创建。执行记录保存幂等键，重试也不会重复建单。", "st.run": "执行",
     "fl.draft": "草稿", "fl.approved": "已审批 v1", "fl.executing": "执行中", "fl.done": "完成 · LOY-143",
     "ch.eyebrow": "一段连续录制", "ch.title": "完整演示，共九章", "ch.lede": "同一场会议从头到尾，约 4 分半。带章节、暂停、重播和全屏的播放器将在下一版加入。",
     "foot.p": "借助 Claude 和 Codex 构建，大部分代码由 AI 编写。范围和验收标准由我制定，测试由我运行，每一项说法都对照证据核实。"
@@ -405,13 +406,13 @@ footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-dee
   document.querySelectorAll("[data-i18n-html]").forEach((el) => (EN[el.dataset.i18nHtml] = el.innerHTML));
   const CH = [
     ["0:01", "Create and start", "新建并开始会议", "Title, time zone, six participants, two-way translation, demo source, consent", "标题、时区、六位参会人、双向翻译、演示来源、知情同意"],
-    ["0:39", "Live", "会议进行中", "Bilingual transcript, live summary, mind map growing, speakers confirmed by a person", "双语转录、实时摘要、思维导图生长，说话人由人确认"],
+    ["0:40", "Live", "会议进行中", "Bilingual transcript, live summary, mind map growing, speakers confirmed by a person", "双语转录、实时摘要、思维导图生长，说话人由人确认"],
     ["2:12", "End and process", "结束与处理", "Real job states from queued to running to done", "真实任务状态：排队、运行、完成"],
     ["2:17", "Review", "审阅", "Summary, decisions, owners, requirements and criteria; open a citation", "摘要、决策、负责人、需求与标准；打开引用"],
     ["2:39", "Resolve and correct", "澄清与修正", "500 = CNY, confirmed by Finance; a person edits a criterion, which creates a new version", "500 = 人民币，财务确认；人工修改标准，生成新版本"],
     ["3:00", "Confluence (mock)", "Confluence（模拟）", "Preview, approve, publish, open the page", "预览、审批、发布、打开页面"],
     ["3:23", "Jira (mock)", "Jira（模拟）", "Create LOY-143; update LOY-101 with an append-only diff", "新建 LOY-143；以仅追加的差异更新 LOY-101"],
-    ["4:03", "Owner emails (mock)", "负责人邮件（模拟）", "Wang Lei in Chinese, David Park in English, with working links", "王磊收中文、David Park 收英文，链接可用"],
+    ["4:04", "Owner emails (mock)", "负责人邮件（模拟）", "Wang Lei in Chinese, David Park in English, with working links", "王磊收中文、David Park 收英文，链接可用"],
     ["4:35", "Overview", "交付总览", "Everything one meeting produced, in one place", "一场会议的全部产出，一处可见"],
   ];
   let lang = "en";

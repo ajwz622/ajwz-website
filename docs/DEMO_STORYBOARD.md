@@ -70,4 +70,43 @@ Nothing is reordered. No result is shown before the action that produces it.
 ## Chapter markers (from the latest recording)
 
 <!-- markers:start -->
+| Chapter | t (s) | Marker |
+|---|---|---|
+| 1 | 1.5 | Home: start a new meeting |
+| 1 | 3.4 | Title, date, time zone |
+| 1 | 10.6 | Participants |
+| 1 | 24.7 | Languages: bilingual live translation and outputs |
+| 1 | 31.7 | Choose the demo source |
+| 1 | 34.2 | Start meeting (consent) |
+| 2 | 40.0 | Live: transcript + translation + summary + mind map |
+| 2 | 70.5 | Code-switched speech and Chinese → English |
+| 2 | 111.8 | Mind map grows as items are recognised |
+| 2 | 121.6 | Confirm speaker identities (human step) |
+| 3 | 132.5 | End meeting & finalize |
+| 3 | 135.3 | Processing: real job states |
+| 4 | 137.3 | Final summary and changes since live |
+| 4 | 140.9 | Final mind map |
+| 4 | 145.2 | Decisions, actions and owners |
+| 4 | 151.8 | Requirements and acceptance criteria |
+| 4 | 154.9 | Open a citation: original words |
+| 5 | 159.9 | Blocking question: 500 what? |
+| 5 | 167.3 | Human correction of the criterion |
+| 5 | 177.5 | Updated draft: new version, other language flagged for review |
+| 6 | 180.6 | Confluence preview |
+| 6 | 186.1 | Approve this version and publish |
+| 6 | 193.1 | Open the created page (mock Confluence) |
+| 7 | 203.9 | New issue: project, type, summary, description, criteria |
+| 7 | 209.1 | Approve and create |
+| 7 | 217.0 | Returned key LOY-143: open the issue |
+| 7 | 222.1 | Existing issue: LOY-101 matched from the meeting |
+| 7 | 227.7 | Diff: append keeps existing text |
+| 7 | 232.0 | Approve and update |
+| 7 | 239.0 | Check LOY-101 after the update |
+| 8 | 244.6 | Owner emails with real links |
+| 8 | 247.6 | Wang Lei: check recipient and body |
+| 8 | 258.1 | David Park: check recipient and body |
+| 8 | 268.6 | Sent: mock outbox |
+| 9 | 275.9 | Delivery overview: one meeting, every result |
+
+Recording: 283.8 s, 3876 frames, app commit `686a6be`, recorded 2026-11-30.
 <!-- markers:end -->

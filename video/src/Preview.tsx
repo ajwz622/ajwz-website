@@ -36,7 +36,7 @@ export const Preview: React.FC = () => {
       <Intro until={introF} />
       <AbsoluteFill
         style={{
-          opacity: winIn * (1 - winOut * 0.85),
+          opacity: winIn * (1 - winOut),
           transform: `translateY(${(1 - winIn) * 60}px) scale(${0.96 + 0.04 * winIn - winOut * 0.04})`,
         }}
       >
