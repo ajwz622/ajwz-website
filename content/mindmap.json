@@ -1,5 +1,5 @@
 {
- "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. MBTI · ESTJ branch, root intro and the four root tags supplied by Zhen on 2026-12-01 (not draft). Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; strengths aligned with the root tags; MBTI rewritten for a broad HR audience; contact (roles, work rights, CV); new 'At a glance' branch; two AI work nodes. Updated again 2026-12-02 at Zhen's request: removed the 'At a glance' branch, the CV download and the 'Growth path' node; new s6-r and edu-d wording; added s7 'Managing vendors' under stakeholder & vendor management; shorter trailer caption (verification status stays in 'What is verified').",
+ "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. MBTI · ESTJ branch, root intro and the four root tags supplied by Zhen on 2026-12-01 (not draft). Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; strengths aligned with the root tags; MBTI rewritten for a broad HR audience; contact (roles, work rights, CV); new 'At a glance' branch; two AI work nodes. Updated again 2026-12-02 at Zhen's request: removed the 'At a glance' branch, the CV download and the 'Growth path' node; new s6-r and edu-d wording; added s7 'Managing vendors' under stakeholder & vendor management; shorter trailer caption (verification status stays in 'What is verified'). Trailer replaced with v8 (with sound) on 2026-12-02.",
  "root": {
   "id": "root",
   "kind": "root",
@@ -1409,8 +1409,8 @@
        "zh": "观看宣传片"
       },
       "body": {
-       "en": "61 s motion trailer, no sound. Real app screens with a synthetic meeting.",
-       "zh": "61 秒动态宣传片，无声。真实应用画面 + 合成会议。"
+       "en": "61 s motion trailer with sound. Real app screens with a synthetic meeting.",
+       "zh": "61 秒动态宣传片，有声。真实应用画面 + 合成会议。"
       }
      },
      {

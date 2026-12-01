@@ -1,5 +1,5 @@
 {
- "_source": "AI avatar Q&A for the home page (2026-12-01). Facts come from content/profile.json and content/mindmap.json. Answers marked \"draft\": true (PM scenarios, weaknesses etc.) are written in Zhen's voice on her behalf and need her review. Poses: greet, smile, scan (check the laptop), think, talk. Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; hire/strengths/ESTJ/E/S/T/J/remote answers rewritten as supplied by Zhen.",
+ "_source": "AI avatar Q&A for the home page (2026-12-01). Facts come from content/profile.json and content/mindmap.json. Answers marked \"draft\": true (PM scenarios, weaknesses etc.) are written in Zhen's voice on her behalf and need her review. Poses: greet, smile, scan (check the laptop), think, talk. Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; hire/strengths/ESTJ/E/S/T/J/remote answers rewritten as supplied by Zhen. Poses updated 2026-12-02 for the animated v3 character: greet, smile (happy hop), scan (laptop), think, confused, pout, talk (hologram), bye (sad).",
  "greeting": [
   {
    "en": "Hi, I'm Zhen's AI avatar. Ask me about my work, or how I'd handle a project situation, like a delay.",
@@ -110,7 +110,7 @@
     "en": "I'm Zhen's AI avatar: a scripted version of her, written from her verified profile and how she works. I'm not a live AI model, so for anything important, message the real Zhen on LinkedIn.",
     "zh": "我是 Zhen 的 AI 分身：根据她已核实的资料和工作方式预先写好的“她”。我不是实时 AI 模型，重要的事请在 LinkedIn 上找真正的 Zhen。"
    },
-   "pose": "smile",
+   "pose": "pout",
    "next": [
     "contact",
     "career"
@@ -138,7 +138,7 @@
     "en": "That one's better asked over coffee with the real me. Here I stick to work, but I'm happy to tell you about the projects I'm proud of.",
     "zh": "这个问题留给和真人喝咖啡时聊吧～在这里我只聊工作，不过很乐意讲讲我得意的项目。"
    },
-   "pose": "smile",
+   "pose": "pout",
    "next": [
     "starx",
     "ai"
@@ -711,7 +711,7 @@
     "en": "I use Claude and Codex to draft, check and build faster, and I keep a person responsible for every decision. My AI Meeting & Delivery Assistant is the proof: it turns a bilingual meeting into requirements, Jira issues, a Confluence page and owner emails, with approval at every step.",
     "zh": "我用 Claude 和 Codex 更快地起草、检查和构建，但每个决定都由人负责。我的 AI 会议与交付助手就是例子：把双语会议整理成需求、Jira 工单、Confluence 页面和负责人邮件，每一步都要审批。"
    },
-   "pose": "scan",
+   "pose": "talk",
    "node": "ai",
    "next": [
     "ai",
@@ -1120,7 +1120,7 @@
     "en": "My AI work is the AI Meeting & Delivery Assistant: it turns a bilingual meeting into requirements, a Confluence page, Jira issues and owner emails, with a person approving each step. To be honest about it: 42 automated tests pass and local Whisper transcription is verified; Jira and Confluence are connected read-only; Claude and Gmail aren't run live yet.",
     "zh": "我的 AI 作品是 AI 会议与交付助手：把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。实话实说：42 项自动化测试通过，本地 Whisper 转写已验证；Jira 和 Confluence 已连接只读；Claude 和 Gmail 还没真实运行。"
    },
-   "pose": "scan",
+   "pose": "talk",
    "node": "ai",
    "next": [
     "trailer",

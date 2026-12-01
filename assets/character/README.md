@@ -1,40 +1,49 @@
-# Character assets: Zhen's AI avatar (current look: v2, 2026-12-01)
+# Character assets: Zhen's AI avatar (current: v3, 2026-12-02)
 
-These are the approved character assets supplied by Zhen on 2026-12-01. The background was already removed by Zhen.
+These are the poses supplied by Zhen on 2026-12-02. The look is the same as v2: curly high ponytail with a black bow, pink-and-black striped cropped jacket, black utility skirt, glowing ice-blue cuffs, cream-and-black boots. Each pose has a transparent background.
 
-**Look**
-- warm-brown, curly high ponytail with a black ribbon bow;
-- pink-and-black striped cropped jacket (track-jacket style) over a white top;
-- black utility skirt with buckles and straps;
-- glowing ice-blue wrist cuffs;
-- cream-and-black lace-up boots;
-- a holographic network in her hand, and a small laptop.
-
-The style is girlish + cyberpunk, matching the site.
-
-**Labelling:** this is an AI-generated image. Any public use should keep the site's credit line, which says the avatar is an AI-generated likeness.
+The images are AI-generated. Any public use should keep the credit line, which says the avatar is an AI-generated likeness.
 
 ## Files
 
-| File | What | Size |
+| Folder | What |
+|---|---|
+| `v3/source/` | Originals as supplied: `think`, `search` (laptop), `wave`, `happy` (jump), `holo` (hologram debugging), `confused` (palm up), `pout` (hands on hips), `sad`, `front`, `side`, `back`, `closeup`, `avatar` (square portrait on pink) |
+| `v3/web/pose-*.webp` | Each pose cropped to the figure, plus 2 % padding, max 1000 px tall, alpha WebP. The chat avatar loads the 8 animated poses. |
+| `v3/web/avatar-256.webp` | Round avatar: root card and chat launcher |
+| `v3/web/poses.json` | Sizes of the web poses |
+| `v1-superseded/`, `v2-superseded/` | Earlier looks, kept for history. Do not use. |
+
+## How the chat avatar moves
+
+The chat avatar is **2.5D**, not a 3D model.
+
+**The engine:** `makePuppet` in `site/index.html` draws each pose on a 24×64 WebGL grid and bends it every frame:
+- **breathing:** the chest widens and the shoulders lift;
+- **body sway:** pivots at the feet;
+- **head:** a slow tilt, plus rhythmic nods while talking, pivoting at the neck;
+- **wave:** the forearm swings around the elbow (in the wave pose);
+- **hops:** for greet, happy and pout.
+
+When the pose changes, the old and new images cross-fade over 0.35 s.
+
+**Pivots:** the neck and elbow points per pose are in `POSES`. Each one was measured on the cropped web image, using a 10 % grid.
+
+**Moods** (`MOODS` maps the chat's moods to an image and a set of motion amounts):
+
+| Mood | When | Image |
 |---|---|---|
-| `sheet/character-sheet-v2-transparent.webp` | The full character sheet, as supplied (alpha): close-up, front, side and back | 1774×887 |
-| `avatar/avatar-v2.webp` | Head-and-shoulders portrait on pink, as supplied | 1254×1254 |
-| `poses/closeup.png` | Close-up cut from the sheet: smiling, touching a holographic network | 840×887 |
-| `poses/front.png` | Front, full body, holding a laptop | 284×887 |
-| `poses/side.png` | Side view, full body | 201×853 |
-| `poses/back.png` | Back view, full body | 228×863 |
-| `web/avatar-256.webp` | Round avatar for the site (root card, chat launcher) | 256×256 |
-| `web/pose-*.webp` | Web versions of the poses (alpha), used by the chat avatar | — |
+| greet | opening the chat, "hi" | wave |
+| talk | while answering, AI topics | holo |
+| scan | fact questions | search |
+| think | situation questions | think |
+| smile | compliments, thanks | happy |
+| confused | questions it can't answer | confused |
+| pout | hobbies, "are you a bot?" | pout |
+| bye | saying goodbye | sad |
 
-- **How the poses were made:** they are cut automatically from the sheet's alpha channel. The close-up and front figures touch through the holographic network, so they were split at the column with the least content (x = 840).
-- **How the chat avatar uses them:** it shows one pose at a time and animates it per reply:
-  - greet: front, hop;
-  - smile: close-up;
-  - check the laptop: front, with a holographic scan;
-  - think: side;
-  - talk: front, with a gentle bob.
+**Fallbacks:**
+- **Reduced motion:** the poses still change but don't move.
+- **No WebGL:** a static image swap.
 
-## Superseded
-
-The previous look (pink knit cardigan, tweed skirt; generated in Canva on 2026-11-30) is kept in `v1-superseded/` with its prompts and Canva IDs. Do not use it on the site.
+A true 3D model (rigged mesh) would need an image-to-3D service or a 3D artist; see HANDOFF.md.

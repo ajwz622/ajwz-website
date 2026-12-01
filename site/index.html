@@ -124,6 +124,8 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 #chat .dlg{position:relative;width:min(940px,96vw);height:min(640px,92svh);display:grid;grid-template-columns:300px 1fr}
 .fig{position:relative;background:radial-gradient(70% 60% at 50% 60%,rgba(128,104,217,.35),transparent 70%),radial-gradient(40% 30% at 50% 95%,rgba(67,201,160,.25),transparent 70%),var(--bg);border-right:1px solid var(--berry);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 12px 14px}
 .stagefig{position:relative;width:100%;flex:1;min-height:0}
+.stagefig canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(131,221,235,.9)) drop-shadow(0 0 16px rgba(128,104,217,.55))}
+.stagefig #figStatic{opacity:1}
 .stagefig img{position:absolute;left:50%;bottom:0;height:100%;max-height:480px;transform:translateX(-50%);object-fit:contain;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 0 1px rgba(131,221,235,.9)) drop-shadow(0 0 16px rgba(128,104,217,.55))}
 .stagefig img.p-close{left:0;right:0;width:100%;height:100%;max-height:none;transform:none;object-fit:cover;object-position:38% 20%;border-radius:16px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .fig[data-pose=idle] .p-front,.fig[data-pose=greet] .p-front,.fig[data-pose=talk] .p-front,.fig[data-pose=scan] .p-front,.fig[data-pose=think] .p-side,.fig[data-pose=bye] .p-back,.fig[data-pose=smile] .p-close{opacity:1}
@@ -239,8 +241,8 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 <dialog id="tv" aria-label="Trailer">
   <div class="dlg">
     <button class="x" type="button" data-close aria-label="Close">✕</button>
-    <video id="trailer" controls playsinline preload="none" poster="media/amda-trailer-poster.webp"><source src="media/amda-release-61s-v3.mp4" type="video/mp4" /></video>
-    <p data-t="tvCap">61 s motion trailer, no sound. Real app screens with a synthetic meeting.</p>
+    <video id="trailer" controls playsinline preload="none" poster="media/amda-trailer-poster.webp"><source src="media/amda-release-61s-v8.mp4" type="video/mp4" /></video>
+    <p data-t="tvCap">61 s motion trailer with sound. Real app screens with a synthetic meeting.</p>
   </div>
 </dialog>
 
@@ -248,12 +250,9 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
   <div class="dlg">
     <button class="x" type="button" data-close aria-label="Close">✕</button>
     <div class="fig" id="fig" data-pose="idle">
-      <div class="stagefig" role="img" aria-label="AI-generated illustration of Zhen">
-        <img class="p-front" src="media/pose-front.webp" alt="" />
-        <img class="p-side" src="media/pose-side.webp" alt="" />
-        <img class="p-back" src="media/pose-back.webp" alt="" />
-        <img class="p-close" src="media/pose-closeup.webp" alt="" />
-        <span class="holo" aria-hidden="true"><i></i></span>
+      <div class="stagefig" role="img" aria-label="Animated AI-generated illustration of Zhen">
+        <canvas id="puppet" aria-hidden="true"></canvas>
+        <img id="figStatic" src="media/pose-holo.webp" alt="" hidden />
         <span class="bubble hi" aria-hidden="true">Hi!</span>
         <span class="bubble dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="spark" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -277,10 +276,10 @@ const DATA = JSON.parse(document.getElementById("mindmap-data").textContent);
 const UI = {
   en: { skip:"Skip to the mind map", role:"· Technical Project Manager", topProject:"AI project", fit:"Fit", reset:"Collapse", hint:"Click a node to branch out · drag to pan · Ctrl/pinch to zoom · arrow keys move",
     avTitle:"Chat with my AI avatar", avSub:"Ask me anything about work, like how I handle a delay", credit:"Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.",
-    tvCap:"61 s motion trailer, no sound. Real app screens with a synthetic meeting.", chatTitle:"Zhen's AI avatar", chatNote:"Answers in my voice, written in advance from my verified profile. Not a live AI model; nothing you type is stored.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
+    tvCap:"61 s motion trailer with sound. Real app screens with a synthetic meeting.", chatTitle:"Zhen's AI avatar", chatNote:"Answers in my voice, written in advance from my verified profile. Not a live AI model; nothing you type is stored.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
   zh: { skip:"跳到思维导图", role:"· 技术项目经理", topProject:"AI 项目", fit:"适应画面", reset:"收起", hint:"点击节点逐级展开 · 拖动平移 · Ctrl/双指缩放 · 方向键移动",
     avTitle:"和我的 AI 分身聊聊", avSub:"问我工作上的事，比如项目延期怎么办", credit:"借助 AI 制作，由 Zhen Jia 主导、审阅和验证。AI 分身为 AI 生成的形象。",
-    tvCap:"61 秒动态宣传片，无声。真实应用画面 + 合成会议。", chatTitle:"Zhen 的 AI 分身", chatNote:"用我的口吻、根据已核实资料预先写好的回答。不是实时 AI 模型，也不会保存你输入的内容。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
+    tvCap:"61 秒动态宣传片，有声。真实应用画面 + 合成会议。", chatTitle:"Zhen 的 AI 分身", chatNote:"用我的口吻、根据已核实资料预先写好的回答。不是实时 AI 模型，也不会保存你输入的内容。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
 };
 const BRANCH_COL = ["#43C9A0", "#F394C7", "#83DDEB", "#8068D9", "#43C9A0", "#F394C7", "#83DDEB"];
 let lang = "en"; try { lang = localStorage.getItem("pr-lang") === "zh" ? "zh" : "en"; } catch {}
@@ -557,16 +556,125 @@ function openTrailer() { tv.showModal(); const v = $("trailer"); v.currentTime =
 tv.addEventListener("close", () => $("trailer").pause());
 document.querySelectorAll("dialog").forEach((d) => { d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); });
 
+// ---------- 2.5D avatar puppet (WebGL mesh deformation, Live2D-style) ----------
+// Each pose image is drawn on a 24x64 grid that is bent every frame: breathing, a body sway pivoting at the feet,
+// head tilt / talking nods around the neck, a waving forearm around the elbow and hops. Pose changes cross-fade.
+const POSES = {
+  // n = neck pivot (u, v in the cropped image); w = waving forearm: pivot (u, v) + region (u <, v <)
+  holo: { n: [.50, .19] }, search: { n: [.55, .19] }, think: { n: [.55, .19] }, happy: { n: [.52, .18] },
+  wave: { n: [.52, .19], w: [.11, .25, .30, .23] }, confused: { n: [.39, .19] }, pout: { n: [.50, .19] }, sad: { n: [.50, .20] }
+};
+// semantic pose (used by the chat) -> image + motion
+const MOODS = {
+  idle: { img: "holo", breath: 1, sway: 1, tilt: 1, nod: 0 },
+  talk: { img: "holo", breath: 1.2, sway: .8, tilt: .6, nod: 1 },
+  greet: { img: "wave", breath: 1, sway: 1, tilt: .8, nod: .3, wave: 1, hop: .4 },
+  smile: { img: "happy", breath: 1.3, sway: 1.2, tilt: .8, nod: .3, hop: 1 },
+  scan: { img: "search", breath: .8, sway: .5, tilt: .4, nod: .5 },
+  think: { img: "think", breath: .8, sway: .6, tilt: 1.6, nod: 0 },
+  confused: { img: "confused", breath: 1, sway: .8, tilt: 1.8, nod: 0 },
+  pout: { img: "pout", breath: 1.4, sway: .6, tilt: .6, nod: .2, hop: .25 },
+  bye: { img: "sad", breath: .7, sway: .5, tilt: .5, nod: 0 }
+};
+function makePuppet(canvas) {
+  const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: true });
+  if (!gl) return null;
+  const vs = `attribute vec2 a; uniform vec4 R; uniform float T, A; uniform vec2 N; uniform vec4 W; uniform vec4 M; uniform float H, WV;
+    varying vec2 uv;
+    vec2 rot(vec2 p, vec2 c, float a){ float s=sin(a), k=cos(a); p-=c; return c+vec2(p.x*k-p.y*s, p.x*s+p.y*k); }
+    void main(){
+      uv=a; vec2 p=vec2(a.x*A, a.y); vec2 n=vec2(N.x*A, N.y);
+      // waving forearm around the elbow
+      float ww = WV * smoothstep(W.z+.05, W.z-.03, a.x) * smoothstep(W.w+.04, W.w-.03, a.y);
+      p = rot(p, vec2(W.x*A, W.y), ww * (.22*sin(T*8.5)));
+      // head: slow tilt + talking nods, pivot at the neck
+      float hw = smoothstep(n.y+.03, n.y-.05, p.y);
+      float ha = M.z*.035*sin(T*.7) + M.w*.03*sin(T*7.0)*(.6+.4*sin(T*1.3));
+      p = rot(p, n, hw*ha);
+      // breathing: chest widens, shoulders lift a touch
+      float cw = smoothstep(n.y, n.y+.08, a.y) * smoothstep(.5, .32, a.y);
+      float b = M.x*sin(T*2.1);
+      p.x = n.x + (p.x-n.x)*(1.0+.012*b*cw); p.y -= .004*b*smoothstep(.45, n.y, a.y);
+      // body sway pivoting at the feet (more at the top)
+      p = rot(p, vec2(.5*A, .98), M.y*.014*sin(T*.85)*(1.0-a.y));
+      // hop
+      p.y -= H*.03*abs(sin(T*4.2));
+      vec2 q = vec2(p.x/A, p.y);
+      gl_Position = vec4(R.x + q.x*R.z, R.y - q.y*R.w, 0., 1.);
+    }`;
+  const fs = `precision mediump float; varying vec2 uv; uniform sampler2D S; uniform float O; void main(){ vec4 c=texture2D(S, uv); gl_FragColor=c*O; }`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const C = 24, Rw = 64, v = [], idx = [];
+  for (let j = 0; j <= Rw; j++) for (let i = 0; i <= C; i++) v.push(i / C, j / Rw);
+  for (let j = 0; j < Rw; j++) for (let i = 0; i < C; i++) { const k = j * (C + 1) + i; idx.push(k, k + 1, k + C + 1, k + 1, k + C + 2, k + C + 1); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+  const la = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+  const U = Object.fromEntries(["R", "T", "A", "N", "W", "M", "H", "WV", "S", "O"].map((k) => [k, gl.getUniformLocation(pr, k)]));
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const tex = {}, imgs = {};
+  function load(key) {
+    if (imgs[key]) return imgs[key];
+    const im = new Image(); im.src = `media/pose-${key}.webp`; imgs[key] = im;
+    im.onload = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); tex[key] = t; kick(); };
+    return im;
+  }
+  let cur = { mood: MOODS.idle, key: "holo", t0: 0 }, prev = null, fadeT = 0, running = false, still = false;
+  const ease = (x) => x * x * (3 - 2 * x);
+  function draw(layer, alpha, T) {
+    const t = tex[layer.key], im = imgs[layer.key]; if (!t || !alpha) return;
+    const W = canvas.width, Hh = canvas.height, asp = im.naturalWidth / im.naturalHeight;
+    const h = Hh * .97, w = h * asp, x = (W - w) / 2, y = Hh - h;           // bottom-centred, contained
+    gl.uniform4f(U.R, -1 + 2 * x / W, 1 - 2 * y / Hh, 2 * w / W, 2 * h / Hh);
+    const P = POSES[layer.key] || POSES.holo, m = layer.mood, k = still ? 0 : 1;
+    gl.uniform1f(U.T, T); gl.uniform1f(U.A, asp); gl.uniform2f(U.N, P.n[0], P.n[1]);
+    const wv = P.w || [0, 0, 0, 0]; gl.uniform4f(U.W, wv[0], wv[1], wv[2], wv[3]); gl.uniform1f(U.WV, k * (m.wave || 0));
+    gl.uniform4f(U.M, k * m.breath, k * m.sway, k * m.tilt, k * m.nod); gl.uniform1f(U.H, k * (m.hop || 0) * Math.max(0, 1 - (T - layer.t0) / 1.6));
+    gl.uniform1f(U.O, alpha); gl.bindTexture(gl.TEXTURE_2D, t); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+  }
+  function frame(now) {
+    const T = now / 1000;
+    const dpr = Math.min(2, devicePixelRatio || 1), cw = Math.round(canvas.clientWidth * dpr), ch = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    const f = still ? 1 : Math.min(1, (T - fadeT) / .35);
+    if (prev && f < 1) draw(prev, 1 - ease(f), T);
+    draw(cur, prev ? ease(f) : 1, T);
+    if (running && !still) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  return {
+    set(name) {
+      const mood = MOODS[name] || MOODS.idle, key = mood.img, T = performance.now() / 1000;
+      load(key);
+      if (key !== cur.key) { prev = cur; fadeT = T; }
+      cur = { mood, key, t0: T }; kick(); return key;
+    },
+    start(reduced) { still = !!reduced; Object.values(MOODS).forEach((m) => load(m.img)); kick(); },
+    stop() { running = false; },
+    get key() { return cur.key; }
+  };
+}
+
 // ---------- AI avatar chat: scripted in Zhen's voice (content/avatar.json), with poses ----------
 const AV = JSON.parse(document.getElementById("avatar-data").textContent);
 const byIntent = Object.fromEntries(AV.intents.map((x) => [x.id, x]));
 const log = $("log"), chips = $("chips"), chat = $("chat"), fig = $("fig");
 let poseTimer = null, fbIx = 0;
 // pose: idle | greet | smile | scan | think | talk | bye — swaps the figure and plays a short motion
-function pose(p, hold = 2600) {
-  clearTimeout(poseTimer);
+let puppet = null;
+try { puppet = makePuppet($("puppet")); } catch (e) { puppet = null; }
+if (!puppet) { $("puppet").hidden = true; $("figStatic").hidden = false; }
+function show(p) {
   fig.dataset.pose = p; fig.classList.remove("play"); void fig.offsetWidth; fig.classList.add("play");
-  if (p !== "idle" && hold) poseTimer = setTimeout(() => (fig.dataset.pose = "idle"), hold);
+  const key = puppet ? puppet.set(p) : (MOODS[p] || MOODS.idle).img;
+  fig.dataset.img = key; if (!puppet) $("figStatic").src = `media/pose-${key}.webp`;
+}
+function pose(p, hold = 2600) {
+  clearTimeout(poseTimer); show(p);
+  if (p !== "idle" && hold) poseTimer = setTimeout(() => show("idle"), hold);
 }
 function addMsg(text, who, node) {
   const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
@@ -576,7 +684,7 @@ function addMsg(text, who, node) {
 function setChips(ids) { chips.innerHTML = ids.filter((i) => byIntent[i]?.label).map((i) => `<button type="button" data-i="${i}">${esc(L(byIntent[i].label))}</button>`).join(""); }
 function reply(x) {
   // while "typing": think for situations, check the laptop for facts
-  pose(x.pose === "think" ? "think" : x.pose === "scan" ? "scan" : "talk", 0);
+  pose(x.pose === "think" || x.pose === "confused" ? "think" : x.pose === "scan" ? "scan" : "talk", 0);
   const t = document.createElement("div"); t.className = "msg bot"; t.innerHTML = '<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
   const delay = reduce.matches ? 0 : Math.min(1400, 500 + L(x.a).length * 2);
   setTimeout(() => { t.remove(); addMsg(L(x.a), "bot", x.node); setChips(x.next || []); pose(x.pose || "talk", 3200); }, delay);
@@ -594,20 +702,20 @@ function ask(text) {
   const x = match(text);
   if (x) return reply(x);
   const fb = AV.fallback[fbIx++ % AV.fallback.length];
-  reply({ a: fb, pose: "scan", next: AV.fallbackNext });
+  reply({ a: fb, pose: "confused", next: AV.fallbackNext });
 }
 chips.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const x = byIntent[b.dataset.i]; if (x.id === "trailer") { chat.close(); openTrailer(); return; } addMsg(b.textContent, "me"); reply(x); });
 $("ask").addEventListener("submit", (e) => { e.preventDefault(); const v = $("q").value.trim(); if (!v) return; $("q").value = ""; ask(v); });
 $("q").addEventListener("input", () => { if (fig.dataset.pose === "idle") pose("talk", 900); });
 $("openChat").addEventListener("click", () => {
-  chat.showModal(); pose("greet", 2400);
+  chat.showModal(); puppet?.start(reduce.matches); pose("greet", 2800);
   if (!log.children.length) {
     addMsg(L(AV.greeting[0]), "bot");
     setTimeout(() => { addMsg(L(AV.greeting[1]), "bot"); setChips(AV.start); }, reduce.matches ? 0 : 600);
   }
   $("q").placeholder = UI[lang].q; $("q").focus();
 });
-chat.addEventListener("close", () => { clearTimeout(poseTimer); fig.dataset.pose = "idle"; });
+chat.addEventListener("close", () => { clearTimeout(poseTimer); show("idle"); puppet?.stop(); });
 function showOnMap(id) {
   chat.close();
   const path = []; for (let n = byId[id]; n; n = n.parent) path.unshift(n.id);

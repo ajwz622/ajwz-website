@@ -21,9 +21,9 @@ fs.writeFileSync(path.join(out, "index.html"), home.replace("__MINDMAP_JSON__", 
 const media = path.join(out, "media");
 fs.mkdirSync(media, { recursive: true });
 const demo = path.join(root, "assets/app-demo/videos");
-fs.copyFileSync(path.join(demo, "amda-release-61s-v3.mp4"), path.join(media, "amda-release-61s-v3.mp4"));
-fs.copyFileSync(path.join(demo, "amda-release-61s-v3-poster.webp"), path.join(media, "amda-trailer-poster.webp"));
-for (const f of ["avatar-256.webp", "pose-front.webp", "pose-side.webp", "pose-back.webp", "pose-closeup.webp"]) fs.copyFileSync(path.join(root, "assets/character/web", f), path.join(media, f));
+fs.copyFileSync(path.join(demo, "amda-release-61s-v8.mp4"), path.join(media, "amda-release-61s-v8.mp4"));
+fs.copyFileSync(path.join(demo, "amda-release-61s-v8-poster.webp"), path.join(media, "amda-trailer-poster.webp"));
+for (const f of ["avatar-256.webp", "pose-holo.webp", "pose-search.webp", "pose-think.webp", "pose-happy.webp", "pose-wave.webp", "pose-confused.webp", "pose-pout.webp", "pose-sad.webp"]) fs.copyFileSync(path.join(root, "assets/character/v3/web", f), path.join(media, f));
 
 // Project detail + demo page (the former home page), with its own media folder next to it.
 const proj = path.join(out, "projects/ai-meeting-delivery-assistant");
