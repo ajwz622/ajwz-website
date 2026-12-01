@@ -1,4 +1,6 @@
-# Handoff: state on 2026-11-30 and next steps
+# Handoff: state on 2026-11-30 and next steps (historical)
+
+> **Superseded.** The current handoff is `/HANDOFF.md` and the requirements are `/PROJECT_BRIEF.md`, both at the repository root. This file is the session log from 2026-11-30, kept for history.
 
 Read this first in a new session. The full requirements are in Zhen's latest brief (TPM-first site, 3D career tree, guide character, voice, full product demo). The decisions already made are below.
 
