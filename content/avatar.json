@@ -1,5 +1,5 @@
 {
- "_source": "AI avatar Q&A for the home page (2026-12-01). Facts come from content/profile.json and content/mindmap.json. Answers marked \"draft\": true (PM scenarios, weaknesses etc.) are written in Zhen's voice on her behalf and need her review. Poses: greet, smile, scan (check the laptop), think, talk.",
+ "_source": "AI avatar Q&A for the home page (2026-12-01). Facts come from content/profile.json and content/mindmap.json. Answers marked \"draft\": true (PM scenarios, weaknesses etc.) are written in Zhen's voice on her behalf and need her review. Poses: greet, smile, scan (check the laptop), think, talk. Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; hire/strengths/ESTJ/E/S/T/J/remote answers rewritten as supplied by Zhen.",
  "greeting": [
   {
    "en": "Hi, I'm Zhen's AI avatar. Ask me about my work, or how I'd handle a project situation, like a delay.",
@@ -742,8 +742,8 @@
     "居家办公"
    ],
    "a": {
-    "en": "I'm in Sydney and open to remote. I work across languages and time zones already: at XGIMI I coordinate inventory and channel plans with headquarters in China.",
-    "zh": "我在悉尼，也可以远程。跨语言、跨时区本来就是我的日常：在 XGIMI，我和中国总部协调库存和渠道计划。"
+    "en": "I'm in Sydney and open to remote. I'm an Australian Permanent Resident, available immediately, and I already work across languages and time zones: at XGIMI I coordinate with headquarters in China.",
+    "zh": "我在悉尼，也可以远程。我是澳大利亚永久居民，可以立即入职。跨语言、跨时区本来就是我的日常：在 XGIMI，我和中国总部协调工作。"
    },
    "pose": "talk",
    "node": "xgimi",
@@ -799,8 +799,8 @@
     "机会"
    ],
    "a": {
-    "en": "I'm a Technical Project Manager with strong applied-AI skills, open to TPM roles in Sydney or remote. My strengths: logical analysis, communication and coordination, and project delivery.",
-    "zh": "我是具备出色 AI 应用能力的技术项目经理，正在寻找悉尼或远程的 TPM 机会。我的强项是逻辑分析、沟通协调和项目交付。"
+    "en": "I'm a Technical Project Manager with strong applied-AI skills, open to TPM, delivery and BA roles in Sydney or remote. My strengths: end-to-end delivery, requirements and UAT, and stakeholder management, plus hands-on AI.",
+    "zh": "我是具备出色 AI 应用能力的技术项目经理，正在寻找悉尼或远程的技术项目经理、交付和业务分析类机会。我的强项：端到端交付、需求与 UAT、干系人管理，以及动手做 AI。"
    },
    "pose": "greet",
    "node": "strengths",
@@ -857,8 +857,8 @@
     "汽车"
    ],
    "a": {
-    "en": "At STAR X I ran 3–5 projects at once with teams of 5–10. The highlight: a custom automotive CRM for a national distributor, about two months from agreed scope to production, with 1 designer and 3 developers. It's still in daily use.",
-    "zh": "在 STAR X，我同时管理 3–5 个项目，团队 5–10 人。代表作是为一家全国性经销商做的定制汽车 CRM：从确定范围到上线约两个月，1 名设计 + 3 名开发，至今仍每天在用。"
+    "en": "At STAR X I ran 3–5 projects at once with teams of 5–10. The highlight: a custom CRM for a national distributor, about two months from agreed scope to production, with 1 designer and 3 developers. It's still in daily use.",
+    "zh": "在 STAR X，我同时管理 3–5 个项目，团队 5–10 人。代表作是为一家全国性经销商做的定制 CRM：从确定范围到上线约两个月，1 名设计 + 3 名开发，至今仍每天在用。"
    },
    "pose": "scan",
    "node": "starx",
@@ -940,8 +940,8 @@
     "能力"
    ],
    "a": {
-    "en": "Three things: logical analysis (break rules into parts that can be checked), communication and coordination (one shared understanding across sales, risk, devs and design), and delivery (fix the scope, line up the team, hold the date).",
-    "zh": "三件事：逻辑分析（把规则拆成能核对的部分）、沟通协调（让销售、风控、开发、设计读到同一份理解）、交付（锁范围、带团队、守日期）。"
+    "en": "Four things: end-to-end delivery (fix the scope, line up the team, hold the date), requirements and UAT (rules broken into parts that can be built and tested), stakeholder management (one shared understanding across clients, teams and partners), and AI in practice (tools I build and test myself).",
+    "zh": "四件事：端到端交付（锁范围、带团队、守日期）、需求与 UAT（把规则拆到能开发能测试）、干系人管理（让客户、团队和合作方读到同一份理解）、AI 实践（自己动手做并测试的工具）。"
    },
    "pose": "talk",
    "node": "strengths",
@@ -965,8 +965,8 @@
     "人格"
    ],
    "a": {
-    "en": "My MBTI result is ESTJ, with J at 95%. In short: I keep people connected, I stay practical and close to the details, I make clear, fair decisions, and I bring structure and follow-through.",
-    "zh": "我的 MBTI 是 ESTJ，其中 J 高达 95%。简单说：我让大家保持连接，我务实、贴近细节，我做清楚公平的决定，我带来结构也负责到底。"
+    "en": "My MBTI result is ESTJ, with J at 95%. At work that means: proactive communication, practical plans, clear and objective decisions, and strong control of time, scope and follow-through.",
+    "zh": "我的 MBTI 是 ESTJ，其中 J 高达 95%。放到工作中就是：主动沟通、计划务实、决策清晰客观，以及对时间、范围和执行的强把控。"
    },
    "pose": "smile",
    "node": "mbti",
@@ -994,8 +994,8 @@
     "外向型"
    ],
    "a": {
-    "en": "E: I keep people connected. I reach out early, check in often and speak up when something looks off, so clients, developers, designers and partners always know where things stand.",
-    "zh": "E：我让大家保持连接。尽早联系、经常同步，发现不对劲就说出来，让客户、开发、设计和合作方始终清楚进展。"
+    "en": "E: I communicate early and often. I keep stakeholders, teams and partners informed, build trust quickly, and raise issues before they grow. Strong working relationships across business and technical teams, and no surprises for stakeholders.",
+    "zh": "E：我习惯尽早、经常沟通：让干系人、团队和合作方随时了解进展，快速建立信任，问题在变大之前就提出来。和业务团队、技术团队都能建立良好的合作关系，干系人不会遇到意外。"
    },
    "pose": "talk",
    "node": "m-e-v",
@@ -1024,8 +1024,8 @@
     "实感型"
    ],
    "a": {
-    "en": "S: I stay practical and close to the details. I plan with facts, not hopes. That's how we caught calculation errors and API mismatches during testing on a loyalty platform, and still launched on schedule.",
-    "zh": "S：我务实，贴近细节，用事实做计划而不是靠希望。正因为这样，我们在积分平台测试中发现了计算错误和接口不一致，仍然按期上线。"
+    "en": "S: I plan with facts, not assumptions: realistic scope, realistic timelines, and close attention to the details that affect quality. Plans the team can actually deliver, and issues caught before they reach users.",
+    "zh": "S：我用事实而不是假设做计划：范围现实、时间线现实，并且紧盯影响质量的细节。团队真正能落地的计划，问题在到达用户之前就被发现。"
    },
    "pose": "scan",
    "node": "m-s-v",
@@ -1205,8 +1205,8 @@
     "思考型"
    ],
    "a": {
-    "en": "T: I make clear, fair decisions. When priorities clash, I look for the root cause, weigh the options with facts and lay out the trade-offs, so clients and managers can decide with eyes open. Direct, but always respectful.",
-    "zh": "T：我做清楚、公平的决定。优先级冲突时，我找根本原因，用事实权衡选项，把取舍摆清楚，让客户和管理层知情决策。直接，但始终尊重。"
+    "en": "T: When priorities clash or problems appear, I find the root cause and weigh the options with facts, calmly and fairly. Clear trade-offs that help stakeholders decide quickly, and steady judgement under pressure.",
+    "zh": "T：优先级冲突或出现问题时，我先找根本原因，再冷静、公正地用事实权衡各个选项。把取舍讲清楚，帮助干系人快速决策；压力之下也保持稳定的判断。"
    },
    "pose": "think",
    "node": "m-t-v",
@@ -1245,8 +1245,8 @@
     "判断型"
    ],
    "a": {
-    "en": "J, at 95%: I bring structure and follow-through. I define scope early, break work into milestones and track risks before they become problems. And I build systems that last: the Jira workflow I set up was used by four PMs and is still in use today.",
-    "zh": "J，高达 95%：我带来结构，也负责到底。尽早定范围，拆成里程碑，在风险变成问题前就跟踪。我也搭建能长期用下去的体系：我设计的 Jira 工作流被四位 PM 使用，至今仍在用。"
+    "en": "J: I'm highly organised. I define the scope early, plan clear milestones, manage time carefully and track risks before they become problems. Projects that stay in scope and on schedule, with every task followed through to the finish line.",
+    "zh": "J：我非常有条理：尽早定义项目范围，规划清晰的里程碑，严格管理时间，在风险变成问题之前就跟踪它。项目不跑偏、不延期，每项任务都跟进到最后。"
    },
    "pose": "scan",
    "node": "m-j-v",

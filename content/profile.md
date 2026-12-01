@@ -55,8 +55,8 @@ Verified copy for the new site design. Source of truth: `content/profile.json` (
 *Custom software for national distributors / 为全国性经销商定制软件*
 - Managed 3–5 concurrent projects with teams of 5–10
   - 同时管理 3–5 个项目，团队规模 5–10 人
-- Delivered a custom automotive CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use
-  - 为一家全国性经销商交付定制汽车 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用
+- Delivered a custom CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use
+  - 为一家全国性经销商交付定制 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用
 - For a second national distributor: CRM, website and WeChat mini-program; led planning, risk and the first demo
   - 为另一家全国性经销商建设 CRM、官网和微信小程序，负责规划、风险和首次演示
 - Brought in the client through my own network and handled quotes, contract and budget
@@ -99,8 +99,8 @@ Verified copy for the new site design. Source of truth: `content/profile.json` (
   - **结果：** 范围达成一致；上线后每周 2–3 个优化需求有序推进。
 
 ### Delivery & execution · 推进与执行
-- **Situation:** A national automotive distributor needed a custom CRM, fast.
-  - **情境：** 一家全国性汽车经销商急需定制 CRM。
+- **Situation:** A national distributor needed a custom CRM, fast.
+  - **情境：** 一家全国性经销商急需定制 CRM。
 - **Action:** Fixed the scope, ran a team of 1 designer and 3 developers, managed UAT and release.
   - **行动：** 锁定范围，带领 1 名设计和 3 名开发，组织 UAT 与发布。
 - **Result:** About two months from agreed scope to production; still in daily use.

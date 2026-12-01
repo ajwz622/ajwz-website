@@ -1,5 +1,5 @@
 {
- "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. MBTI · ESTJ branch, root intro and the four root tags supplied by Zhen on 2026-12-01 (not draft).",
+ "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. MBTI · ESTJ branch, root intro and the four root tags supplied by Zhen on 2026-12-01 (not draft). Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; strengths aligned with the root tags; MBTI rewritten for a broad HR audience; contact (roles, work rights, CV); new 'At a glance' branch; two AI work nodes.",
  "root": {
   "id": "root",
   "kind": "root",
@@ -16,6 +16,104 @@
    "zh": "五年来把软件从业务需求一路带到上线，并打造让交付更快、更聪明的实用 AI 工具。"
   },
   "children": [
+   {
+    "id": "glance",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "At a glance",
+     "zh": "一览"
+    },
+    "body": {
+     "en": "The numbers behind my delivery",
+     "zh": "交付背后的数字"
+    },
+    "children": [
+     {
+      "id": "gl1",
+      "kind": "leaf",
+      "tag": {
+       "en": "Figure",
+       "zh": "数字"
+      },
+      "title": {
+       "en": "5+ years",
+       "zh": "5 年以上"
+      },
+      "body": {
+       "en": "in software delivery",
+       "zh": "软件交付经验"
+      }
+     },
+     {
+      "id": "gl2",
+      "kind": "leaf",
+      "tag": {
+       "en": "Figure",
+       "zh": "数字"
+      },
+      "title": {
+       "en": "3–5 projects",
+       "zh": "3–5 个项目"
+      },
+      "body": {
+       "en": "run at the same time, teams of 5–10",
+       "zh": "同时推进，团队 5–10 人"
+      }
+     },
+     {
+      "id": "gl3",
+      "kind": "leaf",
+      "tag": {
+       "en": "Figure",
+       "zh": "数字"
+      },
+      "title": {
+       "en": "~2 months",
+       "zh": "约 2 个月"
+      },
+      "body": {
+       "en": "custom CRM, agreed scope to production",
+       "zh": "定制 CRM 从定范围到上线"
+      }
+     },
+     {
+      "id": "gl4",
+      "kind": "leaf",
+      "tag": {
+       "en": "Figure",
+       "zh": "数字"
+      },
+      "title": {
+       "en": "4 PMs",
+       "zh": "4 位 PM"
+      },
+      "body": {
+       "en": "used the Jira system I built; still in use",
+       "zh": "共用我搭建的 Jira 体系，至今在用"
+      }
+     },
+     {
+      "id": "gl5",
+      "kind": "leaf",
+      "tag": {
+       "en": "Figure",
+       "zh": "数字"
+      },
+      "title": {
+       "en": "42 tests",
+       "zh": "42 项测试"
+      },
+      "body": {
+       "en": "automated tests in my AI assistant",
+       "zh": "AI 助手的自动化测试"
+      }
+     }
+    ]
+   },
    {
     "id": "career",
     "kind": "branch",
@@ -44,8 +142,8 @@
        "zh": "STAR X Technology Solutions"
       },
       "body": {
-       "en": "Project Manager (Technical) · May 2024 – Jun 2026 · custom software for national distributors",
-       "zh": "技术项目经理 · 2024.05 – 2026.06 · 为全国性经销商定制软件"
+       "en": "Project Manager (Technical) · May 2024 – Jun 2026 · websites, apps and business systems for clients",
+       "zh": "技术项目经理 · 2024.05 – 2026.06 · 为客户定制网站、App 和业务系统"
       },
       "children": [
        {
@@ -72,12 +170,12 @@
            "zh": "细节"
           },
           "title": {
-           "en": "Automotive CRM",
-           "zh": "汽车行业 CRM"
+           "en": "Custom CRM",
+           "zh": "定制 CRM"
           },
           "body": {
-           "en": "Delivered a custom automotive CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use",
-           "zh": "为一家全国性经销商交付定制汽车 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用"
+           "en": "Delivered a custom CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use",
+           "zh": "为一家全国性经销商交付定制 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用"
           }
          },
          {
@@ -158,8 +256,8 @@
            "zh": "约两个月从定范围到上线"
           },
           "body": {
-           "en": "The automotive CRM went live about two months after scope was agreed, and the client still uses it every day.",
-           "zh": "汽车 CRM 在范围确定后约两个月上线，客户至今每天使用。"
+           "en": "The CRM went live about two months after scope was agreed, and the client still uses it every day.",
+           "zh": "CRM 在范围确定后约两个月上线，客户至今每天使用。"
           }
          },
          {
@@ -503,8 +601,8 @@
      "zh": "核心强项"
     },
     "body": {
-     "en": "Logical analysis · Communication & coordination · Project delivery · AI",
-     "zh": "逻辑分析 · 沟通协调 · 项目交付 · AI"
+     "en": "End-to-end delivery · Requirements & UAT · Stakeholder management · AI in practice",
+     "zh": "端到端交付 · 需求与 UAT · 干系人管理 · AI 实践"
     },
     "children": [
      {
@@ -515,12 +613,12 @@
        "zh": "强项"
       },
       "title": {
-       "en": "Logical analysis",
-       "zh": "逻辑分析"
+       "en": "Requirements & analysis",
+       "zh": "需求与分析"
       },
       "body": {
-       "en": "Break rules and business into parts that can be checked",
-       "zh": "把规则和业务拆成能核对的部分"
+       "en": "Break business rules into requirements that can be built and tested",
+       "zh": "把业务规则拆成能开发、能测试的需求"
       },
       "children": [
        {
@@ -637,12 +735,12 @@
        "zh": "强项"
       },
       "title": {
-       "en": "Communication & coordination",
-       "zh": "沟通协调"
+       "en": "Stakeholder & vendor management",
+       "zh": "干系人与供应商管理"
       },
       "body": {
-       "en": "One shared understanding across sales, risk, devs and design",
-       "zh": "让销售、风控、开发、设计读到同一份理解"
+       "en": "One shared understanding across clients, business teams, developers and partners",
+       "zh": "让客户、业务团队、开发和合作方读到同一份理解"
       },
       "children": [
        {
@@ -707,8 +805,8 @@
        "zh": "强项"
       },
       "title": {
-       "en": "Project delivery",
-       "zh": "项目交付"
+       "en": "End-to-end delivery",
+       "zh": "端到端交付"
       },
       "body": {
        "en": "Scope fixed, team lined up, dates held",
@@ -727,8 +825,8 @@
          "zh": "推进与执行"
         },
         "body": {
-         "en": "A national automotive distributor needed a custom CRM, fast.",
-         "zh": "一家全国性汽车经销商急需定制 CRM。"
+         "en": "A national distributor needed a custom CRM, fast.",
+         "zh": "一家全国性经销商急需定制 CRM。"
         },
         "children": [
          {
@@ -917,12 +1015,12 @@
        "zh": "E · 外向"
       },
       "title": {
-       "en": "E · I keep people connected",
-       "zh": "E · 我让大家保持连接"
+       "en": "E · Proactive communication",
+       "zh": "E · 主动沟通"
       },
       "body": {
-       "en": "I get my energy from working with people. I reach out early, check in often, and speak up when something looks off.",
-       "zh": "我从与人合作中获得能量：尽早联系、经常同步，发现不对劲就直接说出来。"
+       "en": "I communicate early and often. I keep stakeholders, teams and partners informed, build trust quickly, and raise issues before they grow.",
+       "zh": "我习惯尽早、经常沟通：让干系人、团队和合作方随时了解进展，快速建立信任，问题在变大之前就提出来。"
       },
       "children": [
        {
@@ -937,8 +1035,8 @@
          "zh": "E 给我的工作带来什么"
         },
         "body": {
-         "en": "Clients, developers, designers and partners always know where things stand. That's how I've built strong working relationships on every project.",
-         "zh": "客户、开发、设计和合作方始终清楚项目进展。我在每个项目里都是这样建立起牢固的合作关系。"
+         "en": "Strong working relationships across business and technical teams, and no surprises for stakeholders.",
+         "zh": "和业务团队、技术团队都能建立良好的合作关系，干系人不会遇到意外。"
         }
        }
       ]
@@ -951,12 +1049,12 @@
        "zh": "S · 实感"
       },
       "title": {
-       "en": "S · I stay practical and close to the details",
-       "zh": "S · 我务实，贴近细节"
+       "en": "S · Practical and detail-focused",
+       "zh": "S · 务实，注重细节"
       },
       "body": {
-       "en": "I focus on what's real: the actual scope, the actual timeline, and what the team can actually deliver. I plan with facts, not hopes.",
-       "zh": "我关注真实的东西：真实的范围、真实的时间线、团队真正能交付什么。我用事实做计划，而不是靠希望。"
+       "en": "I plan with facts, not assumptions: realistic scope, realistic timelines, and close attention to the details that affect quality.",
+       "zh": "我用事实而不是假设做计划：范围现实、时间线现实，并且紧盯影响质量的细节。"
       },
       "children": [
        {
@@ -971,8 +1069,8 @@
          "zh": "S 给我的工作带来什么"
         },
         "body": {
-         "en": "That eye for detail is how we caught calculation errors and API mismatches during testing on a loyalty platform, and still launched on schedule.",
-         "zh": "正是这份对细节的敏感，让我们在一个积分平台的测试中发现了计算错误和接口不一致，并且依然按期上线。"
+         "en": "Plans the team can actually deliver, and issues caught before they reach users.",
+         "zh": "团队真正能落地的计划，问题在到达用户之前就被发现。"
         }
        }
       ]
@@ -985,12 +1083,12 @@
        "zh": "T · 思考"
       },
       "title": {
-       "en": "T · I make clear, fair decisions",
-       "zh": "T · 我做清楚、公平的决定"
+       "en": "T · Clear, objective decisions",
+       "zh": "T · 清晰、客观的决策"
       },
       "body": {
-       "en": "When priorities clash or something goes wrong, I look for the root cause and weigh the options with facts.",
-       "zh": "当优先级冲突或出了问题时，我先找根本原因，再用事实权衡各个选项。"
+       "en": "When priorities clash or problems appear, I find the root cause and weigh the options with facts, calmly and fairly.",
+       "zh": "优先级冲突或出现问题时，我先找根本原因，再冷静、公正地用事实权衡各个选项。"
       },
       "children": [
        {
@@ -1005,8 +1103,8 @@
          "zh": "T 给我的工作带来什么"
         },
         "body": {
-         "en": "I lay out the trade-offs clearly, so clients and managers can make informed decisions. I'm direct, but always respectful: good decisions shouldn't depend on who is loudest in the room.",
-         "zh": "我把取舍清楚地摆出来，让客户和管理层做出知情的决定。我说话直接，但始终尊重人：好的决定不该取决于谁的声音最大。"
+         "en": "Clear trade-offs that help stakeholders decide quickly, and steady judgement under pressure.",
+         "zh": "把取舍讲清楚，帮助干系人快速决策；压力之下也保持稳定的判断。"
         }
        }
       ]
@@ -1019,12 +1117,12 @@
        "zh": "J · 判断 · 95%"
       },
       "title": {
-       "en": "J (95%) · I bring structure and follow-through",
-       "zh": "J（95%）· 我带来结构，也负责到底"
+       "en": "J (95%) · Time, scope and follow-through",
+       "zh": "J（95%）· 时间、范围与执行到底"
       },
       "body": {
-       "en": "I like a clear plan and a clear finish line. I define scope early, break work into milestones, and track risks before they become problems.",
-       "zh": "我喜欢清晰的计划和明确的终点：尽早定义范围，把工作拆成里程碑，在风险变成问题之前就跟踪它。"
+       "en": "I'm highly organised. I define the scope early, plan clear milestones, manage time carefully and track risks before they become problems.",
+       "zh": "我非常有条理：尽早定义项目范围，规划清晰的里程碑，严格管理时间，在风险变成问题之前就跟踪它。"
       },
       "children": [
        {
@@ -1039,8 +1137,8 @@
          "zh": "J 给我的工作带来什么"
         },
         "body": {
-         "en": "I build systems that last: the Jira workflow I set up was used by four project managers and is still in use today.",
-         "zh": "我搭建能长期用下去的体系：我设计的 Jira 工作流被四位项目经理使用，至今仍在沿用。"
+         "en": "Projects that stay in scope and on schedule, with every task followed through to the finish line.",
+         "zh": "项目不跑偏、不延期，每项任务都跟进到最后。"
         }
        }
       ]
@@ -1595,6 +1693,38 @@
        "zh": "完整案例、工作原理、审批流程与 9 章演示"
       },
       "href": "projects/ai-meeting-delivery-assistant/index.html"
+     },
+     {
+      "id": "ai-site",
+      "kind": "item",
+      "tag": {
+       "en": "Project",
+       "zh": "项目"
+      },
+      "title": {
+       "en": "How I built this site",
+       "zh": "这个网站怎么做的"
+      },
+      "body": {
+       "en": "This bilingual site, the mind map and the AI avatar were built with Claude. I set the structure, wrote and approved every answer, and checked every fact against my profile.",
+       "zh": "这个双语网站、思维导图和 AI 分身都是借助 Claude 做的。结构由我设计，每条回答由我撰写或审定，每个事实都对照我的资料核实过。"
+      }
+     },
+     {
+      "id": "ai-daily",
+      "kind": "leaf",
+      "tag": {
+       "en": "Project",
+       "zh": "项目"
+      },
+      "title": {
+       "en": "AI in my daily work",
+       "zh": "日常工作中的 AI"
+      },
+      "body": {
+       "en": "I also run multi-step AI workflows for research: searching, removing duplicates and drafting documents for me to review.",
+       "zh": "我也用多步骤 AI 工作流做研究类工作：搜集信息、去重、生成文档草稿，再由我审核。"
+      }
      }
     ]
    },
@@ -1610,8 +1740,8 @@
      "zh": "联系"
     },
     "body": {
-     "en": "Open to Technical Project Manager roles and project collaborations in Sydney or remote.",
-     "zh": "寻找悉尼或远程的技术项目经理职位与项目合作。"
+     "en": "Open to Technical PM, Delivery and Business Analyst roles in Sydney or remote.",
+     "zh": "寻找悉尼或远程的技术项目经理、交付和业务分析类职位。"
     },
     "children": [
      {
@@ -1663,6 +1793,39 @@
        "en": "Sydney, Australia · open to remote",
        "zh": "澳大利亚悉尼 · 可远程"
       }
+     },
+     {
+      "id": "ct-rights",
+      "kind": "leaf",
+      "tag": {
+       "en": "Contact",
+       "zh": "联系"
+      },
+      "title": {
+       "en": "Work rights & availability",
+       "zh": "工作权利与入职时间"
+      },
+      "body": {
+       "en": "Australian Permanent Resident, no sponsorship needed · available immediately",
+       "zh": "澳大利亚永久居民，无需担保 · 可立即入职"
+      }
+     },
+     {
+      "id": "ct-cv",
+      "kind": "link",
+      "tag": {
+       "en": "Link",
+       "zh": "链接"
+      },
+      "title": {
+       "en": "Download CV",
+       "zh": "下载简历"
+      },
+      "body": {
+       "en": "Resume · Technical Project Manager (PDF)",
+       "zh": "简历 · 技术项目经理（PDF）"
+      },
+      "href": "media/Zhen-Jia-Resume.pdf"
      }
     ]
    }

@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover" />
 <meta name="theme-color" content="#110E19" />
 <title>Zhen Jia · Technical Project Manager</title>
-<meta name="description" content="Zhen Jia, Technical Project Manager in Sydney: logical analysis, communication and coordination, project delivery, and applied AI with evidence." />
+<meta name="description" content="Zhen Jia, Technical Project Manager in Sydney: end-to-end delivery, requirements &amp; UAT, stakeholder &amp; vendor management, and AI tools built and tested." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -178,6 +178,7 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 /* phone: outline tree */
 @media (max-width:760px){
  .brand span{display:none}
+ .toplink{padding:6px 10px;font-size:13px}
  .viewport{height:auto;min-height:0;cursor:auto;touch-action:auto;user-select:auto}
  .world{position:relative;transform:none!important}
  .hud.tr .z,.hud.bl{display:none}
@@ -206,6 +207,7 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
   <a class="brand" href="./">Zhen <i>Jia</i> <span data-t="role">· Technical Project Manager</span></a>
   <span class="sp"></span>
   <a class="toplink" href="projects/ai-meeting-delivery-assistant/index.html" data-t="topProject">AI project</a>
+  <a class="toplink cv" href="media/Zhen-Jia-Resume.pdf" target="_blank" rel="noopener" data-t="cv">Download CV</a>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-lang="zh" aria-pressed="false">中文</button>
@@ -274,10 +276,10 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 {
 const DATA = JSON.parse(document.getElementById("mindmap-data").textContent);
 const UI = {
-  en: { skip:"Skip to the mind map", role:"· Technical Project Manager", topProject:"AI project", fit:"Fit", reset:"Collapse", hint:"Click a node to branch out · drag to pan · Ctrl/pinch to zoom · arrow keys move",
+  en: { skip:"Skip to the mind map", role:"· Technical Project Manager", topProject:"AI project", cv:"Download CV", fit:"Fit", reset:"Collapse", hint:"Click a node to branch out · drag to pan · Ctrl/pinch to zoom · arrow keys move",
     avTitle:"Chat with my AI avatar", avSub:"Ask me anything about work, like how I handle a delay", credit:"Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.",
     tvCap:"61 s motion trailer, no sound. Real app screens with a synthetic meeting; it states that translation and external writes are not yet live-verified.", chatTitle:"Zhen's AI avatar", chatNote:"Answers in my voice, written in advance from my verified profile. Not a live AI model; nothing you type is stored.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
-  zh: { skip:"跳到思维导图", role:"· 技术项目经理", topProject:"AI 项目", fit:"适应画面", reset:"收起", hint:"点击节点逐级展开 · 拖动平移 · Ctrl/双指缩放 · 方向键移动",
+  zh: { skip:"跳到思维导图", role:"· 技术项目经理", topProject:"AI 项目", cv:"下载简历", fit:"适应画面", reset:"收起", hint:"点击节点逐级展开 · 拖动平移 · Ctrl/双指缩放 · 方向键移动",
     avTitle:"和我的 AI 分身聊聊", avSub:"问我工作上的事，比如项目延期怎么办", credit:"借助 AI 制作，由 Zhen Jia 主导、审阅和验证。AI 分身为 AI 生成的形象。",
     tvCap:"61 秒动态宣传片，无声。真实应用画面 + 合成会议；片中注明翻译和外部写入尚未真实验证。", chatTitle:"Zhen 的 AI 分身", chatNote:"用我的口吻、根据已核实资料预先写好的回答。不是实时 AI 模型，也不会保存你输入的内容。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
 };
@@ -299,7 +301,7 @@ const byId = {};
 })(DATA.root, null, 0, 0);
 const ROOT = DATA.root;
 const colorOf = (n) => BRANCH_COL[(n.branch ?? 0) % BRANCH_COL.length];
-const LEFT_N = 3;
+const LEFT_N = 4;   // At a glance, Career, Core strengths, MBTI on the left; the rest on the right
 const sideOf = (n) => (n.depth === 0 || phone.matches ? 1 : (n.branch < LEFT_N ? -1 : 1));
 
 // ---------- state ----------
@@ -325,7 +327,7 @@ function nodeHTML(n) {
   if (n.url) body = `<a href="${esc(n.url)}" ${n.url.startsWith("http") ? 'rel="noopener" target="_blank"' : ""}>${body || esc(L(n.title))}</a>`;
   if (n.status) body = `<span class="st ${n.status}">${esc(L(n.tag))}</span><br>` + body;
   if (n.kind === "video") return head + `<h3>${esc(L(n.title))}</h3><button type="button" class="thumb" data-trailer><span><i aria-hidden="true"></i>${esc(u.watch)}</span></button><div class="cap">${body}</div>`;
-  if (n.kind === "link") return head + `<h3>${esc(L(n.title))}</h3><div class="bd">${body}</div><a class="go" href="${esc(n.href)}">${esc(L(n.title))} <span aria-hidden="true">→</span></a>`;
+  if (n.kind === "link") return head + `<h3>${esc(L(n.title))}</h3><div class="bd">${body}</div><a class="go" href="${esc(n.href)}"${n.href.endsWith(".pdf") ? ' target="_blank" rel="noopener"' : ""}>${esc(L(n.title))} <span aria-hidden="true">→</span></a>`;
   return head + `<h3>${esc(L(n.title))}</h3>` + (body ? `<div class="bd">${body}</div>` : "");
 }
 function ensureEl(n) {

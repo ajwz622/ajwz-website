@@ -211,9 +211,9 @@
           "ja": "5〜10名のチームで3〜5件のプロジェクトを並行して管理"
         },
         {
-          "en": "Delivered a custom automotive CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use",
-          "zh": "为一家全国性经销商交付定制汽车 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用",
-          "ja": "全国規模の自動車販売代理店向けにカスタムCRMを、スコープ合意から本番稼働まで約2か月で納品（デザイナー1名・開発者3名）。現在も毎日使われている"
+          "en": "Delivered a custom CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use",
+          "zh": "为一家全国性经销商交付定制 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用",
+          "ja": "全国規模の販売代理店向けにカスタムCRMを、スコープ合意から本番稼働まで約2か月で納品（デザイナー1名・開発者3名）。現在も毎日使われている"
         },
         {
           "en": "For a second national distributor: CRM, website and WeChat mini-program; led planning, risk and the first demo",
@@ -397,9 +397,9 @@
           "ja": "デリバリーと実行"
         },
         "situation": {
-          "en": "A national automotive distributor needed a custom CRM, fast.",
-          "zh": "一家全国性汽车经销商急需定制 CRM。",
-          "ja": "全国規模の自動車販売代理店が、カスタムCRMを急ぎで必要としていた。"
+          "en": "A national distributor needed a custom CRM, fast.",
+          "zh": "一家全国性经销商急需定制 CRM。",
+          "ja": "全国規模の販売代理店が、カスタムCRMを急ぎで必要としていた。"
         },
         "action": {
           "en": "Fixed the scope, ran a team of 1 designer and 3 developers, managed UAT and release.",
