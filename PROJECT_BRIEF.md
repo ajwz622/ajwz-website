@@ -14,6 +14,7 @@ If this file disagrees with an older document or with git history, this file win
 | ✅ **Kept** | The AI Meeting & Delivery Assistant app, and all its demo and test material: videos, recordings, screenshots, meeting audio, transcripts, markers, feature evidence, demo script, **app demo narration**, Whisper, and the Jira, Confluence and email integrations. |
 | ✅ **Kept** | Verified profile content in EN and ZH (`content/profile.*`). |
 | 🆕 **New** | **OpenDesign designs the new website visuals from scratch.** Nothing from the cancelled design should be carried over as a visual starting point. |
+| ✅ **v1 built (2026-12-01)** | Home page as a node map centred on "Zhen Jia · Technical Project Manager". Branches: career, core strengths, how I work (ESTJ), growth & certifications, AI work, contact. The AI node holds the trailer (`assets/app-demo/videos/amda-release-61s-v3.mp4`) and links to `/projects/ai-meeting-delivery-assistant/`, which is the former page moved there unchanged. The AI portrait is used only as a static credit decoration. |
 | ⏸ **Separate decision** | Replacing the live site at https://ajwz.com.au. Until Zhen approves, the old page stays live. |
 
 ## 2. Positioning (confirmed)

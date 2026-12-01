@@ -1,577 +1,423 @@
 <!doctype html>
-<!-- CURRENT LIVE PAGE ONLY (https://ajwz.com.au). Its visual design is CANCELLED (2026-12-01).
-     Kept unchanged so the deployed site keeps working until Zhen approves the new OpenDesign site.
-     Do not build on it. Content to reuse lives in content/profile.*; media in assets/. -->
+<!-- Zhen Jia home page, v1 (node map). Source template: scripts/build-site.cjs injects content/profile.json into #profile-data. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="claude:viewport-fit-sides" content="cover" />
 <title>Zhen Jia · Technical Project Manager</title>
-<meta name="description" content="Zhen Jia, Technical Project Manager with hands-on AI capability. Turns complex business needs into coordinated delivery, and uses AI to build practical tools that support it." />
+<meta name="description" content="Zhen Jia, Technical Project Manager in Sydney: logical analysis, communication and coordination, project delivery, and applied AI with evidence." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-/* Pearl & Rose v2 — performance rules (see perf/FINDINGS.md):
-   no animated filter/backdrop-filter, no full-viewport blend layers, static gradients only,
-   animations use transform/opacity, pause off-screen, respect reduced motion. */
-:root {
-  --pearl: #fbf7f5; --paper: #ffffff; --mist: #f4e4e9; --rose: #e5a1b5; --rose-soft: #f3cdd8;
-  --berry: #a8325e; --berry-deep: #5a1d39; --ink: #3a2430; --muted: #7d6370; --line: rgba(168, 50, 94, 0.14);
-  --proc: #b2617f; --proc-bg: #fbeef2; --appr: #a8325e; --exec: #5a1d39; --ok: #2f7d5b;
-  --shadow: 0 24px 60px -32px rgba(122, 40, 76, 0.42), 0 2px 8px -4px rgba(122, 40, 76, 0.12);
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Instrument Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
+/* VOICE work: a hiring manager should get the person in 30 s and the evidence in 5 min
+   IDEA a delivery workflow canvas: Zhen is the root node, each part of the career is a node that forks off it
+   PICTURE the node map itself: root card, six node cards, bezier connectors that fork at junctions, focus-zoom on click
+   COLOUR paper #f6f4ef ground, ink #15152e, ultramarine #2f36e8 leading, lavender #dcd8ff support, lime #c9f26a accent (same world as the trailer)
+   TYPE Inter Tight 600 display + Inter text
+   LAYOUT laptop: map fills the first screen, detail panel slides in from the right; phone: root card, then a spine with stacked node cards, detail as a full sheet */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0e0f1d);--surface:light-dark(#ffffff,#171933);--ink:light-dark(#15152e,#ecebf7);--muted:light-dark(#5b5c76,#a8a9c4);--line:light-dark(#d9d6e8,#2c2e52);--blue:light-dark(#2f36e8,#8f95ff);--blue-ink:light-dark(#ffffff,#0e0f1d);--lav:light-dark(#e6e3ff,#262a5c);--lime:light-dark(#c9f26a,#b5e05a);--shadow:light-dark(rgba(47,54,232,.10),rgba(0,0,0,.45));--ok:light-dark(#1d7a4c,#7fd8a6);--warn:light-dark(#9a5a00,#f0b866)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,"PingFang SC",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:50}
+.skip:focus{left:16px}
+.top{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 14px max(4vw,16px,env(safe-area-inset-left,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.brand{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:500}
+.top .sp{flex:1}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:14px;min-height:36px;white-space:nowrap}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.toplink{font-size:15px;white-space:nowrap}
+/* map */
+.stage{position:relative;padding:8px max(4vw,16px) 28px;overflow:hidden}
+.canvas{position:relative;max-width:1240px;margin:0 auto;height:min(720px,calc(100svh - 150px));min-height:600px;border-radius:28px;background-color:var(--surface);background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:22px 22px;border:1px solid var(--line);overflow:hidden}
+.graph{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wire{fill:none;stroke:var(--line);stroke-width:2;transition:stroke .4s,opacity .4s}
+.wire.on{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+.dot{fill:var(--surface);stroke:var(--blue);stroke-width:2}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.node{position:absolute;width:min(250px,25%);text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px;box-shadow:0 10px 24px -14px var(--shadow);cursor:pointer;transition:transform .35s,opacity .45s,border-color .2s,box-shadow .2s}
+.node:hover{border-color:var(--blue);transform:translateY(-2px)}
+.node .k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.node .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--lav);color:var(--blue);flex:none}
+.node .ico svg{width:15px;height:15px}
+.node h2{font-size:20px}
+.node p{margin:6px 0 10px;font-size:14px;color:var(--muted);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--lav);color:var(--ink);white-space:nowrap}
+.node.ai{border-color:var(--blue)}
+.node.ai .ico{background:var(--blue);color:var(--blue-ink)}
+.root{position:absolute;width:min(330px,32%);background:var(--ink);color:var(--bg);border-radius:24px;padding:20px 22px;box-shadow:0 24px 50px -24px var(--shadow);transition:opacity .45s}
+.root .who{display:flex;gap:14px;align-items:center}
+.root img{width:58px;height:58px;border-radius:50%;background:var(--lav);flex:none}
+.root h1{font-size:30px}
+.root .role{font-size:15px;opacity:.8;margin-top:4px}
+.root .lede{font-size:14.5px;line-height:1.5;margin:14px 0 12px;opacity:.92}
+.pillars{display:flex;flex-wrap:wrap;gap:6px}
+.pillars span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 14%,transparent);border:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.pillars span.ai{background:var(--lime);color:#15152e;border-color:transparent}
+.root .fig{font-size:11.5px;opacity:.65;margin-top:10px}
+.hint{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--muted);background:var(--surface);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.canvas.focus .node:not(.sel),.canvas.focus .root{opacity:.18}
+.canvas.focus .hint{display:none}
+.canvas.focus .node.sel{border-color:var(--blue);box-shadow:0 0 0 4px var(--lav),0 16px 30px -16px var(--shadow)}
+/* detail panel */
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(600px,54%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:5}
+.panel.open{transform:none}
+.phead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;font-size:14px}
+.back:hover{border-color:var(--blue)}
+.crumb{font-size:13px;color:var(--muted)}
+.pbody{overflow:auto;padding:22px 24px 40px;flex:1}
+.pbody h2{font-size:32px;margin-bottom:6px}
+.pbody .sub{color:var(--muted);margin:0 0 18px}
+.pbody h3{font-size:19px;margin:24px 0 8px}
+.pbody ul{padding-left:18px;margin:6px 0}
+.pbody li{margin:4px 0}
+.tl{border-left:2px solid var(--lav);margin-left:6px;padding-left:18px}
+.tl .item{position:relative;margin:0 0 22px}
+.tl .item::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--blue)}
+.tl .when{font-size:13.5px;color:var(--blue);font-weight:600}
+.tl .what{font-weight:600;font-size:16.5px}
+.tl .note{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.star{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14.5px}
+.star b{color:var(--blue);font-weight:600;white-space:nowrap}
+.group{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--lime);color:#15152e;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.player{position:relative;border-radius:16px;overflow:hidden;background:#15152e;aspect-ratio:16/9;margin:8px 0 6px}
+.player video{width:100%;height:100%;display:block;object-fit:contain;background:#15152e}
+.play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:16px;border:0;cursor:pointer;background:linear-gradient(180deg,transparent 45%,rgba(21,21,46,.72)) ,url(media/amda-trailer-poster.webp) center/cover;color:#fff}
+.play span{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:999px;padding:10px 18px 10px 12px;font-weight:600;font-size:15px}
+.play span i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.play span i::before{content:"";border-left:10px solid #2f36e8;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.cap{font-size:13px;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:600;margin:14px 0 4px}
+.cta:hover{background:var(--blue);color:#fff}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:start;font-size:14.5px}
+.pill{font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.pill.ok{color:var(--ok)}.pill.part{color:var(--blue)}.pill.no{color:var(--warn)}
+.contact a{font-size:18px;font-weight:600}
+footer{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) calc(28px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+footer img{width:36px;height:36px;border-radius:50%}
+/* phone: spine + list, sheet detail */
+@media (max-width:960px){
+ .canvas{height:auto;min-height:0;padding:16px 14px 18px;background-size:18px 18px}
+ .graph{position:relative;transform:none!important}
+ .wires{display:none}
+ .root{position:relative;width:auto;left:auto!important;top:auto!important}
+ .list{position:relative;margin-top:16px;padding-left:22px}
+ .list::before{content:"";position:absolute;left:8px;top:0;bottom:24px;width:2px;background:var(--lav)}
+ .node{position:relative;width:auto;left:auto!important;top:auto!important;margin:0 0 12px}
+ .node::before{content:"";position:absolute;left:-15px;top:26px;width:14px;height:2px;background:var(--lav)}
+ .node::after{content:"";position:absolute;left:-19px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--surface);border:2px solid var(--blue)}
+ .hint{display:none}
+ .canvas.focus .node:not(.sel),.canvas.focus .root{opacity:1}
+ .panel{position:fixed;inset:0;width:auto;border:0;transform:translateY(100%);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .phead{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+ .pbody h2{font-size:28px}
+ body.sheet{overflow:hidden}
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--pearl); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--berry); outline-offset: 3px; border-radius: 8px; }
-.wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
-
-/* Nav: solid colour + hairline. No backdrop blur (measured as cheap, but not needed). */
-nav.top { position: sticky; top: 0; z-index: 20; background: rgba(251, 247, 245, 0.96); border-bottom: 1px solid var(--line); }
-nav.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-.brand { font-weight: 600; letter-spacing: 0.01em; text-decoration: none; }
-.brand small { font-weight: 500; color: var(--muted); margin-left: 8px; }
-.links { display: flex; gap: 4px; margin-left: auto; }
-.links a { text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 14px; color: var(--muted); transition: background 0.2s, color 0.2s; }
-.links a:hover { background: var(--mist); color: var(--berry-deep); }
-.lang { display: flex; padding: 3px; border-radius: 999px; background: var(--mist); }
-.lang button { border: 0; background: transparent; padding: 5px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; color: var(--muted); }
-.lang button[aria-pressed="true"] { background: var(--paper); color: var(--berry-deep); box-shadow: 0 1px 3px rgba(90, 29, 57, 0.15); }
-@media (max-width: 760px) { .links { display: none; } .lang { margin-left: auto; } }
-
-/* Hero: short text, then the real app immediately. */
-.hero { position: relative; padding: 56px 0 24px; background: radial-gradient(900px 480px at 85% -10%, var(--mist), transparent 70%), radial-gradient(700px 420px at -10% 30%, #fdf0f3, transparent 70%); }
-.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: end; }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--berry); }
-h1 { font-weight: 600; font-size: clamp(34px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.02em; margin: 14px 0 0; color: var(--berry-deep); }
-h1 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: 0; }
-.lede { font-size: 18px; color: var(--muted); margin: 0; max-width: 52ch; }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--paper); padding: 11px 18px; border-radius: 999px; font-weight: 500; text-decoration: none; cursor: pointer; transition: transform 0.18s var(--ease), box-shadow 0.18s, background 0.18s; }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -12px rgba(122, 40, 76, 0.6); }
-.btn:active { transform: translateY(0) scale(0.98); }
-.btn.primary { background: var(--berry); border-color: var(--berry); color: #fff; }
-.btn.primary:hover { background: #962a52; }
-
-.stage { margin-top: 32px; position: relative; }
-/* The video already contains the framed app window (rendered by Remotion), so no extra frame here. */
-.window { position: relative; border-radius: 22px; overflow: hidden; background: var(--pearl); aspect-ratio: 16 / 10; }
-.window video, .window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.vctl { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 2; }
-.vctl button { border: 0; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); box-shadow: 0 4px 14px -6px rgba(90, 29, 57, 0.55); cursor: pointer; display: grid; place-items: center; transition: transform 0.15s var(--ease); }
-.vctl button:hover { transform: scale(1.06); }
-.vctl button:active { transform: scale(0.94); }
-.vprog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(168, 50, 94, 0.12); }
-.vprog i { display: block; height: 100%; width: 100%; background: var(--berry); transform-origin: 0 50%; transform: scaleX(0); }
-.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.mode { font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
-.mode b { color: var(--berry-deep); font-weight: 600; }
-.mode.mock b { color: #a0602a; }
-@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 16px; } }
-
-section { padding: 88px 0; }
-.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 32px; }
-h2 { font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.015em; margin: 8px 0 0; color: var(--berry-deep); }
-.sec-head p { margin: 0; color: var(--muted); max-width: 46ch; }
-
-/* ——— Information flow (sticky, step-driven) ——— */
-.flow { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.flow-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; }
-.steps { display: flex; flex-direction: column; }
-.step { min-height: 62vh; display: flex; align-items: center; }
-.step:first-child { min-height: 40vh; }
-.step .txt { opacity: 0.35; transition: opacity 0.35s var(--ease); }
-.step.on .txt { opacity: 1; }
-.step h3 { margin: 6px 0 6px; font-size: 22px; color: var(--berry-deep); }
-.step p { margin: 0; color: var(--muted); max-width: 40ch; }
-.num { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--berry); }
-.board { position: sticky; top: 84px; height: calc(100vh - 110px); min-height: 520px; max-height: 760px; }
-.board-in { position: relative; height: 100%; border-radius: 22px; background: var(--pearl); border: 1px solid var(--line); overflow: hidden; }
-.panel { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 24px -20px rgba(90, 29, 57, 0.6); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), border-color 0.3s; }
-.panel .lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
-.p-tx { left: 4%; top: 5%; width: 54%; }
-.p-sum { right: 4%; top: 5%; width: 38%; }
-.p-mind { right: 4%; top: 40%; width: 38%; }
-.p-req { left: 4%; top: 50%; width: 54%; }
-.p-off { opacity: 0; transform: translateY(14px); }
-.utt { display: grid; grid-template-columns: 48px 1fr; gap: 10px; padding: 8px; border-radius: 12px; font-size: 13.5px; transition: background 0.3s; }
-.utt .meta { font: 600 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
-.utt .tr { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-.utt.hot { background: var(--mist); }
-.utt.flash { animation: flash 1.1s var(--ease); }
-@keyframes flash { 0%, 100% { background: var(--mist); } 30% { background: var(--rose-soft); } }
-.sum-line { font-size: 13.5px; padding: 6px 8px; border-radius: 10px; }
-.sum-line.new { background: #fdf2f5; }
-.cite { display: inline-flex; align-items: center; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 1px 8px; margin-left: 4px; font: 600 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--berry); cursor: pointer; transition: background 0.15s, transform 0.15s var(--ease); }
-.cite:hover { background: var(--mist); }
-.cite:active { transform: scale(0.94); }
-.mind { position: relative; height: 172px; }
-.node { position: absolute; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); white-space: nowrap; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease); }
-.node.root { left: 0; top: 52px; background: var(--berry-deep); color: #fff; border-color: var(--berry-deep); }
-.node.t1 { left: 36%; top: 8px; }
-.node.t2 { left: 36%; top: 96px; }
-.node.leaf { left: 44%; top: 52px; border-color: var(--berry); color: var(--berry-deep); background: #fdf2f5; }
-.node.leaf.off { opacity: 0; transform: translateX(-10px); }
-.mind svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.req h4 { margin: 0 0 6px; font-size: 15px; }
-.req ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
-.req li { margin: 4px 0; }
-.tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--mist); color: var(--berry-deep); }
-/* Citation links: SVG paths drawn with stroke-dashoffset (only the small SVG repaints). */
-svg.links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-svg.links path { fill: none; stroke: var(--berry); stroke-width: 1.5; stroke-linecap: round; opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s var(--ease); }
-svg.links path.on { stroke-dashoffset: 0; }
-/* Shared element: the quoted words travel from the transcript to their destination. */
-.ghost { position: absolute; z-index: 5; pointer-events: none; padding: 4px 10px; border-radius: 999px; background: var(--berry); color: #fff; font-size: 12.5px; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
-@media (max-width: 900px) {
-  .flow-grid { grid-template-columns: 1fr; }
-  .board { top: 64px; height: 62vh; min-height: 460px; z-index: 1; }
-  .steps { position: relative; z-index: 2; }
-  .step { min-height: 70vh; align-items: flex-end; padding-bottom: 12px; }
-  .step .txt { background: rgba(255, 255, 255, 0.97); padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); opacity: 0.0; }
-  .step.on .txt { opacity: 1; }
-  .flow-grid { display: block; }
-  .steps { margin-top: -62vh; }
-  .utt { font-size: 12px; grid-template-columns: 38px 1fr; }
-  .p-tx, .p-req { width: 92%; }
-  .p-sum, .p-mind { width: 92%; left: 4%; right: auto; }
-  .p-sum { top: 40%; }
-  .p-mind { top: 40%; }
+@media (max-width:620px){
+ .brand span{display:none}
+ .top{gap:10px}
+ .toplink{font-size:14px}
 }
-
-/* ——— Three states ——— */
-.states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.st { border-radius: 20px; padding: 20px; min-height: 250px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
-.st h3 { margin: 0; font-size: 18px; }
-.st p { margin: 0; font-size: 14px; }
-.st .kind { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
-.st.proc { background: var(--proc-bg); color: var(--ink); border: 1px dashed rgba(178, 97, 127, 0.55); }
-.st.proc .kind { color: var(--proc); }
-.st.appr { background: var(--paper); border: 2px solid var(--appr); }
-.st.appr .kind { color: var(--appr); }
-.st.exec { background: var(--exec); color: #fbeef2; }
-.st.exec .kind { color: var(--rose-soft); }
-.st.exec p { color: #e9cbd7; }
-.bar { height: 6px; border-radius: 999px; background: rgba(178, 97, 127, 0.18); overflow: hidden; position: relative; }
-.bar i { position: absolute; inset: 0; width: 40%; border-radius: 999px; background: var(--proc); animation: indet 1.6s var(--ease) infinite; }
-@keyframes indet { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
-.jobs { font-size: 13px; display: grid; gap: 6px; }
-.jobs div { display: flex; justify-content: space-between; }
-.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(178, 97, 127, 0.3); border-top-color: var(--proc); animation: spin 0.9s linear infinite; display: inline-block; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.hash { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
-.st .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-.st .btn { padding: 8px 14px; font-size: 14px; }
-.stale { color: #9a5b1c; background: #fdf3e6; border-radius: 10px; padding: 6px 10px; font-size: 13px; }
-.key { font: 600 22px ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; }
-.check { width: 22px; height: 22px; border-radius: 50%; background: var(--ok); display: inline-grid; place-items: center; color: #fff; font-size: 13px; }
-.st.exec .btn { background: transparent; border-color: rgba(251, 238, 242, 0.35); color: #fbeef2; }
-.flowline { display: flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
-.flowline span { padding: 4px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
-.flowline span.cur { border-color: var(--berry); color: var(--berry-deep); font-weight: 600; }
-@media (max-width: 900px) { .states { grid-template-columns: 1fr; } }
-
-/* ——— Chapters ——— */
-.chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: ch; }
-.ch { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--paper); transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s; }
-.ch:hover { transform: translateY(-2px); border-color: rgba(168, 50, 94, 0.35); box-shadow: 0 12px 24px -20px rgba(90, 29, 57, 0.7); }
-.ch .t { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--berry); }
-.ch h4 { margin: 4px 0 2px; font-size: 15.5px; }
-.ch p { margin: 0; font-size: 13px; color: var(--muted); }
-@media (max-width: 900px) { .chapters { grid-template-columns: 1fr; } }
-
-footer { padding: 48px 0 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-deep); }
-
-/* Reveal: opacity/transform only, applied once. */
-.rv { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.rv.in { opacity: 1; transform: none; }
-.paused * { animation-play-state: paused !important; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .rv { opacity: 1; transform: none; }
-  html { scroll-behavior: auto; }
+@media (prefers-reduced-motion:reduce){
+ .graph,.node,.root,.panel,.wire{transition:none!important}
+ .wire.on{animation:none;stroke-dasharray:none}
+ .node:hover{transform:none}
 }
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Primary">
-  <div class="wrap">
-    <a class="brand" href="#top">Zhen Jia <small data-i18n="nav.role">TPM · AI Product Builder</small></a>
-    <div class="links">
-      <a href="#flow" data-i18n="nav.flow">How it works</a>
-      <a href="#states" data-i18n="nav.states">Approval</a>
-      <a href="#chapters" data-i18n="nav.demo">Walkthrough</a>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow" data-i18n="hero.eyebrow">Pearl &amp; Rose · an interactive AI product portfolio</div>
-        <h1 data-i18n-html="hero.title">From a bilingual meeting to <em>approved delivery.</em></h1>
-      </div>
-      <div>
-        <p class="lede" data-i18n="hero.lede">An AI meeting and delivery assistant I directed, built with AI, and validated. It turns a mixed English–Chinese meeting into minutes, requirements, Jira issues and owner emails. A person approves each step before it runs.</p>
-        <div class="cta">
-          <a class="btn primary" href="#chapters" data-i18n="hero.cta1">Full walkthrough · 9 chapters</a>
-          <a class="btn" href="#flow" data-i18n="hero.cta2">How a sentence becomes a ticket</a>
-        </div>
-      </div>
-    </div>
-    <div class="stage">
-      <div class="window" id="heroWin">
-        <video id="heroVideo" muted playsinline loop preload="metadata" poster="media/home-preview-poster.webp" aria-label="Real app recording: meeting start, bilingual transcript, live summary">
-          <source src="media/home-preview.mp4" type="video/mp4" />
-        </video>
-        <div class="vctl">
-          <button type="button" id="vPlay" aria-label="Pause"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#5a1d39"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#5a1d39"/></svg></button>
-          <button type="button" id="vReplay" aria-label="Replay"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2a5 5 0 1 1-4.6 3" fill="none" stroke="#5a1d39" stroke-width="1.8" stroke-linecap="round"/><path d="M1.5 1.8 2.4 5.3 5.8 4.3" fill="none" stroke="#5a1d39" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="vprog"><i id="vBar"></i></div>
-      </div>
-      <div class="modes" aria-label="What is real and what is mock">
-        <span class="mode"><b data-i18n="mode.app">Real app</b> · <span data-i18n="mode.app2">production build, recorded by script</span></span>
-        <span class="mode"><b data-i18n="mode.meet">Synthetic meeting</b> · <span data-i18n="mode.meet2">scripted, no audio, replayed at 3×</span></span>
-        <span class="mode mock"><b>AI · MOCK</b> · <span data-i18n="mode.ai">heuristic provider</span></span>
-        <span class="mode mock"><b>Jira · Confluence · Email · MOCK</b></span>
-        <span class="mode"><span data-i18n="mode.speed">Video sped up; speed shown on screen</span></span>
-      </div>
-    </div>
+<a class="skip" href="#map" data-t="skip">Skip to the map</a>
+<header class="top">
+  <a class="brand" href="./" data-t="brand">Zhen Jia <span>· Technical Project Manager</span></a>
+  <span class="sp"></span>
+  <a class="toplink" href="projects/ai-meeting-delivery-assistant/index.html" data-t="topProject">AI project</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
   </div>
 </header>
 
-<section class="flow" id="flow">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow" data-i18n="flow.eyebrow">Information flow</div>
-        <h2 data-i18n="flow.title">One sentence, traced all the way to a ticket</h2>
-      </div>
-      <p data-i18n="flow.lede">Real output from the recorded meeting. Each item keeps a citation to the words it came from. Click a citation to see the source.</p>
-    </div>
-    <div class="flow-grid">
-      <div class="steps" id="steps">
-        <div class="step" data-step="0"><div class="txt"><div class="num">01</div><h3 data-i18n="s0.h">Someone says it — in Chinese</h3><p data-i18n="s0.p">S029, from Customer Service. The transcript keeps the original words and translates them as the meeting runs.</p></div></div>
-        <div class="step" data-step="1"><div class="txt"><div class="num">02</div><h3 data-i18n="s1.h">The live summary picks it up</h3><p data-i18n="s1.p">The summary is rebuilt from the transcript and cites S029. Nothing appears in it without a source.</p></div></div>
-        <div class="step" data-step="2"><div class="txt"><div class="num">03</div><h3 data-i18n="s2.h">It becomes a node on the mind map</h3><p data-i18n="s2.p">Under the topic it belongs to: "Customer service tooling".</p></div></div>
-        <div class="step" data-step="3"><div class="txt"><div class="num">04</div><h3 data-i18n="s3.h">Then a requirement with acceptance criteria</h3><p data-i18n="s3.p">REQ-002 is bilingual. S031 adds a second criterion: every refund must record its approver.</p></div></div>
-        <div class="step" data-step="4"><div class="txt"><div class="num">05</div><h3 data-i18n="s4.h">A person approves, then it is executed</h3><p data-i18n="s4.p">The approval covers this exact version. Creating the issue returned LOY-143, a mock Jira issue.</p></div></div>
-      </div>
-      <div class="board" aria-live="polite">
-        <div class="board-in" id="board">
-          <div class="panel p-tx" id="pTx">
-            <div class="lbl"><span data-i18n="b.tx">Transcript · side by side</span><span>3:29</span></div>
-            <div class="utt" id="u28"><div class="meta">S028<br/>3:25</div><div>Last topic: customer service tooling.<div class="tr">最后一个议题：客服工具。</div></div></div>
-            <div class="utt" id="u29"><div class="meta">S029<br/>3:29</div><div>客服后台需要一个积分退款工具，可以按订单查到可退积分并发起退款。<div class="tr">The CS back office needs a points refund tool that can look up refundable points by order and initiate a refund.</div></div></div>
-            <div class="utt" id="u31"><div class="meta">S031<br/>3:48</div><div>退款工具里的每一笔退款都必须记录审批人。<div class="tr">Every refund made in the refund tool must record the approver.</div></div></div>
-          </div>
-          <div class="panel p-sum p-off" id="pSum">
-            <div class="lbl"><span data-i18n="b.sum">Live summary</span><span>v21</span></div>
-            <div class="sum-line" style="color:var(--muted)">Refund rules · Refund timing · Delivery plan …</div>
-            <div class="sum-line new" id="sumLine"><b data-i18n="b.dec">Decided:</b> The CS back office needs a points refund tool that can look up refundable points by order and initiate a refund.<button class="cite" type="button" data-ref="u29">S029</button></div>
-          </div>
-          <div class="panel p-mind p-off" id="pMind">
-            <div class="lbl"><span data-i18n="b.mind">Mind map</span><span>live</span></div>
-            <div class="mind">
-              <svg aria-hidden="true"><path d="M70 66 C110 66 110 24 150 24" stroke="#e5a1b5" fill="none"/><path d="M70 66 C110 66 110 110 150 110" stroke="#e5a1b5" fill="none"/><path d="M170 124 C170 140 120 140 110 150" stroke="#e5a1b5" fill="none"/></svg>
-              <div class="node root">Meeting</div>
-              <div class="node t1">Refund rules</div>
-              <div class="node t2">Customer service tooling</div>
-              <div class="node leaf off" id="leaf" style="top:138px;left:22%">Points refund tool <button class="cite" type="button" data-ref="u29">S029</button></div>
-            </div>
-          </div>
-          <div class="panel p-req p-off" id="pReq">
-            <div class="lbl"><span>REQ-002</span><span class="tag" id="reqState" data-i18n="b.draft">Draft v1</span></div>
-            <div class="req">
-              <h4>Customer service tooling · 客服工具</h4>
-              <ul>
-                <li>The CS back office needs a points refund tool that can look up refundable points by order and initiate a refund.<button class="cite" type="button" data-ref="u29">S029</button></li>
-                <li>Every refund made in the refund tool must record the approver.<button class="cite" type="button" data-ref="u31">S031</button></li>
-              </ul>
-            </div>
-          </div>
-          <svg class="links" id="links" aria-hidden="true"></svg>
-          <div class="ghost" id="ghost">积分退款工具</div>
+<main class="stage" id="map">
+  <div class="canvas" id="canvas">
+    <div class="graph" id="graph">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <section class="root" id="root" aria-labelledby="rootName">
+        <div class="who">
+          <img src="media/guide-avatar-256.webp" alt="" width="58" height="58" />
+          <div><h1 id="rootName">Zhen Jia</h1><div class="role" data-t="role">Technical Project Manager</div></div>
         </div>
+        <p class="lede" id="rootLede"></p>
+        <div class="pillars" id="pillars"></div>
+        <div class="fig" data-t="avatarNote">Portrait: AI-generated illustration of Zhen</div>
+      </section>
+      <div class="list" id="nodes"></div>
+    </div>
+    <div class="hint" data-t="hint">Choose a node to open it · Esc returns to the overview</div>
+    <aside class="panel" id="panel" aria-labelledby="pTitle" hidden>
+      <div class="phead">
+        <button type="button" class="back" id="back"><span aria-hidden="true">←</span> <span data-t="back">Overview</span></button>
+        <span class="crumb" id="crumb"></span>
       </div>
-    </div>
+      <div class="pbody" id="pbody" tabindex="-1"></div>
+    </aside>
   </div>
-</section>
-
-<section id="states">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow" data-i18n="st.eyebrow">Three states, never blurred together</div>
-        <h2 data-i18n="st.title">The machine works. A person decides. Then it acts.</h2>
-      </div>
-      <p data-i18n="st.lede">Try it: approve, then edit the content. The approval goes stale, just as it does in the app, because it is bound to a version and a content hash.</p>
-    </div>
-    <div class="states rv">
-      <article class="st proc" aria-label="Background processing">
-        <div class="kind"><span class="spin" aria-hidden="true"></span><span data-i18n="st.proc">Background processing</span></div>
-        <h3 data-i18n="st.proc.h">Finalising the meeting</h3>
-        <div class="bar" aria-hidden="true"><i></i></div>
-        <div class="jobs">
-          <div><span data-i18n="job.sum">Final summary</span><span style="color:var(--ok)">✓</span></div>
-          <div><span data-i18n="job.req">Requirements &amp; criteria</span><span class="spin" aria-hidden="true"></span></div>
-          <div><span data-i18n="job.jira">Jira matching</span><span style="color:var(--muted)" data-i18n="job.queued">queued</span></div>
-        </div>
-        <p style="color:var(--muted)" data-i18n="st.proc.p">Persistent job queue: it survives restarts and retries with backoff. Nothing leaves the app at this stage.</p>
-      </article>
-      <article class="st appr" aria-label="Human approval">
-        <div class="kind"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="4" r="2.6" fill="#a8325e"/><path d="M1 11.5c.6-2.6 2.6-4 5-4s4.4 1.4 5 4" fill="#a8325e"/></svg><span data-i18n="st.appr">Human approval</span></div>
-        <h3>REQ-002 → <span data-i18n="st.appr.h">new Jira issue</span></h3>
-        <div class="hash" id="apHash">version 1 · sha256 9f2c41…</div>
-        <div id="apMsg" class="stale" hidden data-i18n="st.stale">Content changed after approval: the approval is stale. Approve again.</div>
-        <div class="row">
-          <button class="btn primary" type="button" id="apBtn" data-i18n="st.approve">Approve this version</button>
-          <button class="btn" type="button" id="edBtn" data-i18n="st.edit">Edit content</button>
-        </div>
-      </article>
-      <article class="st exec" aria-label="External execution">
-        <div class="kind"><span class="dot" style="background:#f3cdd8"></span><span data-i18n="st.exec">External execution · mock Jira</span></div>
-        <div id="exIdle"><h3 data-i18n="st.exec.wait">Waiting for an approval</h3><p data-i18n="st.exec.p">Runs only for an approved, current version. It is idempotent: an unknown outcome is checked before any retry.</p></div>
-        <div id="exDone" hidden><div style="display:flex;align-items:center;gap:10px"><span class="check" aria-hidden="true">✓</span><span class="key">LOY-143</span></div><p data-i18n="st.exec.done">Created in mock Jira. The execution record keeps an idempotency key, so a retry cannot create a second issue.</p></div>
-        <div class="row"><button class="btn" type="button" id="exBtn" disabled data-i18n="st.run">Execute</button></div>
-      </article>
-    </div>
-    <div class="flowline" id="flowline" aria-label="State">
-      <span data-s="draft" class="cur" data-i18n="fl.draft">Draft</span>→<span data-s="approved" data-i18n="fl.approved">Approved v1</span>→<span data-s="executing" data-i18n="fl.executing">Executing</span>→<span data-s="done" data-i18n="fl.done">Done · LOY-143</span>
-    </div>
-  </div>
-</section>
-
-<section id="chapters" style="background:var(--paper);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow" data-i18n="ch.eyebrow">One continuous recording</div>
-        <h2 data-i18n="ch.title">The full walkthrough, in nine chapters</h2>
-      </div>
-      <p data-i18n="ch.lede">The same meeting from start to finish, about 4½ minutes. The player with chapters, pause, replay and fullscreen comes in the next build.</p>
-    </div>
-    <div class="chapters rv" id="chList"></div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <div class="sig">Built with AI. Directed and validated by me.</div>
-    <p data-i18n="foot.p">Built with Claude and Codex, which wrote most of the code. I set the scope and the acceptance criteria, ran the tests and checked every claim against evidence.</p>
-  </div>
+  <img src="media/guide-avatar-256.webp" alt="" width="36" height="36" />
+  <span id="credit"></span>
+  <span data-t="likeness">The portrait is an AI-generated likeness.</span>
 </footer>
 
+<script id="profile-data" type="application/json">__PROFILE_JSON__</script>
 <script>
-(() => {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+{
+const P = JSON.parse(document.getElementById("profile-data").textContent);
+const UI = {
+  en: { skip:"Skip to the map", brand:'Zhen Jia <span>· Technical Project Manager</span>', topProject:"AI project", role:"Technical Project Manager", back:"Overview", hint:"Choose a node to open it · Esc returns to the overview", avatarNote:"Portrait: AI-generated illustration of Zhen", likeness:"The portrait is an AI-generated likeness.",
+    pillars:["Logical analysis","Communication & coordination","Project delivery","AI, with evidence"], overview:"Overview",
+    tags:{career:"2019–2026",strengths:"STAR stories",work:"ESTJ",growth:"Certificates",ai:"Trailer + demo",contact:"Sydney · remote"},
+    nodes:{ career:["Career","2019 → 2026: from analyst to technical PM"], strengths:["Core strengths","Analysis, coordination and delivery, each with a STAR story"], work:["How I work","Six working principles, plus a self-described ESTJ"], growth:["Growth & certifications","PSM II, Google AI certificate, PMP in progress"], ai:["AI work","AI Meeting & Delivery Assistant: trailer and evidence"], contact:["Contact","Open to TPM roles in Sydney or remote"] },
+    groups:{analysis:"Logical analysis",comm:"Communication & coordination",delivery:"Project delivery",ai:"AI in practice"},
+    star:["Situation","Action","Result"], estjTitle:"Self-described ESTJ", certs:"Certifications", edu:"Education & languages", tools:"Hands-on tools", learning:"Learning in practice",
+    learn:["Promoted from Programmer Analyst to Project Manager (Technical) within six months.","Built a working AI assistant with Claude and Codex in 2026, tested step by step.","Commercial view from co-founding XGIMI Australia: margins, stock and customers."],
+    watch:"Watch the trailer", trailerCap:"61 s motion trailer, no sound. Built from real app screens with a synthetic meeting; it says on screen that translation and external writes are not yet live-verified.",
+    explore:"Explore the project & demo", evidence:"What is verified", evLegend:{ok:"Verified",part:"Partly verified",no:"Not yet live"},
+    ev:[["ok","42 automated tests pass: requirements with acceptance criteria and a citation per fact, approvals bound to a version, Jira matching and append-only diffs (against mock services)."],["ok","Bilingual speech-to-text with local Whisper: a 30 s microphone test gave 8 segments, a 56 s upload gave 11."],["part","Jira project and Confluence space connected and read; no issue or page has been written live yet."],["no","Claude translation and analysis, and Gmail sending, are built but not yet run live."]],
+    contactLinks:"LinkedIn", emailLabel:"Email" },
+  zh: { skip:"跳到节点图", brand:'Zhen Jia <span>· 技术项目经理</span>', topProject:"AI 项目", role:"技术项目经理", back:"总览", hint:"选择一个节点展开 · 按 Esc 返回总览", avatarNote:"头像：Zhen 的 AI 生成插画", likeness:"头像为 AI 生成的形象。",
+    pillars:["逻辑分析","沟通协调","项目交付","有证据的 AI 能力"], overview:"总览",
+    tags:{career:"2019–2026",strengths:"STAR 案例",work:"ESTJ",growth:"证书",ai:"宣传片 + 演示",contact:"悉尼 · 远程"},
+    nodes:{ career:["职业生涯","2019 → 2026：从分析师到技术项目经理"], strengths:["核心强项","分析、协调、交付，每项都有 STAR 案例"], work:["工作方式","六条工作原则，以及自评 ESTJ"], growth:["个人发展与证书","PSM II、Google AI 证书、PMP 进行中"], ai:["AI 作品","AI 会议与交付助手：宣传片与证据"], contact:["联系","寻找悉尼或远程的技术项目经理机会"] },
+    groups:{analysis:"逻辑分析",comm:"沟通协调",delivery:"项目交付",ai:"AI 实践"},
+    star:["情境","行动","结果"], estjTitle:"自评 ESTJ", certs:"证书", edu:"教育与语言", tools:"会用的工具", learning:"在实践中成长",
+    learn:["六个月内由程序分析师晋升为技术项目经理。","2026 年用 Claude 和 Codex 做出可用的 AI 助手，逐步测试。","联合创办 XGIMI Australia，从利润、库存和客户看业务。"],
+    watch:"观看宣传片", trailerCap:"61 秒动态宣传片，无声。用真实应用画面和合成会议制作；片中注明翻译和外部写入尚未真实验证。",
+    explore:"查看项目详情与演示", evidence:"已经验证了什么", evLegend:{ok:"已验证",part:"部分验证",no:"尚未真实运行"},
+    ev:[["ok","42 项自动化测试通过：带验收标准和逐条引用的需求、绑定版本的审批、Jira 匹配与只追加的变更（基于模拟服务）。"],["ok","本地 Whisper 中英语音转写：30 秒麦克风测试得到 8 段，56 秒上传得到 11 段。"],["part","已连接并读取 Jira 测试项目和 Confluence 空间；尚未真实写入工单或页面。"],["no","Claude 翻译与分析、Gmail 发送已实现，但尚未真实运行。"]],
+    contactLinks:"LinkedIn", emailLabel:"邮件" }
+};
+const ICONS = {
+  career:'<path d="M3 13h10M5 13V6h6v7M7 6V4h2v2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
+  strengths:'<path d="M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3 4.3 13.3l.8-4.1L2 6.3l4.2-.5z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>',
+  work:'<path d="M3 4h10M3 8h7M3 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  growth:'<path d="M3 12l4-4 2.5 2.5L13 6M10 6h3v3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  ai:'<path d="M3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8zm3-1.5l4 1.5-4 1.5z" fill="currentColor"/>',
+  contact:'<path d="M2.5 4.5h11v7h-11zM2.5 4.5L8 9l5.5-4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>'
+};
+// Node order and their position on the canvas (fractions of width/height). Left column, right column.
+const NODES = [
+  {id:"career",   x:.04, y:.10, side:"L"}, {id:"strengths", x:.04, y:.40, side:"L"}, {id:"work", x:.04, y:.70, side:"L"},
+  {id:"growth",   x:.74, y:.10, side:"R"}, {id:"ai",        x:.74, y:.40, side:"R"}, {id:"contact", x:.74, y:.70, side:"R"}
+];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+let lang = "en"; try { lang = localStorage.getItem("pr-lang") === "zh" ? "zh" : "en"; } catch {}
+const L = (o) => (o && typeof o === "object" && ("en" in o || "zh" in o)) ? (o[lang] ?? o.en) : o;
+const $ = (id) => document.getElementById(id);
+const canvas = $("canvas"), graph = $("graph"), wires = $("wires"), panel = $("panel"), pbody = $("pbody");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const phone = matchMedia("(max-width: 960px)");
+let current = null, lastNode = null, viaClick = false;
 
-  /* ——— i18n ——— */
-  const ZH = {
-    "nav.role": "技术项目经理 · AI 产品构建者", "nav.flow": "工作原理", "nav.states": "审批", "nav.demo": "完整演示",
-    "hero.eyebrow": "Pearl & Rose · 交互式 AI 产品作品集",
-    "hero.title": "从双语会议，到<em>经批准的交付。</em>",
-    "hero.lede": "这是我主导、借助 AI 构建并亲自验证的会议与交付助手。它把中英混说的会议整理成纪要、需求、Jira 工单和负责人邮件，每一步都要由人审批后才会执行。",
-    "hero.cta1": "完整演示 · 9 个章节", "hero.cta2": "一句话如何变成工单",
-    "mode.app": "真实应用", "mode.app2": "生产构建，由脚本录制", "mode.meet": "合成会议", "mode.meet2": "脚本驱动，无音频，3 倍速回放", "mode.ai": "启发式模拟", "mode.speed": "视频已加速，倍速标注在画面上",
-    "flow.eyebrow": "信息流", "flow.title": "一句话，一路追踪到工单", "flow.lede": "以下均为录制会议中的真实产出。每一项都保留指向原话的引用，点击引用即可查看来源。",
-    "s0.h": "有人用中文说出这句话", "s0.p": "S029，来自客服。转录保留原话，并在会议进行中实时翻译。",
-    "s1.h": "实时摘要随之更新", "s1.p": "摘要根据转录重新生成，并引用 S029。没有来源的内容不会进入摘要。",
-    "s2.h": "成为思维导图上的一个节点", "s2.p": "挂在所属议题“客服工具”之下。",
-    "s3.h": "再变成带验收标准的需求", "s3.p": "REQ-002 为双语内容。S031 补充了第二条标准：每笔退款都要记录审批人。",
-    "s4.h": "由人审批，然后执行", "s4.p": "审批只对这一版本生效。创建工单后返回 LOY-143（模拟 Jira 工单）。",
-    "b.tx": "转录 · 原文与译文并排", "b.sum": "实时摘要", "b.dec": "已决定：", "b.mind": "思维导图", "b.draft": "草稿 v1",
-    "st.eyebrow": "三种状态，泾渭分明", "st.title": "机器处理，人来决定，然后执行。", "st.lede": "试一试：先审批，再修改内容。和应用里一样，审批会随之失效，因为它绑定了版本和内容哈希。",
-    "st.proc": "后台处理", "st.proc.h": "正在生成会议终稿", "job.sum": "最终摘要", "job.req": "需求与验收标准", "job.jira": "Jira 匹配", "job.queued": "排队中",
-    "st.proc.p": "持久化任务队列：重启后不丢失，失败按退避策略重试。此阶段不会有任何内容发出应用。",
-    "st.appr": "人工审批", "st.appr.h": "新建 Jira 工单", "st.stale": "审批后内容已改动，原审批失效，请重新审批。", "st.approve": "审批此版本", "st.edit": "修改内容",
-    "st.exec": "外部执行 · 模拟 Jira", "st.exec.wait": "等待审批", "st.exec.p": "只对已审批的当前版本执行，且具备幂等性：结果未知时，会先核实再决定是否重试。", "st.exec.done": "已在模拟 Jira 中创建。执行记录保存幂等键，重试也不会重复建单。", "st.run": "执行",
-    "fl.draft": "草稿", "fl.approved": "已审批 v1", "fl.executing": "执行中", "fl.done": "完成 · LOY-143",
-    "ch.eyebrow": "一段连续录制", "ch.title": "完整演示，共九章", "ch.lede": "同一场会议从头到尾，约 4 分半。带章节、暂停、重播和全屏的播放器将在下一版加入。",
-    "foot.p": "借助 Claude 和 Codex 构建，大部分代码由 AI 编写。范围和验收标准由我制定，测试由我运行，每一项说法都对照证据核实。"
-  };
-  const EN = {};
-  document.querySelectorAll("[data-i18n]").forEach((el) => (EN[el.dataset.i18n] = el.textContent));
-  document.querySelectorAll("[data-i18n-html]").forEach((el) => (EN[el.dataset.i18nHtml] = el.innerHTML));
-  const CH = [
-    ["0:01", "Create and start", "新建并开始会议", "Title, time zone, six participants, two-way translation, demo source, consent", "标题、时区、六位参会人、双向翻译、演示来源、知情同意"],
-    ["0:40", "Live", "会议进行中", "Bilingual transcript, live summary, mind map growing, speakers confirmed by a person", "双语转录、实时摘要、思维导图生长，说话人由人确认"],
-    ["2:12", "End and process", "结束与处理", "Real job states from queued to running to done", "真实任务状态：排队、运行、完成"],
-    ["2:17", "Review", "审阅", "Summary, decisions, owners, requirements and criteria; open a citation", "摘要、决策、负责人、需求与标准；打开引用"],
-    ["2:39", "Resolve and correct", "澄清与修正", "500 = CNY, confirmed by Finance; a person edits a criterion, which creates a new version", "500 = 人民币，财务确认；人工修改标准，生成新版本"],
-    ["3:00", "Confluence (mock)", "Confluence（模拟）", "Preview, approve, publish, open the page", "预览、审批、发布、打开页面"],
-    ["3:23", "Jira (mock)", "Jira（模拟）", "Create LOY-143; update LOY-101 with an append-only diff", "新建 LOY-143；以仅追加的差异更新 LOY-101"],
-    ["4:04", "Owner emails (mock)", "负责人邮件（模拟）", "Wang Lei in Chinese, David Park in English, with working links", "王磊收中文、David Park 收英文，链接可用"],
-    ["4:35", "Overview", "交付总览", "Everything one meeting produced, in one place", "一场会议的全部产出，一处可见"],
-  ];
-  let lang = "en";
-  function renderChapters() {
-    document.getElementById("chList").innerHTML = CH.map((c, i) => `<div class="ch"><div class="t">${String(i + 1).padStart(2, "0")} · ${c[0]}</div><h4>${lang === "zh" ? c[2] : c[1]}</h4><p>${lang === "zh" ? c[4] : c[3]}</p></div>`).join("");
-  }
-  function setLang(l) {
-    lang = l;
-    document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
-    const d = l === "zh" ? ZH : EN;
-    document.querySelectorAll("[data-i18n]").forEach((el) => { const v = d[el.dataset.i18n] ?? EN[el.dataset.i18n]; if (v != null) el.textContent = v; });
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => { const v = d[el.dataset.i18nHtml] ?? EN[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
-    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
-    renderChapters();
-    applyApproval();
-    requestAnimationFrame(drawLinks);
-    try { localStorage.setItem("pr-lang", l); } catch {}
-  }
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+const exp = (id) => P.experience.find((e) => e.id === id);
+const chipsFor = (id) => ({
+  career: ["LifeByte","XGIMI AU","STAR X","AI 2026"],
+  strengths: lang === "zh" ? ["分析","协调","交付"] : ["Analysis","Coordination","Delivery"],
+  work: lang === "zh" ? ["业务优先","需求清晰","ESTJ"] : ["Business first","Clear requirements","ESTJ"],
+  growth: ["PSM II","Google AI","PMP"],
+  ai: lang === "zh" ? ["宣传片","证据","演示"] : ["Trailer","Evidence","Demo"],
+  contact: ["LinkedIn", lang === "zh" ? "邮件" : "Email"]
+}[id]);
 
-  /* ——— Hero video: plays only while visible ——— */
-  const v = document.getElementById("heroVideo");
-  const bar = document.getElementById("vBar");
-  const playBtn = document.getElementById("vPlay");
-  let userPaused = false;
-  const pauseIcon = playBtn.innerHTML;
-  const playIcon = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#5a1d39"/></svg>';
-  function syncBtn() { playBtn.innerHTML = v.paused ? playIcon : pauseIcon; playBtn.setAttribute("aria-label", v.paused ? "Play" : "Pause"); }
-  playBtn.addEventListener("click", () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } });
-  document.getElementById("vReplay").addEventListener("click", () => { v.currentTime = 0; userPaused = false; v.play(); });
-  v.addEventListener("play", syncBtn); v.addEventListener("pause", syncBtn);
-  let barRaf = 0;
-  function tickBar() { if (v.duration) bar.style.transform = `scaleX(${v.currentTime / v.duration})`; if (!v.paused) barRaf = requestAnimationFrame(tickBar); }
-  v.addEventListener("play", () => { cancelAnimationFrame(barRaf); barRaf = requestAnimationFrame(tickBar); });
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !userPaused && !reduce) v.play().catch(() => {});
-    else if (!e.isIntersecting) v.pause();
-  }, { threshold: 0.25 }).observe(v);
-  if (reduce) { userPaused = true; syncBtn(); }
+function renderStatic() {
+  const u = UI[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-t]").forEach((el) => { const v = u[el.dataset.t]; if (v != null) { if (el.dataset.t === "brand") el.innerHTML = v; else el.textContent = v; } });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("rootLede").textContent = L(P.lede);
+  $("pillars").innerHTML = u.pillars.map((p, i) => `<span class="${i === 3 ? "ai" : ""}">${esc(p)}</span>`).join("");
+  $("credit").textContent = L(P.credit);
+  $("nodes").innerHTML = NODES.map((n) => {
+    const [title, line] = u.nodes[n.id];
+    return `<button type="button" class="node${n.id === "ai" ? " ai" : ""}" id="n-${n.id}" data-id="${n.id}" aria-controls="panel" aria-expanded="false">
+      <div class="k"><span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[n.id]}</svg></span>${esc(u.tags[n.id])}</div>
+      <h2>${esc(title)}</h2><p>${esc(line)}</p>
+      <div class="chips">${chipsFor(n.id).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div></button>`;
+  }).join("");
+  document.querySelectorAll(".node").forEach((b) => b.addEventListener("click", () => go(b.dataset.id)));
+  layout();
+  if (current) { openDetail(current, false); }
+}
 
-  /* ——— Reveal once ——— */
-  const rvIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-  document.querySelectorAll(".rv").forEach((el) => rvIO.observe(el));
-
-  /* ——— Pause CSS animations of off-screen sections ——— */
-  const offIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("paused", !e.isIntersecting)));
-  document.querySelectorAll("section").forEach((s) => offIO.observe(s));
-
-  /* ——— Information flow: step changes come from IntersectionObserver (no scroll listener, no layout reads while scrolling). ——— */
-  const board = document.getElementById("board");
-  const pSum = document.getElementById("pSum"), pMind = document.getElementById("pMind"), pReq = document.getElementById("pReq");
-  const leaf = document.getElementById("leaf"), u29 = document.getElementById("u29"), u31 = document.getElementById("u31");
-  const ghost = document.getElementById("ghost");
-  const links = document.getElementById("links");
-  const reqState = document.getElementById("reqState");
-  let step = -1;
-  const stepEls = [...document.querySelectorAll(".step")];
-  const stepIO = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) setStep(Number(e.target.dataset.step));
-  }, { rootMargin: "-45% 0px -45% 0px" });
-  stepEls.forEach((s) => stepIO.observe(s));
-
-  function rel(el) {
-    const b = board.getBoundingClientRect(), r = el.getBoundingClientRect();
-    return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height };
+// Desktop layout: place cards and draw forked bezier connectors from the root's ports.
+function layout() {
+  const W = canvas.clientWidth;
+  if (phone.matches) { wires.innerHTML = ""; canvas.style.height = ""; return; }
+  const root = $("root"), rw = root.offsetWidth, rh = root.offsetHeight;
+  const rx = (W - rw) / 2;
+  root.style.left = rx + "px";
+  // Stack each column by the cards' real heights, evenly spaced; grow the canvas if a column needs more room.
+  const pos = {}, pad = 18, minGap = 14;
+  let need = 0;
+  for (const side of ["L", "R"]) {
+    const col = NODES.filter((n) => n.side === side).map((n) => $("n-" + n.id));
+    need = Math.max(need, col.reduce((a, el) => a + el.offsetHeight, 0) + minGap * (col.length - 1) + pad * 2 + 40);
   }
-  function curve(a, b) {
-    const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2;
-    if (x2 > x1 + 20) { const mx = (x1 + x2) / 2; return `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`; }
-    const ax = a.x + 24, ay = a.y + a.h, bx = b.x + 24, by = b.y;
-    return `M${ax} ${ay} C${ax} ${(ay + by) / 2} ${bx} ${(ay + by) / 2} ${bx} ${by}`;
-  }
-  // Layout is read only here: on a step change or resize, inside one rAF.
-  function drawLinks() {
-    const out = [];
-    const src = rel(u29);
-    if (step >= 1) out.push(curve(src, rel(document.getElementById("sumLine"))));
-    if (step >= 2) out.push(curve(src, rel(leaf)));
-    if (step >= 3) { out.push(curve(src, rel(pReq))); }
-    links.innerHTML = out.map((d, i) => `<path pathLength="1" d="${d}" data-i="${i}"/>`).join("");
-    requestAnimationFrame(() => links.querySelectorAll("path").forEach((p) => p.classList.add("on")));
-  }
-  function travel(target) {
-    if (reduce) return;
-    const a = rel(u29), b = rel(target);
-    ghost.textContent = lang === "zh" ? "积分退款工具 · S029" : "Points refund tool · S029";
-    ghost.animate([
-      { transform: `translate(${a.x + 60}px, ${a.y + 10}px) scale(.9)`, opacity: 0 },
-      { transform: `translate(${a.x + 60}px, ${a.y + 10}px) scale(1)`, opacity: 1, offset: 0.15 },
-      { transform: `translate(${b.x + 16}px, ${b.y + 8}px) scale(1)`, opacity: 1, offset: 0.85 },
-      { transform: `translate(${b.x + 16}px, ${b.y + 8}px) scale(.96)`, opacity: 0 },
-    ], { duration: 900, easing: "cubic-bezier(.22,1,.36,1)" });
-  }
-  function setStep(s) {
-    if (s === step) return;
-    const forward = s > step;
-    step = s;
-    stepEls.forEach((el) => el.classList.toggle("on", Number(el.dataset.step) === s));
-    u29.classList.toggle("hot", s >= 0);
-    u31.classList.toggle("hot", s >= 3);
-    pSum.classList.toggle("p-off", s < 1);
-    pMind.classList.toggle("p-off", s < 2);
-    leaf.classList.toggle("off", s < 2);
-    pReq.classList.toggle("p-off", s < 3);
-    reqState.textContent = s >= 4 ? (lang === "zh" ? "已审批 v1 → LOY-143" : "Approved v1 → LOY-143") : (lang === "zh" ? "草稿 v1" : "Draft v1");
-    reqState.style.background = s >= 4 ? "#e4f3ec" : "";
-    reqState.style.color = s >= 4 ? "#2f7d5b" : "";
-    requestAnimationFrame(() => {
-      drawLinks();
-      if (forward && s >= 1 && s <= 3) travel(s === 1 ? document.getElementById("sumLine") : s === 2 ? leaf : pReq);
+  if (need > canvas.clientHeight + 1) { canvas.style.height = need + "px"; }
+  const H2 = canvas.clientHeight;
+  for (const side of ["L", "R"]) {
+    const col = NODES.filter((n) => n.side === side);
+    const hs = col.map((n) => $("n-" + n.id).offsetHeight), total = hs.reduce((a, b) => a + b, 0);
+    const gap = Math.max(minGap, (H2 - 40 - pad * 2 - total) / (col.length - 1 || 1));
+    let y = pad + Math.max(0, (H2 - 40 - pad * 2 - total - gap * (col.length - 1)) / 2);
+    col.forEach((n, i) => {
+      const el = $("n-" + n.id), w = el.offsetWidth, h = hs[i];
+      const x = side === "L" ? Math.max(16, n.x * W) : Math.min(W - w - 16, n.x * W);
+      el.style.left = x + "px"; el.style.top = y + "px";
+      pos[n.id] = { x, y, w, h, side };
+      y += h + gap;
     });
   }
-  let rz = 0;
-  addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(drawLinks); }, { passive: true });
-  board.addEventListener("click", (e) => {
-    const c = e.target.closest(".cite");
-    if (!c) return;
-    const u = document.getElementById(c.dataset.ref);
-    u.classList.remove("flash"); void u.offsetWidth; u.classList.add("flash");
-  });
-
-  /* ——— Approval state machine (mirrors the app's rules) ——— */
-  let ver = 1, approved = null, exec = "idle";
-  const hashes = ["9f2c41", "4b07ae", "c1d98e", "77e2f0"];
-  function applyApproval() {
-    const zh = lang === "zh";
-    document.getElementById("apHash").textContent = `version ${ver} · sha256 ${hashes[(ver - 1) % 4]}…` + (approved === ver ? (zh ? " · 已审批" : " · approved") : "");
-    document.getElementById("apMsg").hidden = !(approved !== null && approved !== ver && exec !== "done");
-    const ap = document.getElementById("apBtn");
-    ap.disabled = approved === ver || exec !== "idle";
-    ap.textContent = approved === ver ? (zh ? `已审批 v${ver}` : `Approved v${ver}`) : (zh ? "审批此版本" : "Approve this version");
-    document.getElementById("edBtn").disabled = exec !== "idle";
-    const ex = document.getElementById("exBtn");
-    ex.disabled = approved !== ver || exec !== "idle";
-    ex.textContent = exec === "executing" ? (zh ? "执行中…" : "Executing…") : exec === "done" ? (zh ? "重置演示" : "Reset demo") : (zh ? "执行" : "Execute");
-    if (exec === "done") ex.disabled = false;
-    document.getElementById("exIdle").hidden = exec === "done";
-    document.getElementById("exDone").hidden = exec !== "done";
-    const cur = exec === "done" ? "done" : exec === "executing" ? "executing" : approved === ver ? "approved" : "draft";
-    document.querySelectorAll("#flowline span").forEach((s) => s.classList.toggle("cur", s.dataset.s === cur));
-    const a = document.querySelector('#flowline [data-s="approved"]');
-    a.textContent = zh ? `已审批 v${ver}` : `Approved v${ver}`;
+  root.style.top = (H2 - 40 - rh) / 2 + "px";
+  // Each side: trunk from the root port to a junction, then a fork to every node on that side.
+  const ry = parseFloat(root.style.top), paths = [];
+  for (const side of ["L", "R"]) {
+    const px = side === "L" ? rx : rx + rw, py = ry + rh / 2;
+    const jx = side === "L" ? px - Math.min(70, (rx - 280) * 0.5 + 40) : px + Math.min(70, (W - rx - rw - 280) * 0.5 + 40);
+    paths.push(`<path class="wire" data-side="${side}" d="M${px},${py} L${jx},${py}"/>`);
+    NODES.filter((n) => n.side === side).forEach((n) => {
+      const p = pos[n.id], ex = side === "L" ? p.x + p.w : p.x, ey = p.y + Math.min(46, p.h / 2);
+      const c = (ex - jx) * 0.55;
+      paths.push(`<path class="wire" data-id="${n.id}" d="M${jx},${py} C${jx + c},${py} ${ex - c},${ey} ${ex},${ey}"/><circle class="dot" cx="${ex}" cy="${ey}" r="4.5"/>`);
+    });
+    paths.push(`<circle class="dot" cx="${px}" cy="${py}" r="5"/><circle class="dot" cx="${jx}" cy="${py}" r="3.5"/>`);
   }
-  document.getElementById("apBtn").addEventListener("click", () => { approved = ver; applyApproval(); });
-  document.getElementById("edBtn").addEventListener("click", () => { ver += 1; applyApproval(); });
-  document.getElementById("exBtn").addEventListener("click", () => {
-    if (exec === "done") { ver = 1; approved = null; exec = "idle"; applyApproval(); return; }
-    exec = "executing"; applyApproval();
-    setTimeout(() => { exec = "done"; applyApproval(); }, reduce ? 0 : 900);
-  });
+  wires.setAttribute("viewBox", `0 0 ${W} ${H2}`);
+  wires.innerHTML = paths.join("");
+  if (current) focusGraph(current);
+}
 
-  let saved = "en";
-  try { saved = localStorage.getItem("pr-lang") || "en"; } catch {}
-  setLang(saved === "zh" ? "zh" : "en");
-})();
+// Focus animation: zoom the map so the chosen node sits in the free area left of the panel.
+function focusGraph(id) {
+  if (phone.matches) { graph.style.transform = ""; return; }
+  const el = $("n-" + id), W = canvas.clientWidth, H = canvas.clientHeight;
+  const free = W - panel.offsetWidth, s = 1.22;
+  const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
+  const tx = Math.min(free / 2, free - (el.offsetWidth * s) / 2 - 20) - cx * s, ty = H / 2 - cy * s;
+  graph.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  wires.querySelectorAll(".wire").forEach((w) => w.classList.toggle("on", w.dataset.id === id || w.dataset.side === NODES.find((n) => n.id === id).side && !w.dataset.id));
+}
+
+function section(id) {
+  const u = UI[lang];
+  if (id === "career") {
+    const items = P.experience.map((e) => `<div class="item"><div class="when">${esc(e.period)}</div><div class="what">${esc(e.title)}</div>${e.sub ? `<div class="note">${esc(L(e.sub))}</div>` : ""}<ul>${e.facts.map((f) => `<li>${esc(L(f))}</li>`).join("")}</ul></div>`).join("");
+    return `<div class="tl">${items}</div>`;
+  }
+  if (id === "strengths") {
+    const map = [["analysis",[0,4]],["comm",[1]],["delivery",[2,3]],["ai",[5]]];
+    return map.map(([g, idx]) => `<h3><span class="group">${esc(u.groups[g])}</span></h3>` + idx.map((i) => { const s = P.strengths_star.items[i];
+      return `<div class="card"><h3 style="margin:0 0 8px">${esc(L(s.title))}</h3><div class="star"><b>${esc(u.star[0])}</b><span>${esc(L(s.situation))}</span><b>${esc(u.star[1])}</b><span>${esc(L(s.action))}</span><b>${esc(u.star[2])}</b><span>${esc(L(s.result))}</span></div></div>`; }).join("")).join("");
+  }
+  if (id === "work") {
+    return `<div class="grid2">${P.how_i_work.principles.map((p) => `<div class="card"><h3 style="margin:0 0 4px">${esc(L(p.title))}</h3><div>${esc(L(p.text))}</div></div>`).join("")}</div>
+      <h3>${esc(u.estjTitle)}</h3><div class="card"><p style="margin:0 0 8px;font-weight:600">${esc(L(P.estj.heading))}</p><ul>${P.estj.traits.map((t) => `<li>${esc(L(t))}</li>`).join("")}</ul><p class="cap" style="margin:8px 0 0">${esc(L(P.estj.note))}</p></div>`;
+  }
+  if (id === "growth") {
+    const roots = exp("roots");
+    const certs = P.certifications.map((c) => `<div class="card"><h3 style="margin:0 0 4px">${esc(c.name)}</h3><div>${c.verify ? `${esc(c.date)} · <a href="${esc(c.verify)}" rel="noopener" target="_blank">${lang === "zh" ? "验证" : "Verify"}</a>` : esc(L(c.status))}</div></div>`).join("");
+    return `<h3 style="margin-top:0">${esc(u.certs)}</h3><div class="grid2">${certs}</div>
+      <h3>${esc(u.edu)}</h3><ul><li>${esc(L(roots.facts[0]))}</li><li>${esc(L(roots.facts[1]))}</li></ul>
+      <h3>${esc(u.tools)}</h3><ul><li>${esc(L(roots.facts[2]))}</li></ul>
+      <h3>${esc(u.learning)}</h3><ul>${u.learn.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  }
+  if (id === "ai") {
+    const a = exp("ai-practice");
+    return `<p style="margin-top:0">${esc(L(a.facts[0]))}</p>
+      <div class="player" id="player"><video id="trailer" preload="none" playsinline controls poster="media/amda-trailer-poster.webp" aria-label="${esc(u.watch)}"><source src="media/amda-release-61s-v3.mp4" type="video/mp4" /></video>
+        <button type="button" class="play" id="playBtn"><span><i aria-hidden="true"></i>${esc(u.watch)}</span></button></div>
+      <div class="cap">${esc(u.trailerCap)}</div>
+      <a class="cta" href="projects/ai-meeting-delivery-assistant/index.html">${esc(u.explore)} <span aria-hidden="true">→</span></a>
+      <h3>${lang === "zh" ? "作为项目经理的做法" : "The PM thinking behind it"}</h3>
+      <div class="grid2">${a.points.map((p) => `<div class="card"><b>${esc(L(p.label))}</b><div>${esc(L(p.text))}</div></div>`).join("")}</div>
+      <h3>${esc(u.evidence)}</h3><div class="ev">${u.ev.map(([k, t]) => `<span class="pill ${k}">${esc(u.evLegend[k])}</span><span>${esc(t)}</span>`).join("")}</div>`;
+  }
+  if (id === "contact") {
+    const c = P.contact;
+    return `<p style="margin-top:0;font-size:18px">${esc(L(c.lede))}</p><div class="card contact"><p style="margin:0 0 8px"><a href="${esc(c.linkedin)}" rel="noopener" target="_blank">LinkedIn · zhen-jia-pm</a></p>
+      <p style="margin:0">${esc(u.emailLabel)}: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div><p class="cap">${esc(L(P.location_languages_type))}</p>`;
+  }
+  return "";
+}
+
+function openDetail(id, moveFocus = true) {
+  const u = UI[lang], [title, line] = u.nodes[id];
+  current = id;
+  pbody.innerHTML = `<h2 id="pTitle">${esc(title)}</h2><p class="sub">${esc(id === "contact" ? L(P.contact.heading) : line)}</p>` + section(id);
+  $("crumb").textContent = `Zhen Jia / ${title}`;
+  panel.hidden = false;
+  requestAnimationFrame(() => { panel.classList.add("open"); canvas.classList.add("focus"); focusGraph(id); });
+  document.querySelectorAll(".node").forEach((b) => { const on = b.dataset.id === id; b.classList.toggle("sel", on); b.setAttribute("aria-expanded", String(on)); if (!phone.matches) b.tabIndex = on ? 0 : -1; });
+  document.body.classList.toggle("sheet", phone.matches);
+  const btn = $("playBtn");
+  if (btn) btn.addEventListener("click", () => { const v = $("trailer"); btn.remove(); v.play().catch(() => {}); v.focus(); });
+  if (moveFocus) setTimeout(() => pbody.focus({ preventScroll: true }), reduce.matches ? 0 : 120);
+  pbody.scrollTop = 0;
+}
+
+function closeDetail() {
+  const v = $("trailer"); if (v) v.pause();
+  current = null;
+  panel.classList.remove("open"); canvas.classList.remove("focus"); graph.style.transform = "";
+  document.body.classList.remove("sheet");
+  wires.querySelectorAll(".wire").forEach((w) => w.classList.remove("on"));
+  document.querySelectorAll(".node").forEach((b) => { b.classList.remove("sel"); b.setAttribute("aria-expanded", "false"); b.tabIndex = 0; });
+  setTimeout(() => { if (!current) panel.hidden = true; }, reduce.matches ? 0 : 560);
+  if (lastNode) $("n-" + lastNode)?.focus();
+}
+
+// Routing: #career etc. so the browser Back button returns to the overview.
+const IDS = NODES.map((n) => n.id);
+function go(id) {
+  lastNode = id;
+  if (current) { history.replaceState(null, "", "#" + id); openDetail(id); return; }
+  viaClick = true; if (location.hash !== "#" + id) location.hash = id; else openDetail(id);
+}
+function route() { const id = location.hash.slice(1); if (IDS.includes(id)) { lastNode = id; openDetail(id); } else if (current) closeDetail(); }
+$("back").addEventListener("click", () => {
+  if (viaClick && IDS.includes(location.hash.slice(1))) { viaClick = false; history.back(); return; }
+  history.replaceState(null, "", location.pathname + location.search); closeDetail();
+});
+addEventListener("hashchange", route);
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && current) { e.preventDefault(); $("back").click(); }
+  if (!current && ["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key) && document.activeElement?.classList.contains("node")) {
+    e.preventDefault(); const i = IDS.indexOf(document.activeElement.dataset.id);
+    const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : e.key === "ArrowRight" ? 3 : -3;
+    $("n-" + IDS[(i + step + IDS.length) % IDS.length]).focus();
+  }
+});
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("pr-lang", lang); } catch {} renderStatic(); }));
+const ro = new ResizeObserver(() => layout()); ro.observe(canvas);
+phone.addEventListener("change", () => { graph.style.transform = ""; renderStatic(); });
+renderStatic();
+route();
+}
 </script>
 </body>
 </html>

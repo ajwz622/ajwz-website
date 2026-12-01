@@ -16,7 +16,7 @@ No earlier chat is needed.
 
 | # | Item | State now | Task |
 |---|---|---|---|
-| 1 | **New website (OpenDesign)** | Not started. Content is ready in `content/profile.*`, assets in `assets/`. The old page still serves https://ajwz.com.au. | §9 task 4 |
+| 1 | **New website** | **v1 built** on the working branch, not live. Home: `site/index.html`, a node map; nodes open detail panels; EN/ZH; works with keyboard, phone and reduced motion. The AI node has the "Watch the trailer" player and the "Explore the project & demo" link. Project page: `site/projects/ai-meeting-delivery-assistant/`, the former page, unchanged. Waiting for Zhen's review; switching https://ajwz.com.au (merge to `main`) needs approval. | Review v1, then merge |
 | 2 | **Real AI translation (真实 AI 翻译)** | Claude has **never run**. The 42 s sample has real Whisper output but **mock** translation ("Translation not available"). | §9 task 1 |
 | 3 | **Bella voice for app narration (Bella 配音替换)** | `voice/sample-lines.json` is now set to `af_bella`, but the EN voice-sample video was **not re-rendered** and still has the old `af_heart`. The 42 s STT sample already uses Bella. | §9 task 2 |
 | 4 | **Jira and Confluence real writes (实际写入)** | The real clients only **authenticated and read** (AMDA project, AMDA space, parent page 425985). No issue has been created or updated, and no page published. | §9 task 5 |

@@ -6,7 +6,13 @@ This is the workspace for Zhen Jia's portfolio. Since 2026-12-01 it holds three 
 2. **The approved AI character assets.**
 3. **Verified profile content** (EN and ZH), ready for a new site.
 
-**The previous site design is cancelled**, including the visual direction, the 2D/3D life tree and the website voice tour. **OpenDesign** will design the new site. Until Zhen approves that, https://ajwz.com.au keeps serving the old page from `site/index.html`.
+**The previous site design is cancelled**, including the visual direction, the 2D/3D life tree and the website voice tour.
+
+The **new home page v1** is a node map, built on branch `claude/fervent-carson-l77ir5` and awaiting review:
+- `site/index.html` is the home page;
+- `site/projects/ai-meeting-delivery-assistant/` is the former page, moved here as the project detail and demo page.
+
+https://ajwz.com.au keeps serving the old page from `main` until Zhen approves the switch.
 
 Start with `HANDOFF.md` (state and next steps), then `PROJECT_BRIEF.md` (requirements) and `MAC_SETUP.md` (installation).
 
@@ -19,8 +25,8 @@ Start with `HANDOFF.md` (state and next steps), then `PROJECT_BRIEF.md` (require
 | `voice/` | Kokoro TTS (`tts.py`), synthetic meeting audio (`meeting_audio.py`), app-demo narration lines, the sample cut (`sample_cut.py`) |
 | `video/` | Remotion compositions cut from the real app recording: `HomePreview`, `VoiceSampleEN`, `VoiceSampleZH` |
 | `docs/` | App demo docs: `FULL_DEMO_SCRIPT.md` (17 chapters, EN and ZH), `DEMO_STORYBOARD.md`, `FEATURE_EVIDENCE.md`, `INTEGRATIONS.md` |
-| `site/` | **Current live page only** (`index.html`, cancelled design) and `404.html` |
-| `scripts/build-site.cjs` | Builds `_site/` from `site/` for GitHub Pages |
+| `site/` | `index.html`: the new home page v1, a node map. `content/profile.json` is injected into it at build time. `projects/ai-meeting-delivery-assistant/index.html`: the app detail and demo page, the former home page, unchanged except for its brand link. `404.html`. |
+| `scripts/build-site.cjs` | Builds `_site/` from `site/`: injects the profile, copies the trailer and poster, the avatar and the project page's media, and fails if any local reference is missing |
 | `perf/scroll-perf.cjs` | Generic scroll-performance probe (Playwright, CPU throttle) |
 | `.claude/skills/` | Design and presentation skills (sources in `SOURCES.md`) |
 
