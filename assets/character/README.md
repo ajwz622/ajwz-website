@@ -9,7 +9,7 @@ The images are AI-generated. Any public use should keep the credit line, which s
 | Folder | What |
 |---|---|
 | `v3/source/` | Originals as supplied: `think`, `search` (laptop), `wave`, `happy` (jump), `holo` (hologram debugging), `confused` (palm up), `pout` (hands on hips), `sad`, `front`, `side`, `back`, `closeup`, `avatar` (square portrait on pink) |
-| `v3/web/pose-*.webp` | Each pose cropped to the figure, plus 2 % padding, max 1000 px tall, alpha WebP. The chat avatar loads the 8 animated poses. |
+| `v3/web/pose-*.webp` | Each pose cropped to the figure, plus 2 % padding, max 1000 px tall, alpha WebP. The chat avatar loads the 8 animated poses, plus `pose-wave-arm.webp` (wave forearm layer). |
 | `v3/web/avatar-256.webp` | Round avatar: root card and chat launcher |
 | `v3/web/poses.json` | Sizes of the web poses |
 | `v1-superseded/`, `v2-superseded/` | Earlier looks, kept for history. Do not use. |
@@ -22,7 +22,7 @@ The chat avatar is **2.5D**, not a 3D model.
 - **breathing:** the chest widens and the shoulders lift;
 - **body sway:** pivots at the feet;
 - **head:** a slow tilt, plus rhythmic nods while talking, pivoting at the neck;
-- **wave:** the forearm swings around the elbow (in the wave pose);
+- **wave:** the forearm and hand are a separate layer (`pose-wave-arm.webp`) that swings around the elbow. The base image `pose-wave.webp` has that forearm removed and the gap filled, so the hair and jacket stay still;
 - **hops:** for greet, happy and pout.
 
 When the pose changes, the old and new images cross-fade over 0.35 s.
