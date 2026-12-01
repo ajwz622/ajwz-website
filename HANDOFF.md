@@ -13,7 +13,7 @@ earlier chat is needed. `docs/HANDOFF.md` is the older session log, kept for his
 | GitHub | https://github.com/ajwz622/ajwz-website (public) | https://github.com/ajwz622/ai-meeting-delivery-assistant (private) |
 | Default branch | `main` (push = deploy) | `main` |
 | Working branch | `claude/fervent-carson-l77ir5` | `claude/fervent-carson-l77ir5` |
-| Latest commit | `main` = working branch, includes this handoff (`git log -1`). Last site change deployed: `8c0beaf`, guide character. | Working branch `16ad607` (AMDA scenario and local-Whisper UI fixes). **Not merged:** `main` is still `f4b194a`. |
+| Latest commit | Working branch: this handoff commit (`git log -1`). `main` = `8c0beaf` (guide character, deployed). The working branch is `main` plus the handoff docs and character PNGs; it changes no site files. | Working branch `16ad607` (AMDA scenario and local-Whisper UI fixes). **Not merged:** `main` is still `f4b194a`. |
 | Uncommitted changes | None after the handoff commit. Generated, git-ignored files exist locally (see §6). | None |
 
 - **Layout:** clone both side by side. The capture scripts find the app through `APP_DIR=../ai-meeting-delivery-assistant`.
