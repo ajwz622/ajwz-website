@@ -7,8 +7,8 @@ var/
 video/public/*.mp4
 video/src/walkthrough-markers.json
 video/out/
-# perf traces are large; the summarised JSON results are kept
-perf/results/*.trace.json
+# perf probe output
+perf/results/
 _site/
 
 # generated narration (regenerate with voice/tts.py)

@@ -4,7 +4,7 @@ import timings from "./sample-timings.json";
 import { C, FPS, SANS, SERIF } from "./theme";
 
 /**
- * ~30 s voice + product sample: guide narration (synthetic, Kokoro) over the real app recording.
+ * ~30 s voice + product sample: AI-generated narration (Kokoro) over the real app recording (all services mock).
  * Pace: each sentence explains first, the footage plays at <= 2x with the speed shown, and the result holds on screen.
  * Focus rects are in source-frame units (0..1); `ring` marks where to look.
  */
@@ -22,7 +22,7 @@ const SHOTS: Shot[] = [
 ];
 const TEXT: Record<Lang, string[]> = {
   en: [
-    "Hi! I'm Zhen's guide. My voice is synthetic, and so am I.",
+    "Hi! This narration uses an AI-generated voice.",
     "Zhen Jia is a Technical Project Manager.",
     "She turns complex business needs into delivery that teams can actually act on.",
     "Here's one of her projects: an AI meeting assistant.",
@@ -32,7 +32,7 @@ const TEXT: Record<Lang, string[]> = {
     "Nothing reaches Jira or Confluence until a person approves it.",
   ],
   zh: [
-    "你好！我是 Zhen 的导览助手，我的声音是合成的。",
+    "你好！本段旁白使用 AI 合成声音。",
     "Zhen Jia 是一名技术项目经理。",
     "她擅长把复杂的业务需求，变成团队可以执行的交付。",
     "来看她的一个项目：AI 会议助手。",
@@ -71,7 +71,6 @@ export const VoiceSample: React.FC<{ lang: Lang }> = ({ lang }) => {
           <Subtitle text={TEXT[lang][i]} />
         </Sequence>
       ))}
-      <Guide />
       <div style={{ position: "absolute", left: 24, bottom: 16, fontSize: 16, color: C.muted }}>
         {lang === "en" ? "Synthetic voice (Kokoro) · Real app recording, synthetic meeting · Jira/Confluence shown in mock mode" : "合成语音（Kokoro）· 真实应用录屏，合成会议 · Jira/Confluence 为模拟模式"}
       </div>
@@ -130,20 +129,6 @@ const Subtitle: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-/** Placeholder until the guide character is approved: a framed slot, clearly labelled. */
-const Guide: React.FC = () => {
-  const f = useCurrentFrame();
-  const bob = Math.sin(f / 18) * 4;
-  return (
-    <div style={{ position: "absolute", right: 70, bottom: 110, width: 400, height: 640, borderRadius: 200, background: "linear-gradient(180deg,#fff7f1,#f6dfe5)", boxShadow: "0 30px 60px -30px rgba(90,29,57,.45), 0 0 0 1px rgba(90,29,57,.12)", display: "flex", alignItems: "center", justifyContent: "center", transform: `translateY(${bob}px)` }}>
-      <div style={{ textAlign: "center", color: C.muted, fontSize: 24, lineHeight: 1.4, padding: 30 }}>
-        Guide character
-        <br />
-        <span style={{ fontSize: 18 }}>(art pending your approval)</span>
-      </div>
-    </div>
-  );
-};
 
 export const sampleFps = FPS;
 export const easeOut = ease;

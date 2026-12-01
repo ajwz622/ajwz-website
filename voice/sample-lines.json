@@ -2,15 +2,15 @@
  {
   "id": "en-0",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
-  "text": "Hi! I'm Zhen's guide. My voice is synthetic, and so am I.",
+  "text": "Hi! This narration uses an AI-generated voice.",
   "pause_after": 0.45
  },
  {
   "id": "en-1",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
   "text": "Zhen Jia is a Technical Project Manager.",
   "pause_after": 0.45
@@ -18,7 +18,7 @@
  {
   "id": "en-2",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
   "text": "She turns complex business needs into delivery that teams can actually act on.",
   "pause_after": 0.45
@@ -26,7 +26,7 @@
  {
   "id": "en-3",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
   "text": "Here's one of her projects: an AI meeting assistant.",
   "pause_after": 0.45
@@ -34,7 +34,7 @@
  {
   "id": "en-4",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
   "text": "The meeting starts.",
   "pause_after": 0.45
@@ -42,7 +42,7 @@
  {
   "id": "en-5",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
   "text": "Every speaker is transcribed, with a timestamp.",
   "pause_after": 0.45
@@ -50,7 +50,7 @@
  {
   "id": "en-6",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
   "text": "And each line is translated: English to Chinese, and Chinese to English.",
   "pause_after": 0.45
@@ -58,7 +58,7 @@
  {
   "id": "en-7",
   "lang": "en",
-  "voice": "af_heart",
+  "voice": "af_bella",
   "speed": 0.95,
   "text": "Nothing reaches Jira or Confluence until a person approves it.",
   "pause_after": 0.45
@@ -67,7 +67,7 @@
   "id": "zh-0",
   "lang": "zh",
   "voice": "zf_xiaoxiao",
-  "text": "你好！我是 Zhen 的导览助手，我的声音是合成的。",
+  "text": "你好！本段旁白使用 AI 合成声音。",
   "pause_after": 0.45
  },
  {

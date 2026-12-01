@@ -1,6 +1,6 @@
 """Synthetic narration with Kokoro-82M (Apache-2.0 model and voices), run locally via kokoro-onnx.
 Usage: python tts.py <lines.json> <out_dir>
-lines.json: [{"id": "...", "lang": "en"|"zh", "voice": "af_heart", "speed": 1.0, "text": "..."}]
+lines.json: [{"id": "...", "lang": "en"|"zh", "voice": "af_bella", "speed": 1.0, "text": "..."}]
 Writes <id>.wav per line plus timings.json (duration of each line) for subtitle/timeline sync.
 Chinese text: Latin terms (Jira, Confluence, Zhen...) are phonemised as English, the rest with misaki zh G2P.
 """
@@ -45,7 +45,7 @@ def zh_phonemes(text):
     return "".join(out)
 
 def voice_of(spec):
-    """'af_heart' or a blend like 'af_heart:0.6+af_nova:0.4' (weighted average of style vectors)."""
+    """'af_bella' or a blend like 'af_heart:0.6+af_nova:0.4' (weighted average of style vectors)."""
     if "+" not in spec:
         return spec
     parts = [p.split(":") for p in spec.split("+")]
