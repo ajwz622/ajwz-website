@@ -1,5 +1,5 @@
 {
- "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. MBTI · ESTJ branch, root intro and the four root tags supplied by Zhen on 2026-12-01 (not draft). Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; strengths aligned with the root tags; MBTI rewritten for a broad HR audience; contact (roles, work rights, CV); new 'At a glance' branch; two AI work nodes.",
+ "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. MBTI · ESTJ branch, root intro and the four root tags supplied by Zhen on 2026-12-01 (not draft). Updated 2026-12-02 at Zhen's request: CRM described without industry or brand names; strengths aligned with the root tags; MBTI rewritten for a broad HR audience; contact (roles, work rights, CV); new 'At a glance' branch; two AI work nodes. Updated again 2026-12-02 at Zhen's request: removed the 'At a glance' branch, the CV download and the 'Growth path' node; new s6-r and edu-d wording; added s7 'Managing vendors' under stakeholder & vendor management; shorter trailer caption (verification status stays in 'What is verified').",
  "root": {
   "id": "root",
   "kind": "root",
@@ -16,104 +16,6 @@
    "zh": "五年来把软件从业务需求一路带到上线，并打造让交付更快、更聪明的实用 AI 工具。"
   },
   "children": [
-   {
-    "id": "glance",
-    "kind": "branch",
-    "tag": {
-     "en": "Branch",
-     "zh": "分支"
-    },
-    "title": {
-     "en": "At a glance",
-     "zh": "一览"
-    },
-    "body": {
-     "en": "The numbers behind my delivery",
-     "zh": "交付背后的数字"
-    },
-    "children": [
-     {
-      "id": "gl1",
-      "kind": "leaf",
-      "tag": {
-       "en": "Figure",
-       "zh": "数字"
-      },
-      "title": {
-       "en": "5+ years",
-       "zh": "5 年以上"
-      },
-      "body": {
-       "en": "in software delivery",
-       "zh": "软件交付经验"
-      }
-     },
-     {
-      "id": "gl2",
-      "kind": "leaf",
-      "tag": {
-       "en": "Figure",
-       "zh": "数字"
-      },
-      "title": {
-       "en": "3–5 projects",
-       "zh": "3–5 个项目"
-      },
-      "body": {
-       "en": "run at the same time, teams of 5–10",
-       "zh": "同时推进，团队 5–10 人"
-      }
-     },
-     {
-      "id": "gl3",
-      "kind": "leaf",
-      "tag": {
-       "en": "Figure",
-       "zh": "数字"
-      },
-      "title": {
-       "en": "~2 months",
-       "zh": "约 2 个月"
-      },
-      "body": {
-       "en": "custom CRM, agreed scope to production",
-       "zh": "定制 CRM 从定范围到上线"
-      }
-     },
-     {
-      "id": "gl4",
-      "kind": "leaf",
-      "tag": {
-       "en": "Figure",
-       "zh": "数字"
-      },
-      "title": {
-       "en": "4 PMs",
-       "zh": "4 位 PM"
-      },
-      "body": {
-       "en": "used the Jira system I built; still in use",
-       "zh": "共用我搭建的 Jira 体系，至今在用"
-      }
-     },
-     {
-      "id": "gl5",
-      "kind": "leaf",
-      "tag": {
-       "en": "Figure",
-       "zh": "数字"
-      },
-      "title": {
-       "en": "42 tests",
-       "zh": "42 项测试"
-      },
-      "body": {
-       "en": "automated tests in my AI assistant",
-       "zh": "AI 助手的自动化测试"
-      }
-     }
-    ]
-   },
    {
     "id": "career",
     "kind": "branch",
@@ -581,8 +483,8 @@
          "zh": "技术底子"
         },
         "body": {
-         "en": "Hands-on with SQL, Postman, Power BI and Git, so I can talk with developers in their own terms",
-         "zh": "会用 SQL、Postman、Power BI 和 Git，能用开发者的语言沟通"
+         "en": "Programming (C, C++, Java, Python), databases and systems analysis: the foundation for working closely with developers.",
+         "zh": "编程（C、C++、Java、Python）、数据库和系统分析：和开发团队紧密合作的底子。"
         }
        }
       ]
@@ -794,6 +696,58 @@
           ]
          }
         ]
+       },
+       {
+        "id": "s7",
+        "kind": "item",
+        "tag": {
+         "en": "Strength",
+         "zh": "强项"
+        },
+        "title": {
+         "en": "Managing vendors",
+         "zh": "管理外部资源"
+        },
+        "body": {
+         "en": "At STAR X, projects mixed our own team with external resources.",
+         "zh": "在 STAR X，项目由内部团队和外部资源共同完成。"
+        },
+        "children": [
+         {
+          "id": "s7-a",
+          "kind": "detail",
+          "tag": {
+           "en": "Action",
+           "zh": "行动"
+          },
+          "title": {
+           "en": "What I did",
+           "zh": "我的做法"
+          },
+          "body": {
+           "en": "Put everyone on one Jira board, with clear deliverables and regular check-ins.",
+           "zh": "所有人用同一个 Jira 看板，交付物明确，定期同步。"
+          },
+          "children": [
+           {
+            "id": "s7-r",
+            "kind": "leaf",
+            "tag": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "title": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "body": {
+             "en": "In-house and external work stayed in step; the CRM went live in about two months.",
+             "zh": "内外部工作保持同步；CRM 约两个月上线。"
+            }
+           }
+          ]
+         }
+        ]
        }
       ]
      },
@@ -979,8 +933,8 @@
              "zh": "结果"
             },
             "body": {
-             "en": "A working assistant with 42 automated tests; see the case study above.",
-             "zh": "做出可用的助手，42 项自动化测试；见上方案例。"
+             "en": "A working assistant with 42 automated tests; see the AI work branch.",
+             "zh": "做出可用的助手，42 项自动化测试；详见 AI 作品分支。"
             }
            }
           ]
@@ -1424,56 +1378,6 @@
        "en": "SQL, Postman, Power BI, Git, Jira, monday.com, Claude and Codex",
        "zh": "SQL、Postman、Power BI、Git、Jira、monday.com、Claude 和 Codex"
       }
-     },
-     {
-      "id": "path",
-      "kind": "item",
-      "tag": {
-       "en": "Growth",
-       "zh": "成长"
-      },
-      "title": {
-       "en": "Growth path",
-       "zh": "成长路径"
-      },
-      "body": {
-       "en": "From analyst to TPM, then building with AI",
-       "zh": "从分析师到技术 PM，再到用 AI 动手构建"
-      },
-      "children": [
-       {
-        "id": "p1",
-        "kind": "leaf",
-        "tag": {
-         "en": "Growth",
-         "zh": "成长"
-        },
-        "title": {
-         "en": "Six months to PM",
-         "zh": "六个月升任 PM"
-        },
-        "body": {
-         "en": "Promoted to Project Manager (Technical) within six months",
-         "zh": "六个月内晋升为技术项目经理"
-        }
-       },
-       {
-        "id": "p2",
-        "kind": "leaf",
-        "tag": {
-         "en": "Growth",
-         "zh": "成长"
-        },
-        "title": {
-         "en": "AI practice, 2026",
-         "zh": "2026 年的 AI 实践"
-        },
-        "body": {
-         "en": "Built a working AI assistant with Claude and Codex, tested step by step.",
-         "zh": "用 Claude 和 Codex 做出可用的 AI 助手，逐步测试。"
-        }
-       }
-      ]
      }
     ]
    },
@@ -1505,8 +1409,8 @@
        "zh": "观看宣传片"
       },
       "body": {
-       "en": "61 s motion trailer, no sound. Real app screens with a synthetic meeting; it states that translation and external writes are not yet live-verified.",
-       "zh": "61 秒动态宣传片，无声。真实应用画面 + 合成会议；片中注明翻译和外部写入尚未真实验证。"
+       "en": "61 s motion trailer, no sound. Real app screens with a synthetic meeting.",
+       "zh": "61 秒动态宣传片，无声。真实应用画面 + 合成会议。"
       }
      },
      {
@@ -1809,23 +1713,6 @@
        "en": "Australian Permanent Resident, no sponsorship needed · available immediately",
        "zh": "澳大利亚永久居民，无需担保 · 可立即入职"
       }
-     },
-     {
-      "id": "ct-cv",
-      "kind": "link",
-      "tag": {
-       "en": "Link",
-       "zh": "链接"
-      },
-      "title": {
-       "en": "Download CV",
-       "zh": "下载简历"
-      },
-      "body": {
-       "en": "Resume · Technical Project Manager (PDF)",
-       "zh": "简历 · 技术项目经理（PDF）"
-      },
-      "href": "media/Zhen-Jia-Resume.pdf"
      }
     ]
    }

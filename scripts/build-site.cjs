@@ -23,7 +23,6 @@ fs.mkdirSync(media, { recursive: true });
 const demo = path.join(root, "assets/app-demo/videos");
 fs.copyFileSync(path.join(demo, "amda-release-61s-v3.mp4"), path.join(media, "amda-release-61s-v3.mp4"));
 fs.copyFileSync(path.join(demo, "amda-release-61s-v3-poster.webp"), path.join(media, "amda-trailer-poster.webp"));
-fs.copyFileSync(path.join(root, "assets/cv/Zhen-Jia-Resume.pdf"), path.join(media, "Zhen-Jia-Resume.pdf"));
 for (const f of ["avatar-256.webp", "pose-front.webp", "pose-side.webp", "pose-back.webp", "pose-closeup.webp"]) fs.copyFileSync(path.join(root, "assets/character/web", f), path.join(media, f));
 
 // Project detail + demo page (the former home page), with its own media folder next to it.
