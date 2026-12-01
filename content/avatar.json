@@ -965,15 +965,16 @@
     "人格"
    ],
    "a": {
-    "en": "I relate to the ESTJ working style: I like talking a problem through with the people closest to it, grounding decisions in facts, and making the next step clear.",
-    "zh": "我认同 ESTJ 的工作风格：喜欢和最了解问题的人一起把事情谈清楚，用事实做决定，并把下一步定明确。"
+    "en": "My MBTI result is ESTJ, with J at 95%. In short: I keep people connected, I stay practical and close to the details, I make clear, fair decisions, and I bring structure and follow-through.",
+    "zh": "我的 MBTI 是 ESTJ，其中 J 高达 95%。简单说：我让大家保持连接，我务实、贴近细节，我做清楚公平的决定，我带来结构也负责到底。"
    },
    "pose": "smile",
    "node": "mbti",
    "next": [
     "e",
     "s",
-    "weakness"
+    "t",
+    "j"
    ],
    "label": {
     "en": "Why ESTJ?",
@@ -987,14 +988,17 @@
     "extrovert",
     "extraversion",
     "外向",
-    "内向"
+    "内向",
+    "e有",
+    "e是",
+    "外向型"
    ],
    "a": {
-    "en": "E: I think things through by talking them through. At STAR X I clarified requirements directly with clients, then agreed priorities with the developers, so both sides found out early whether they agreed on what we'd deliver.",
-    "zh": "E：通过交流把事情想清楚。在 STAR X，我直接和客户厘清需求，再和开发商定优先级，让双方尽早发现对“要交付什么”的理解是否一致。"
+    "en": "E: I keep people connected. I reach out early, check in often and speak up when something looks off, so clients, developers, designers and partners always know where things stand.",
+    "zh": "E：我让大家保持连接。尽早联系、经常同步，发现不对劲就说出来，让客户、开发、设计和合作方始终清楚进展。"
    },
    "pose": "talk",
-   "node": "m-e",
+   "node": "m-e-v",
    "next": [
     "s",
     "conflict"
@@ -1014,17 +1018,20 @@
     "concrete",
     "实感",
     "细节",
-    "具体"
+    "具体",
+    "s有",
+    "s是",
+    "实感型"
    ],
    "a": {
-    "en": "S: I value what's concrete and can be checked. In a project it makes me ask one more question: what task does the user actually need to get done? That helps requirements and acceptance.",
-    "zh": "S：看重具体、可验证的东西。在项目里，这让我多问一句：用户实际上要用它完成什么任务？这对需求分析和验收都很有用。"
+    "en": "S: I stay practical and close to the details. I plan with facts, not hopes. That's how we caught calculation errors and API mismatches during testing on a loyalty platform, and still launched on schedule.",
+    "zh": "S：我务实，贴近细节，用事实做计划而不是靠希望。正因为这样，我们在积分平台测试中发现了计算错误和接口不一致，仍然按期上线。"
    },
    "pose": "scan",
-   "node": "m-s",
+   "node": "m-s-v",
    "next": [
-    "unclear",
-    "estj"
+    "t",
+    "unclear"
    ],
    "label": {
     "en": "Why S helps a PM?",
@@ -1177,6 +1184,79 @@
    "label": {
     "en": "How to reach you?",
     "zh": "怎么联系你？"
+   }
+  },
+  {
+   "id": "t",
+   "keys": [
+    "thinking",
+    "thinker",
+    "fair",
+    "fairness",
+    "decision",
+    "decisions",
+    "decide",
+    "思考",
+    "决定",
+    "决策",
+    "公平",
+    "t有",
+    "t是",
+    "思考型"
+   ],
+   "a": {
+    "en": "T: I make clear, fair decisions. When priorities clash, I look for the root cause, weigh the options with facts and lay out the trade-offs, so clients and managers can decide with eyes open. Direct, but always respectful.",
+    "zh": "T：我做清楚、公平的决定。优先级冲突时，我找根本原因，用事实权衡选项，把取舍摆清楚，让客户和管理层知情决策。直接，但始终尊重。"
+   },
+   "pose": "think",
+   "node": "m-t-v",
+   "next": [
+    "j",
+    "conflict"
+   ],
+   "label": {
+    "en": "And T?",
+    "zh": "T 呢？"
+   }
+  },
+  {
+   "id": "j",
+   "keys": [
+    "judging",
+    "judger",
+    "95%",
+    "plan",
+    "planning",
+    "structure",
+    "follow-through",
+    "follow through",
+    "milestone",
+    "milestones",
+    "判断",
+    "计划",
+    "结构",
+    "里程碑",
+    "planner",
+    "organised",
+    "organized",
+    "j有",
+    "j是",
+    "j 有",
+    "判断型"
+   ],
+   "a": {
+    "en": "J, at 95%: I bring structure and follow-through. I define scope early, break work into milestones and track risks before they become problems. And I build systems that last: the Jira workflow I set up was used by four PMs and is still in use today.",
+    "zh": "J，高达 95%：我带来结构，也负责到底。尽早定范围，拆成里程碑，在风险变成问题前就跟踪。我也搭建能长期用下去的体系：我设计的 Jira 工作流被四位 PM 使用，至今仍在用。"
+   },
+   "pose": "scan",
+   "node": "m-j-v",
+   "next": [
+    "priorities",
+    "agile"
+   ],
+   "label": {
+    "en": "And J?",
+    "zh": "J 呢？"
    }
   }
  ]

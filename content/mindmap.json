@@ -1,5 +1,5 @@
 {
- "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. ESTJ branch text supplied by Zhen on 2026-12-01 (not draft).",
+ "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review. MBTI · ESTJ branch, root intro and the four root tags supplied by Zhen on 2026-12-01 (not draft).",
  "root": {
   "id": "root",
   "kind": "root",
@@ -12,8 +12,8 @@
    "zh": "Zhen Jia"
   },
   "body": {
-   "en": "I turn complex business needs into coordinated delivery, and use AI to build practical tools that support the process.",
-   "zh": "我把复杂的业务需求转化为协调有序的交付，并用 AI 构建支持这个过程的实用工具。"
+   "en": "Five years taking software from business need to go-live — and building practical AI tools that make delivery faster and smarter.",
+   "zh": "五年来把软件从业务需求一路带到上线，并打造让交付更快、更聪明的实用 AI 工具。"
   },
   "children": [
    {
@@ -901,79 +901,45 @@
      "zh": "分支"
     },
     "title": {
-     "en": "ESTJ",
-     "zh": "ESTJ"
+     "en": "MBTI · ESTJ",
+     "zh": "MBTI · ESTJ"
     },
     "body": {
-     "en": "I relate to the ESTJ working style",
-     "zh": "我认同 ESTJ 的工作风格"
+     "en": "How I work, letter by letter",
+     "zh": "我的工作方式，逐个字母看"
     },
     "children": [
-     {
-      "id": "m-sum",
-      "kind": "leaf",
-      "tag": {
-       "en": "In short",
-       "zh": "简而言之"
-      },
-      "title": {
-       "en": "How it shows up",
-       "zh": "它怎样体现在工作里"
-      },
-      "body": {
-       "en": "I relate to the ESTJ working style: I like talking a problem through with the people closest to it, grounding decisions in facts, and making the next step clear. As a bilingual technical project manager working in English and Mandarin, I bring clients and developers together to agree on what matters for launch and what can wait. At STAR X, that meant managing three to five projects at a time and helping launch a customised automotive CRM in about two months. I bring the same practical curiosity to AI, building workflows and apps around tasks people actually need to get done.",
-       "zh": "我认同 ESTJ 的工作风格：喜欢和最了解问题的人一起把事情谈清楚，用事实做决定，并把下一步定明确。作为用中英双语工作的技术项目经理，我把客户和开发团队拉到一起，商定哪些是上线必须的、哪些可以等。在 STAR X，这意味着同时推进三到五个项目，并协助在约两个月内上线一套定制汽车 CRM。我也用同样务实的好奇心对待 AI：围绕人们真正需要完成的任务，搭建工作流和应用。"
-      }
-     },
      {
       "id": "m-e",
       "kind": "item",
       "tag": {
-       "en": "Trait",
-       "zh": "特质"
-      },
-      "title": {
        "en": "E · Extraversion",
        "zh": "E · 外向"
       },
+      "title": {
+       "en": "I keep people connected",
+       "zh": "我让大家保持连接"
+      },
       "body": {
-       "en": "I think things through by talking them through.",
-       "zh": "通过交流把事情想清楚。"
+       "en": "I get my energy from working with people. I reach out early, check in often, and speak up when something looks off.",
+       "zh": "我从与人合作中获得能量：尽早联系、经常同步，发现不对劲就直接说出来。"
       },
       "children": [
        {
-        "id": "m-e-w",
-        "kind": "detail",
+        "id": "m-e-v",
+        "kind": "leaf",
         "tag": {
-         "en": "At work",
-         "zh": "工作中"
+         "en": "Advantage",
+         "zh": "优势"
         },
         "title": {
-         "en": "At STAR X",
-         "zh": "在 STAR X"
+         "en": "What E brings to my work",
+         "zh": "E 给我的工作带来什么"
         },
         "body": {
-         "en": "I clarified requirements directly with clients, then agreed priorities with the development team.",
-         "zh": "我直接和客户厘清需求，再和开发团队商定优先级。"
-        },
-        "children": [
-         {
-          "id": "m-e-v",
-          "kind": "leaf",
-          "tag": {
-           "en": "What it means",
-           "zh": "意味着什么"
-          },
-          "title": {
-           "en": "Why it matters",
-           "zh": "为什么重要"
-          },
-          "body": {
-           "en": "Both sides find out early whether they really agree on what will be delivered. I like communicating, and it makes me a good bridge between the technical team and the client.",
-           "zh": "双方能尽早发现自己对“要交付什么”的理解是否一致。我擅长也乐于沟通，能做好技术团队和客户之间的桥梁。"
-          }
-         }
-        ]
+         "en": "Clients, developers, designers and partners always know where things stand. That's how I've built strong working relationships on every project.",
+         "zh": "客户、开发、设计和合作方始终清楚项目进展。我在每个项目里都是这样建立起牢固的合作关系。"
+        }
        }
       ]
      },
@@ -981,51 +947,33 @@
       "id": "m-s",
       "kind": "item",
       "tag": {
-       "en": "Trait",
-       "zh": "特质"
-      },
-      "title": {
        "en": "S · Sensing",
        "zh": "S · 实感"
       },
+      "title": {
+       "en": "I stay practical and close to the details",
+       "zh": "我务实，贴近细节"
+      },
       "body": {
-       "en": "I value what is concrete and can be checked.",
-       "zh": "看重具体、可验证的东西。"
+       "en": "I focus on what's real: the actual scope, the actual timeline, and what the team can actually deliver. I plan with facts, not hopes.",
+       "zh": "我关注真实的东西：真实的范围、真实的时间线、团队真正能交付什么。我用事实做计划，而不是靠希望。"
       },
       "children": [
        {
-        "id": "m-s-w",
-        "kind": "detail",
+        "id": "m-s-v",
+        "kind": "leaf",
         "tag": {
-         "en": "At work",
-         "zh": "工作中"
+         "en": "Advantage",
+         "zh": "优势"
         },
         "title": {
-         "en": "How I judge things",
-         "zh": "我怎么判断"
+         "en": "What S brings to my work",
+         "zh": "S 给我的工作带来什么"
         },
         "body": {
-         "en": "When I weigh up an AI certificate, the name matters less than what I can build afterwards and how I can show it.",
-         "zh": "考虑一个 AI 证书值不值得考时，我关心的不是名字够不够响，而是学完能做出什么、怎么展示。"
-        },
-        "children": [
-         {
-          "id": "m-s-v",
-          "kind": "leaf",
-          "tag": {
-           "en": "What it means",
-           "zh": "意味着什么"
-          },
-          "title": {
-           "en": "Why it matters",
-           "zh": "为什么重要"
-          },
-          "body": {
-           "en": "In a project it makes me ask one more question: what task does the user actually need to get done? That helps both requirements analysis and acceptance.",
-           "zh": "放到项目里，这会让我多问一句：用户实际上要用它完成什么任务？这对需求分析和验收都很有用。"
-          }
-         }
-        ]
+         "en": "That eye for detail is how we caught calculation errors and API mismatches during testing on a loyalty platform, and still launched on schedule.",
+         "zh": "正是这份对细节的敏感，让我们在一个积分平台的测试中发现了计算错误和接口不一致，并且依然按期上线。"
+        }
        }
       ]
      },
@@ -1033,51 +981,33 @@
       "id": "m-t",
       "kind": "item",
       "tag": {
-       "en": "Trait",
-       "zh": "特质"
-      },
-      "title": {
        "en": "T · Thinking",
        "zh": "T · 思考"
       },
+      "title": {
+       "en": "I make clear, fair decisions",
+       "zh": "我做清楚、公平的决定"
+      },
       "body": {
-       "en": "I make trade-offs on clear criteria.",
-       "zh": "用明确的标准做取舍。"
+       "en": "When priorities clash or something goes wrong, I look for the root cause and weigh the options with facts.",
+       "zh": "当优先级冲突或出了问题时，我先找根本原因，再用事实权衡各个选项。"
       },
       "children": [
        {
-        "id": "m-t-w",
-        "kind": "detail",
+        "id": "m-t-v",
+        "kind": "leaf",
         "tag": {
-         "en": "At work",
-         "zh": "工作中"
+         "en": "Advantage",
+         "zh": "优势"
         },
         "title": {
-         "en": "How I decide",
-         "zh": "我怎么做决定"
+         "en": "What T brings to my work",
+         "zh": "T 给我的工作带来什么"
         },
         "body": {
-         "en": "Comparing two job offers, I weigh company brand, base pay, ownership of delivery and room to grow separately, instead of looking only at the title.",
-         "zh": "比较两个工作机会时，我会分开看公司品牌、底薪、交付权限和成长空间，而不是只看 title。"
-        },
-        "children": [
-         {
-          "id": "m-t-v",
-          "kind": "leaf",
-          "tag": {
-           "en": "What it means",
-           "zh": "意味着什么"
-          },
-          "title": {
-           "en": "Why it matters",
-           "zh": "为什么重要"
-          },
-          "body": {
-           "en": "As a PM, the same habit helps me explain to a client why A comes now and B waits for the next phase.",
-           "zh": "作为 PM，这个习惯能帮我向客户解释：为什么现在先做 A，而把 B 留到下一阶段。"
-          }
-         }
-        ]
+         "en": "I lay out the trade-offs clearly, so clients and managers can make informed decisions. I'm direct, but always respectful: good decisions shouldn't depend on who is loudest in the room.",
+         "zh": "我把取舍清楚地摆出来，让客户和管理层做出知情的决定。我说话直接，但始终尊重人：好的决定不该取决于谁的声音最大。"
+        }
        }
       ]
      },
@@ -1085,51 +1015,33 @@
       "id": "m-j",
       "kind": "item",
       "tag": {
-       "en": "Trait",
-       "zh": "特质"
+       "en": "J · Judging · 95%",
+       "zh": "J · 判断 · 95%"
       },
       "title": {
-       "en": "J · Judging",
-       "zh": "J · 判断"
+       "en": "I bring structure and follow-through",
+       "zh": "我带来结构，也负责到底"
       },
       "body": {
-       "en": "I like things planned and finished.",
-       "zh": "喜欢让事情有安排、有结果。"
+       "en": "I like a clear plan and a clear finish line. I define scope early, break work into milestones, and track risks before they become problems.",
+       "zh": "我喜欢清晰的计划和明确的终点：尽早定义范围，把工作拆成里程碑，在风险变成问题之前就跟踪它。"
       },
       "children": [
        {
-        "id": "m-j-w",
-        "kind": "detail",
+        "id": "m-j-v",
+        "kind": "leaf",
         "tag": {
-         "en": "At work",
-         "zh": "工作中"
+         "en": "Advantage",
+         "zh": "优势"
         },
         "title": {
-         "en": "How I organise",
-         "zh": "我怎么安排"
+         "en": "What J brings to my work",
+         "zh": "J 给我的工作带来什么"
         },
         "body": {
-         "en": "Instead of patching one step at a time, I turn repeated tasks into a complete workflow.",
-         "zh": "我不满足于每次临时补一步，而会把重复的任务整理成完整的工作流。"
-        },
-        "children": [
-         {
-          "id": "m-j-v",
-          "kind": "leaf",
-          "tag": {
-           "en": "What it means",
-           "zh": "意味着什么"
-          },
-          "title": {
-           "en": "Why it matters",
-           "zh": "为什么重要"
-          },
-          "body": {
-           "en": "It pays off when I'm running three to five projects at once. The balance I keep: make the next step clear, but don't lock in the solution too early.",
-           "zh": "这对同时推进三到五个项目尤其有利。我保持的平衡是：把下一步定清楚，但不过早把解决方案定死。"
-          }
-         }
-        ]
+         "en": "I build systems that last: the Jira workflow I set up was used by four project managers and is still in use today.",
+         "zh": "我搭建能长期用下去的体系：我设计的 Jira 工作流被四位项目经理使用，至今仍在沿用。"
+        }
        }
       ]
      }
@@ -1757,20 +1669,20 @@
   ],
   "pillars": [
    {
-    "en": "Logical analysis",
-    "zh": "逻辑分析"
+    "en": "End-to-end delivery",
+    "zh": "端到端交付"
    },
    {
-    "en": "Communication & coordination",
-    "zh": "沟通协调"
+    "en": "Requirements & UAT",
+    "zh": "需求与 UAT"
    },
    {
-    "en": "Project delivery",
-    "zh": "项目交付"
+    "en": "Stakeholder & vendor management",
+    "zh": "干系人与供应商管理"
    },
    {
-    "en": "AI, with evidence",
-    "zh": "有证据的 AI 能力"
+    "en": "AI tools, built & tested",
+    "zh": "AI 工具，自建并测试"
    }
   ]
  }

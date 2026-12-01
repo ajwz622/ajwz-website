@@ -53,16 +53,16 @@ button{font:inherit;color:inherit}
 @keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes draw{to{stroke-dashoffset:0}}
 .port{stroke:var(--bg);stroke-width:3}
-.nd{position:absolute;left:0;top:0;width:270px;transform-origin:0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.nd{position:absolute;left:0;top:0;width:280px;transform-origin:0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);cursor:pointer;transition:border-color .25s,box-shadow .25s}
 .nd:hover{border-color:#5a4570}
 .nd.sel{border-color:transparent;box-shadow:0 0 0 1.5px var(--ice),0 0 0 6px rgba(131,221,235,.12),0 18px 40px -20px rgba(128,104,217,.6)}
-.nd .hd{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;font:500 11.5px/1.2 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.nd .hd{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
 .nd .hd .ic{width:16px;height:16px;border-radius:5px;flex:none}
 .nd .hd .n{margin-left:auto;display:flex;align-items:center;gap:6px}
 .nd .hd .chev{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--berry);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .nd[aria-expanded=true] .hd .chev{transform:rotate(90deg);background:var(--vio)}
-.nd h3{font-size:16px;padding:0 4px 8px;color:var(--ink)}
-.nd .bd{background:var(--bg2);border:1px solid #2a2036;border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.5;color:#cfc7dc}
+.nd h3{font-size:17px;padding:0 4px 8px;color:var(--ink)}
+.nd .bd{background:var(--bg2);border:1px solid #2a2036;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.55;color:#d6cfe2}
 .nd .bd a{color:var(--ice);word-break:break-word}
 .nd.branch{width:280px;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(140deg,rgba(131,221,235,.45),rgba(128,104,217,.35) 60%,rgba(243,148,199,.3)) border-box;border:1px solid transparent}
 .nd.branch h3{font-size:19px;padding-bottom:4px}
@@ -81,19 +81,21 @@ button{font:inherit;color:inherit}
 .nd .cap{font-size:12.5px;color:var(--muted);margin-top:8px}
 .nd.link .go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;background:var(--iri);color:#120d1c;text-decoration:none;font-weight:600;border-radius:10px;padding:9px 12px;font-size:14px}
 /* root */
-.nd.root{width:320px;padding:16px;cursor:default;background:linear-gradient(#1a1424,#1a1424) padding-box,conic-gradient(from var(--a,0deg),#83DDEB,#43C9A0,#8068D9,#F394C7,#83DDEB) border-box;border:1.5px solid transparent;animation:spin 8s linear infinite}
+.nd.root{width:340px;padding:16px;cursor:default;background:linear-gradient(#1a1424,#1a1424) padding-box,conic-gradient(from var(--a,0deg),#83DDEB,#43C9A0,#8068D9,#F394C7,#83DDEB) border-box;border:1.5px solid transparent;animation:spin 8s linear infinite}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
 .nd.root .who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .nd.root img{width:54px;height:54px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pink)}
 .nd.root h1{font-size:30px}
 .nd.root .role{font:500 12px/1.3 "JetBrains Mono",monospace;color:var(--ice);margin-top:4px}
-.nd.root p{font-size:14px;margin:0 0 12px;color:#d9d2e4}
+.nd.root p{font-size:15px;line-height:1.5;margin:0 0 12px;color:#e3ddeb}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pills span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
 .pills span.ai{border-color:transparent;background:var(--pink);color:#2a0f22;font-weight:600}
 /* hud */
-.hud{position:absolute;z-index:5;display:flex;gap:6px;align-items:center}
+.hud{position:absolute;z-index:5;display:flex;gap:6px;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud.bl{pointer-events:none}
 .hud.tl{left:14px;top:12px;right:200px;flex-wrap:wrap}
 .hud.tr{right:14px;top:12px}
 .hud.bl{left:14px;bottom:12px;font:500 11.5px/1.3 "JetBrains Mono",monospace;color:var(--muted);background:rgba(17,14,25,.8);border:1px solid var(--berry);border-radius:999px;padding:6px 12px}
@@ -184,6 +186,8 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
  .hud.tr{position:relative;right:auto;top:auto;justify-content:flex-end;padding:8px 16px 0}
  #fit{display:none}
  .nd,.nd.branch,.nd.video,.nd.root{width:auto}
+ .nd h3{font-size:18px}
+ .nd .bd{font-size:15.5px}
  #chat .dlg{grid-template-columns:1fr;grid-template-rows:200px 1fr;height:96svh}
  .fig{flex-direction:row;justify-content:flex-start;gap:12px;border-right:0;border-bottom:1px solid var(--berry);padding:10px 16px 0;align-items:flex-end}
  .stagefig{height:190px;flex:none;width:180px}
@@ -343,7 +347,7 @@ function ensureEl(n) {
 
 // ---------- layout ----------
 const GAPX = 88, GAPY = 16;
-function widthFor(n) { return n.kind === "root" ? 320 : n.kind === "video" ? 330 : n.kind === "branch" ? 280 : 270; }
+function widthFor(n) { return n.kind === "root" ? 340 : n.kind === "video" ? 340 : n.kind === "branch" ? 290 : 280; }
 function computeLayout(list) {
   const t = {};
   if (phone.matches) {
@@ -455,19 +459,33 @@ function relayout(focusOn, { fit = false } = {}) {
 }
 function cameraFor(id, t, list, fit) {
   const VW = viewport.clientWidth, VH = viewport.clientHeight, pad = 60, top = 54;
-  let ids;
-  if (fit || !id) ids = list.map((n) => n.id);
-  else { const n = byId[id]; ids = [n.id, ...(expanded.has(n.id) ? (n.children || []).map((c) => c.id) : []), ...(n.parent ? [n.parent.id] : [])]; }
-  const xs = ids.map((i) => t[i]).filter(Boolean);
-  const minX = Math.min(...xs.map((p) => p.x)), maxX = Math.max(...xs.map((p) => p.x + p.w)), minY = Math.min(...xs.map((p) => p.y)), maxY = Math.max(...xs.map((p) => p.y + p.h));
-  const s = Math.max(.42, Math.min(1, (VW - pad * 2) / (maxX - minX), (VH - pad - top) / (maxY - minY)));
-  return { s, x: (VW - (maxX - minX) * s) / 2 - minX * s, y: top + (VH - top - pad / 2 - (maxY - minY) * s) / 2 - minY * s };
+  if (fit || !id || id === "root") {
+    const xs = list.map((n) => t[n.id]).filter(Boolean);
+    const minX = Math.min(...xs.map((p) => p.x)), maxX = Math.max(...xs.map((p) => p.x + p.w)), minY = Math.min(...xs.map((p) => p.y)), maxY = Math.max(...xs.map((p) => p.y + p.h));
+    const s = Math.max(.42, Math.min(1.1, (VW - pad * 2) / (maxX - minX), (VH - pad - top) / (maxY - minY)));
+    return { s, x: (VW - (maxX - minX) * s) / 2 - minX * s, y: top + (VH - top - pad / 2 - (maxY - minY) * s) / 2 - minY * s };
+  }
+  const n = byId[id], p = t[id];
+  const kids = expanded.has(id) ? (n.children || []).map((c) => t[c.id]).filter(Boolean) : [];
+  if (kids.length) {
+    // Open node: frame it together with its next level, as large as fits (1–1.35, never smaller than 1 so text stays readable); if the column is too
+    // tall, start it at the top so the first child is always visible.
+    const bx = [p, ...kids], minX = Math.min(...bx.map((q) => q.x)), maxX = Math.max(...bx.map((q) => q.x + q.w));
+    const minY = Math.min(...bx.map((q) => q.y)), maxY = Math.max(...bx.map((q) => q.y + q.h)), availH = VH - top - 36;
+    const s = Math.max(1, Math.min(1.35, (VW - pad * 2) / (maxX - minX), availH / (maxY - minY)));
+    const x = (VW - (maxX - minX) * s) / 2 - minX * s;
+    const y = (maxY - minY) * s <= availH ? top + (availH - (maxY - minY) * s) / 2 - minY * s : top + 8 - minY * s;
+    return { s, x, y };
+  }
+  // Single card (leaf or closed): zoom it to a comfortable reading size in the middle.
+  const s = Math.max(1, Math.min(1.35, (VW * .44) / p.w, (VH - top - 40) / p.h));
+  return { s, x: VW / 2 - (p.x + p.w / 2) * s, y: top + (VH - top) / 2 - (p.y + p.h / 2) * s };
 }
 
 // ---------- interaction ----------
 function toggle(id) {
   const n = byId[id]; select(id);
-  if (!(n.children || []).length) { relayout(n.parent ? n.parent.id : id); return; }
+  if (!(n.children || []).length) { relayout(id); return; }
   if (expanded.has(id) && id !== "root") { collapse(id); }
   else {
     // one open path per level: fold the siblings' subtrees first
@@ -481,7 +499,7 @@ function select(id) {
   selected = id; focusId = id;
   Object.entries(els).forEach(([k, el]) => { el.classList.toggle("sel", k === id); el.tabIndex = k === id ? 0 : -1; });
 }
-function focusNode(id) { select(id); const el = els[id]; if (el) el.focus({ preventScroll: true }); renderCrumbs(); drawWires(visibleList(), pos); if (!phone.matches) ensureVisible(id); else el?.scrollIntoView({ block: "nearest", behavior: reduce.matches ? "auto" : "smooth" }); }
+function focusNode(id) { select(id); const el = els[id]; if (el) el.focus({ preventScroll: true }); renderCrumbs(); drawWires(visibleList(), pos); if (!phone.matches) relayout(id); else el?.scrollIntoView({ block: "nearest", behavior: reduce.matches ? "auto" : "smooth" }); }
 function ensureVisible(id) {
   const p = pos[id]; if (!p) return; const VW = viewport.clientWidth, VH = viewport.clientHeight;
   const sx = cam.x + p.x * cam.s, sy = cam.y + p.y * cam.s, ex = sx + p.w * cam.s, ey = sy + p.h * cam.s;
