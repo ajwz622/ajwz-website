@@ -34,8 +34,8 @@ for (const f of ["avatar-256.webp", "pose-holo.webp", "pose-search.webp", "pose-
 const proj = path.join(out, "projects/ai-meeting-delivery-assistant");
 fs.mkdirSync(path.join(proj, "media"), { recursive: true });
 fs.copyFileSync(path.join(root, "site/projects/ai-meeting-delivery-assistant/index.html"), path.join(proj, "index.html"));
-fs.copyFileSync(path.join(demo, "home-preview-26s__mock-all.mp4"), path.join(proj, "media/home-preview.mp4"));
-fs.copyFileSync(path.join(demo, "home-preview-26s__mock-all-poster.webp"), path.join(proj, "media/home-preview-poster.webp"));
+fs.copyFileSync(path.join(demo, "amda-product-demo-en-v4.mp4"), path.join(proj, "media/product-demo-en-v4.mp4"));
+fs.copyFileSync(path.join(demo, "amda-product-demo-en-v4-poster.webp"), path.join(proj, "media/product-demo-poster.webp"));
 
 fs.writeFileSync(path.join(out, "CNAME"), "ajwz.com.au\n");
 fs.writeFileSync(path.join(out, ".nojekyll"), "");

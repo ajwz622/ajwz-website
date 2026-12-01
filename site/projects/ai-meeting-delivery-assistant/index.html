@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Project detail + demo page for the AI Meeting & Delivery Assistant (moved from the old home page on 2026-12-01).
      Content, styles, video and interactions are unchanged; only the brand link now returns to the new home page.
-     Its media (media/home-preview.mp4 + poster) are copied next to it by scripts/build-site.cjs. -->
+     Its media (media/product-demo-en-v4.mp4 + poster) are copied next to it by scripts/build-site.cjs. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -273,21 +273,17 @@ nav.top{background:rgba(17,14,25,.92);border-bottom-color:#302039}
     </div>
     <div class="stage">
       <div class="window" id="heroWin">
-        <video id="heroVideo" muted playsinline loop preload="metadata" poster="media/home-preview-poster.webp" aria-label="Real app recording: meeting start, bilingual transcript, live summary">
-          <source src="media/home-preview.mp4" type="video/mp4" />
+        <video id="heroVideo" controls playsinline preload="metadata" poster="media/product-demo-poster.webp" aria-label="Product walkthrough, 3 min 51 s, narrated with captions: real app, simulated meeting, mock delivery">
+          <source src="media/product-demo-en-v4.mp4" type="video/mp4" />
         </video>
-        <div class="vctl">
-          <button type="button" id="vPlay" aria-label="Pause"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#5a1d39"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#5a1d39"/></svg></button>
-          <button type="button" id="vReplay" aria-label="Replay"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2a5 5 0 1 1-4.6 3" fill="none" stroke="#5a1d39" stroke-width="1.8" stroke-linecap="round"/><path d="M1.5 1.8 2.4 5.3 5.8 4.3" fill="none" stroke="#5a1d39" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="vprog"><i id="vBar"></i></div>
       </div>
       <div class="modes" aria-label="What is real and what is mock">
         <span class="mode"><b data-i18n="mode.app">Real app</b> · <span data-i18n="mode.app2">production build, recorded by script</span></span>
-        <span class="mode"><b data-i18n="mode.meet">Synthetic meeting</b> · <span data-i18n="mode.meet2">scripted, no audio, replayed at 3×</span></span>
+        <span class="mode"><b data-i18n="mode.meet">Synthetic meeting</b> · <span data-i18n="mode.meet2">scripted, English and Chinese</span></span>
         <span class="mode mock"><b>AI · MOCK</b> · <span data-i18n="mode.ai">heuristic provider</span></span>
         <span class="mode mock"><b>Jira · Confluence · Email · MOCK</b></span>
-        <span class="mode"><span data-i18n="mode.speed">Video sped up; speed shown on screen</span></span>
+        <span class="mode"><b data-i18n="mode.tr">Demo translations</b> · <span data-i18n="mode.tr2">reference data</span></span>
+        <span class="mode"><span data-i18n="mode.speed">3:51 · narrated, with captions</span></span>
       </div>
     </div>
   </div>
@@ -426,7 +422,7 @@ nav.top{background:rgba(17,14,25,.92);border-bottom-color:#302039}
     "hero.title": "从双语会议，到<em>经批准的交付。</em>",
     "hero.lede": "这是我主导、借助 AI 构建并亲自验证的会议与交付助手。它把中英混说的会议整理成纪要、需求、Jira 工单和负责人邮件，每一步都要由人审批后才会执行。",
     "hero.cta1": "完整演示 · 9 个章节", "hero.cta2": "一句话如何变成工单",
-    "mode.app": "真实应用", "mode.app2": "生产构建，由脚本录制", "mode.meet": "合成会议", "mode.meet2": "脚本驱动，无音频，3 倍速回放", "mode.ai": "启发式模拟", "mode.speed": "视频已加速，倍速标注在画面上",
+    "mode.app": "真实应用", "mode.app2": "生产构建，由脚本录制", "mode.meet": "合成会议", "mode.meet2": "脚本驱动，中英双语", "mode.tr": "演示翻译", "mode.tr2": "参考数据", "mode.ai": "启发式模拟", "mode.speed": "3 分 51 秒 · 英文旁白，带字幕",
     "flow.eyebrow": "信息流", "flow.title": "一句话，一路追踪到工单", "flow.lede": "以下均为录制会议中的真实产出。每一项都保留指向原话的引用，点击引用即可查看来源。",
     "s0.h": "有人用中文说出这句话", "s0.p": "S029，来自客服。转录保留原话，并在会议进行中实时翻译。",
     "s1.h": "实时摘要随之更新", "s1.p": "摘要根据转录重新生成，并引用 S029。没有来源的内容不会进入摘要。",
@@ -475,25 +471,9 @@ nav.top{background:rgba(17,14,25,.92);border-bottom-color:#302039}
   }
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-  /* ——— Hero video: plays only while visible ——— */
+  /* ——— Hero video: native controls, with sound; pause it when scrolled away ——— */
   const v = document.getElementById("heroVideo");
-  const bar = document.getElementById("vBar");
-  const playBtn = document.getElementById("vPlay");
-  let userPaused = false;
-  const pauseIcon = playBtn.innerHTML;
-  const playIcon = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#5a1d39"/></svg>';
-  function syncBtn() { playBtn.innerHTML = v.paused ? playIcon : pauseIcon; playBtn.setAttribute("aria-label", v.paused ? "Play" : "Pause"); }
-  playBtn.addEventListener("click", () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } });
-  document.getElementById("vReplay").addEventListener("click", () => { v.currentTime = 0; userPaused = false; v.play(); });
-  v.addEventListener("play", syncBtn); v.addEventListener("pause", syncBtn);
-  let barRaf = 0;
-  function tickBar() { if (v.duration) bar.style.transform = `scaleX(${v.currentTime / v.duration})`; if (!v.paused) barRaf = requestAnimationFrame(tickBar); }
-  v.addEventListener("play", () => { cancelAnimationFrame(barRaf); barRaf = requestAnimationFrame(tickBar); });
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !userPaused && !reduce) v.play().catch(() => {});
-    else if (!e.isIntersecting) v.pause();
-  }, { threshold: 0.25 }).observe(v);
-  if (reduce) { userPaused = true; syncBtn(); }
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause(); }, { threshold: 0 }).observe(v);
 
   /* ——— Reveal once ——— */
   const rvIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
