@@ -13,7 +13,7 @@ This script comes first. Shots and the real app operations are planned around it
 - Meeting: the "Points Redemption Refund" synthetic meeting, EN/ZH code-switched.
 
 **What is live and what is mock:**
-- Jira, Confluence and email are live only in the protected test environment once it is set up (see `AUDIT-2026-11-30.md` §3). Until then, those chapters are recorded against the in-app mock and labelled MOCK.
+- Jira, Confluence and email are live only in the protected test environment once it is set up (see `HANDOFF.md` §7: AMDA Jira project, AMDA Confluence space, Gmail plus-aliases from the Mac). Until then, those chapters are recorded against the in-app mock and labelled MOCK.
 
 **Order of the email chapter:**
 - Emails are generated last, because each one links to the Confluence page and the Jira issues created in chapters 13–15.

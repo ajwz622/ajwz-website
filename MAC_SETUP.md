@@ -8,7 +8,7 @@ The migration package unpacks to this layout. Keep it: the scripts find each oth
 
 ```
 ~/Projects/zhen-portfolio/              ← $ZP below (any location works)
-├── ajwz-website/                       website, 3D tree, capture, voice, video (git repo)
+├── ajwz-website/                       app demo assets, character assets, profile content, capture, voice, video (git repo)
 ├── ai-meeting-delivery-assistant/      the app (git repo)
 └── tools/
     ├── tts/                            Kokoro model files + Python venv (you create these)
@@ -63,15 +63,11 @@ cd "$ZP/ajwz-website/video" && npm ci
   ```bash
   cd "$ZP/ajwz-website" && node scripts/build-site.cjs && npx serve _site
   ```
-  Then open `/preview/tree3d/`.
-- **3D tree only:**
-  ```bash
-  cd "$ZP/ajwz-website/prototypes/tree3d" && npx serve .
-  ```
-  ES modules need http, so opening `index.html` as a file does not work.
+  This builds only the **current live page** (`site/index.html`). Its design is cancelled; the new site is OpenDesign's work.
+- **Open the assets:** open `assets/` in Finder. Each folder's `README.md` explains its files. The videos play in QuickTime.
 - **Remotion:** `cd video && node render.mjs HomePreview`. On a Mac, Remotion downloads its own headless browser on the first run; the Linux paths in `render.mjs` are skipped automatically.
 
-## 4. TTS: Kokoro (voices `af_bella` EN, `zf_xiaoxiao` ZH)
+## 4. TTS: Kokoro (app demo narration: `af_bella` EN, `zf_xiaoxiao` ZH)
 
 ```bash
 mkdir -p "$ZP/tools/tts" && cd "$ZP/tools/tts" && python3.12 -m venv venv && ./venv/bin/pip install kokoro-onnx soundfile "misaki[zh]"
@@ -109,14 +105,14 @@ cd "$ZP/ai-meeting-delivery-assistant/tools/whisper-server" && WHISPER_MODEL=med
 - **Faster option:** use `WHISPER_MODEL=small`. Its Chinese is noticeably worse, so keep `medium` for recordings.
 - **App setting:** set `STT_PROVIDER=local-whisper` in the app (see `HANDOFF.md` §7).
 
-## 6. Regenerate the git-ignored media (only if the package's copies are missing)
+## 6. Regenerate the meeting audio (copies are already committed in `assets/app-demo/audio/`)
 
 ```bash
-cd "$ZP/ajwz-website" && "$ZP/tools/tts/venv/bin/python" voice/meeting_audio.py ../ai-meeting-delivery-assistant/data/demo/scenarios/points-refund-amda.json media-src/amda/meeting-amda-full.wav
+cd "$ZP/ajwz-website" && "$ZP/tools/tts/venv/bin/python" voice/meeting_audio.py ../ai-meeting-delivery-assistant/data/demo/scenarios/points-refund-amda.json assets/app-demo/audio/meeting-amda-full.wav
 ```
 
 ```bash
-cd "$ZP/ajwz-website" && "$ZP/tools/tts/venv/bin/python" voice/meeting_audio.py ../ai-meeting-delivery-assistant/data/demo/scenarios/points-refund-amda.json media-src/amda/sample-meeting.wav --lines 0,1,5,6,7 --gap 0.7
+cd "$ZP/ajwz-website" && "$ZP/tools/tts/venv/bin/python" voice/meeting_audio.py ../ai-meeting-delivery-assistant/data/demo/scenarios/points-refund-amda.json assets/app-demo/audio/meeting-amda-sample-30s.wav --lines 0,1,5,6,7 --gap 0.7
 ```
 
 ## 7. Git and GitHub on the Mac

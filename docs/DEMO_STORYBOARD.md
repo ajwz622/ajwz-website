@@ -8,7 +8,7 @@ One continuous walkthrough of the **real app**. It is recorded by a script, so a
 
 The script writes two files:
 
-- `media-src/recordings/walkthrough-full.mp4` — the video. It is git-ignored and regenerated each run.
+- `media-src/recordings/walkthrough-full.mp4` — the video. It is git-ignored and regenerated each run. The kept copy is `assets/app-demo/videos/walkthrough-9ch__mock-all__text-replay.mp4` (markers: `assets/app-demo/data/walkthrough-9ch-markers.json`).
 - `walkthrough-markers.json` — the chapter markers, the modes used and the app commit.
 
 Every video, preview and deck slide that shows the product is cut from this recording. Only two things are ever added on top: time changes (always labelled on screen) and camera zooms.

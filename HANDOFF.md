@@ -1,176 +1,190 @@
-# HANDOFF: Zhen Jia portfolio (state on 2026-12-01, migrated to Mac)
+# HANDOFF: Zhen Jia portfolio (state on 2026-12-01, after the scope reset)
 
-Read this file first. Then read `PROJECT_BRIEF.md` (the requirements) and `MAC_SETUP.md` (installation).
-No earlier chat is needed. `docs/HANDOFF.md` is the old cloud-session log, kept for history only.
+Read this file first, then `PROJECT_BRIEF.md` (requirements) and `MAC_SETUP.md` (installation on a Mac).
+No earlier chat is needed.
+
+> **Scope reset on 2026-12-01 (Zhen):**
+> - **Cancelled:** the website visual design, the 2D and 3D life tree with all its scenes, and the website voice tour.
+> - **Kept:** the character assets, the app, and all app demo and test material.
+> - **Next:** OpenDesign designs the new site.
+>
+> Cancelled work is removed from the code and from this to-do list. It survives only in git history.
 
 ---
 
-## ⚠️ Unfinished (未完成项) — read before starting
+## ⚠️ Open items (未完成项)
 
-| # | Item | State | Where to start |
+| # | Item | State now | Task |
 |---|---|---|---|
-| 1 | **Bella voice replacement (Bella 配音替换)** | Approved EN voice is `af_bella`, but the 3D-tree tour narration (`prototypes/tree3d/audio/en-*.m4a`, script `voice/guide-lines.json`) and `voice/sample-lines.json` still use the old `af_heart`. ZH (`zf_xiaoxiao`) is correct. | §9 task 2 |
-| 2 | **Real AI translation (真实 AI 翻译)** | Claude has **never run**. The 30–45 s sample pipeline works but was validated with mock AI only, so the recording shows "translation: NOT CONNECTED (mock)". | §9 task 1 |
-| 3 | **Jira & Confluence real writes (实际写入)** | The real clients only **authenticated and read** (project AMDA, space AMDA, parent 425985). No issue has been created or updated, and no page published. | §9 task 5 |
-| 4 | **Gmail** | Not set up. It must send from the Mac (SMTP + Gmail app password) to Zhen's own plus-aliases only. | §7, §9 task 5 |
-| 5 | **Full demo video + subtitles (完整视频字幕)** | The 6–8 min live demo is not recorded; there is no chapter player; **no `.vtt`/`.srt` exists**. The narration text (EN/ZH, 17 chapters) is in `docs/FULL_DEMO_SCRIPT.md`. The 45–60 s narrated home preview is not made either. | §9 tasks 5–6 |
-| 6 | **3D character motion (3D 人物动作)** | The guide is a **static 2D sprite** with 2 poses (wave, present) placed per station. There are no animation clips, no walking or transitions, and no rigged 3D model (that needs VRoid or Blender). | §9 task 7 |
-| 7 | **PPTX / PDF (and web deck)** | Not started. | §9 task 8 |
-| 8 | TPM-first full site | Not built. https://ajwz.com.au still serves the old AI-first page. | §9 task 4 |
-| 9 | App branch merge | The app fixes are on branch `claude/fervent-carson-l77ir5`; the app's `main` is still `f4b194a`. | §9 task 3 |
+| 1 | **New website (OpenDesign)** | Not started. Content is ready in `content/profile.*`, assets in `assets/`. The old page still serves https://ajwz.com.au. | §9 task 4 |
+| 2 | **Real AI translation (真实 AI 翻译)** | Claude has **never run**. The 42 s sample has real Whisper output but **mock** translation ("Translation not available"). | §9 task 1 |
+| 3 | **Bella voice for app narration (Bella 配音替换)** | `voice/sample-lines.json` is now set to `af_bella`, but the EN voice-sample video was **not re-rendered** and still has the old `af_heart`. The 42 s STT sample already uses Bella. | §9 task 2 |
+| 4 | **Jira and Confluence real writes (实际写入)** | The real clients only **authenticated and read** (AMDA project, AMDA space, parent page 425985). No issue has been created or updated, and no page published. | §9 task 5 |
+| 5 | **Gmail** | Not set up. It must send from the Mac (SMTP plus a Gmail app password), only to Zhen's plus-aliases. | §7, §9 task 5 |
+| 6 | **Full demo video and subtitles (完整视频字幕)** | The 6–8 min live demo is not recorded, and **no WebVTT exists**. The script (17 chapters, EN and ZH) is ready in `docs/FULL_DEMO_SCRIPT.md`. The 45–60 s narrated preview is not made either. | §9 tasks 5–6 |
+| 7 | **PPTX / PDF (and web deck)** | Not started. | §9 task 7 |
+| 8 | App branch merge | The app's `main` is `f4b194a`; the branch carries the AMDA scenario and local-Whisper UI fixes. | §9 task 3 |
+| 9 | Live site replacement | Needs Zhen's separate approval. Do not push to the website `main` until then. | — |
 
-The live site stays as it is until Zhen approves a replacement.
+**Removed from the to-do list (cancelled):**
+- the life tree;
+- 3D scenes;
+- 3D character motion and placing the character in a scene;
+- the guide tour and its voice re-recording;
+- scene performance work.
+
+How the character appears on the new site is now a design decision for OpenDesign. It is no longer a to-do.
 
 ---
 
 ## 1. Repositories, local paths, branches
 
-On the Mac the package unpacks to one folder (called `$ZP` below; for example `~/Projects/zhen-portfolio`):
+The package unpacks to one folder, called `$ZP` below (for example `~/Projects/zhen-portfolio`).
 
-| | Website / media | App |
+| | Website workspace (assets, tooling, content) | App |
 |---|---|---|
 | Local path | **`$ZP/ajwz-website`** | **`$ZP/ai-meeting-delivery-assistant`** |
 | GitHub | https://github.com/ajwz622/ajwz-website (public) | https://github.com/ajwz622/ai-meeting-delivery-assistant (private) |
-| Branch in package | `claude/fervent-carson-l77ir5` | `claude/fervent-carson-l77ir5` |
-| `main` | `8c0beaf` (guide character), **deployed** | `f4b194a` |
-| Branch vs main | `main` + handoff docs, high-res character PNGs and Mac portability fixes (`voice/tts.py`, `voice/sample_cut.py`). No site file changes. | `main` + AMDA scenario and the local-Whisper UI fixes (`16ad607`) |
-| Uncommitted changes | None. The git-ignored media are restored into the package (§6). | None |
-| Local tools | `$ZP/tools/tts` (Kokoro), `$ZP/tools/whisper` (Whisper). Install them with `MAC_SETUP.md`. | — |
+| Working branch | `claude/fervent-carson-l77ir5` (cleanup done here) | `claude/fervent-carson-l77ir5` |
+| `main` | `8c0beaf`: still the **old** site including the tree. It is deployed and live. | `f4b194a` |
+| Uncommitted changes | None | None |
+| Local tools | `$ZP/tools/tts` (Kokoro), `$ZP/tools/whisper` (Whisper); see `MAC_SETUP.md` | — |
 
-The app repo also still tracks an old `portfolio/` folder from before the website split. Its `portfolio/video/public/walkthrough-full.mp4` is the 9-chapter mock walkthrough. Leave the folder alone unless Zhen agrees to clean it up.
+On the branch, use `git log --oneline main..HEAD` to see the cleanup commits:
+1. profile content saved;
+2. character assets moved;
+3. app demo assets collected;
+4. cancelled features removed;
+5. docs updated.
+
+The app branch adds `62cb494`, which removes the leftover `portfolio/` folder; its videos now live in the website `assets/app-demo/`.
 
 ## 2. URLs
 
-| What | URL | Notes |
+| What | URL | Note |
 |---|---|---|
-| Live home page | https://ajwz.com.au | `previews/src/pearl-rose-v2.html`. This is the old AI-first page, to be replaced (§8). |
-| 3D life tree (current direction) | https://ajwz.com.au/preview/tree3d/ | Add `?debug` to expose `window.__garden` (`setStation(name, true)`). |
-| 2D tree prototype | https://ajwz.com.au/preview/tree/ | Superseded |
-| Review page (rounds 1–2) | https://ajwz.com.au/preview/review/ | History of options |
-| Deploy | push to `ajwz-website` `main` | `.github/workflows/pages.yml` runs `node scripts/build-site.cjs` and publishes to GitHub Pages |
-| Canva export design for the guide images | https://canva.link/cy6sa7ueerp38l8 | 3 pages: wave, present, avatar |
+| Live site | https://ajwz.com.au | Old page (cancelled design). It still serves `/preview/tree/`, `/preview/tree3d/` and `/preview/review/` from `main`. These pages disappear once the branch is merged, which needs Zhen's approval. |
+| Deploy | Push to the website `main` | `.github/workflows/pages.yml` runs `node scripts/build-site.cjs`, and the result goes to GitHub Pages |
+| Canva designs used for exports | https://canva.link/cy6sa7ueerp38l8 (sprites, avatar), https://canva.link/gdyly29kbnevx1b (pose originals), https://canva.link/1az10itnxxnyeyb (character sheet) | Export helpers only |
 
-The HTTPS certificate was pending on GitHub's side on 2026-11-30.
-- **Check:** open https://ajwz.com.au and look for a certificate warning.
-- **Then:** enable "Enforce HTTPS" in the repo's Pages settings.
+## 3. Directory layout and how to run each part
 
-## 3. How to run each part (local)
+```
+ajwz-website/
+├── HANDOFF.md  PROJECT_BRIEF.md  MAC_SETUP.md  README.md
+├── content/             profile.json + profile.md (verified EN/ZH copy)
+├── assets/
+│   ├── character/       sheet, originals, cut-outs, avatar, web sizes, README (prompts, IDs)
+│   └── app-demo/        videos/ data/ audio/ narration/ screenshots/, README (true status per video)
+├── capture/             Playwright recorders of the real app
+├── voice/               tts.py, meeting_audio.py, sample_cut.py, narration line files
+├── video/               Remotion (HomePreview, VoiceSampleEN/ZH)
+├── docs/                FULL_DEMO_SCRIPT, DEMO_STORYBOARD, FEATURE_EVIDENCE, INTEGRATIONS
+├── site/                index.html (CURRENT LIVE PAGE, cancelled design) + 404.html
+├── scripts/             build-site.cjs
+└── perf/                scroll-perf.cjs (generic probe)
+```
 
-All commands assume `MAC_SETUP.md` is done and `ZP` is set.
-
-| Part | Where | Start |
-|---|---|---|
-| **Website build and preview** | `ajwz-website/scripts/build-site.cjs` → `_site/` | `cd "$ZP/ajwz-website" && node scripts/build-site.cjs && npx serve _site` |
-| Current live home page | `previews/src/pearl-rose-v2.html`, media in `previews/media/` | Included in the site build |
-| **3D life tree** (Three.js 0.160, vendored) | `prototypes/tree3d/`: `index.html` (UI, EN/ZH copy, tour), `scene.js` (all 3D), `img/`, `audio/` | `cd "$ZP/ajwz-website/prototypes/tree3d" && npx serve .` |
-| **App** (Fastify + React + SQLite) | `ai-meeting-delivery-assistant/` | `npm ci && npm run build && npm start`, then open http://127.0.0.1:8787. Tests: `npx vitest run` (42 pass). Dev mode with hot reload: `npm run dev`. |
-| **Whisper server** | `ai-meeting-delivery-assistant/tools/whisper-server/server.py` | See `MAC_SETUP.md` §5. Listens on :8765; `GET /health` should say `ready`. |
-| **Screen recordings** (Playwright) | `ajwz-website/capture/`: `capture.cjs` (screenshots), `walkthrough.cjs` (9-chapter mock walkthrough), `sample-stt.cjs` (fake mic → Whisper → translation) | `cd "$ZP/ajwz-website" && node capture/<script>.cjs`. They find the app at `../ai-meeting-delivery-assistant`; build the app first. |
-| **Voice** | `ajwz-website/voice/`: `tts.py` (lines JSON → WAVs + `timings.json`), `meeting_audio.py` (multi-speaker meeting) | `"$ZP/tools/tts/venv/bin/python" voice/tts.py <lines.json> <out_dir>` |
-| **Video** (Remotion 4) | `ajwz-website/video/`; compositions `HomePreview`, `VoiceSampleEN` and `VoiceSampleZH` in `src/Root.tsx` | `cd "$ZP/ajwz-website/video" && node render.mjs HomePreview` → `video/out/` |
-| Sample final cut (ffmpeg) | `ajwz-website/voice/sample_cut.py` | `python3 voice/sample_cut.py` → `media-src/recordings/sample-stt.mp4` |
-| **Animation** | There is no separate animation project. Motion lives in three places: the camera stations and tween (`STATIONS`, `setStation` in `scene.js`); the guide's spot and pose per station (`GUIDE_AT`, `placeGuide` in `scene.js`); and the Remotion compositions. | — |
-| Performance probe | `perf/scroll-perf.cjs`, results in `perf/results/`, notes in `perf/FINDINGS.md` | `node perf/scroll-perf.cjs` |
+| Part | Start |
+|---|---|
+| **App** | `cd "$ZP/ai-meeting-delivery-assistant" && npm ci && npm run build && npm start` → http://127.0.0.1:8787 (mock mode without `.env`). Tests: `npx vitest run` (42 pass). Dev mode: `npm run dev`. |
+| **Whisper server** | `MAC_SETUP.md` §5. Listens on :8765; `GET /health` reports `ready`. |
+| **Screenshots** | `cd "$ZP/ajwz-website" && node capture/capture.cjs` → `assets/app-demo/screenshots/` + `manifest.json` |
+| **9-chapter walkthrough** (mock) | `node capture/walkthrough.cjs` → `media-src/recordings/walkthrough-full.mp4` (git-ignored scratch; copy keepers into `assets/app-demo/videos/`) |
+| **STT sample** | Start Whisper. Run `node capture/sample-stt.cjs`, then `python3 voice/sample_cut.py` → `media-src/recordings/sample-stt.mp4` |
+| **Narration / meeting audio** | `"$ZP/tools/tts/venv/bin/python" voice/tts.py <lines.json> <out_dir>`; `voice/meeting_audio.py <scenario.json> <out.wav> [--lines …] [--gap …]` |
+| **Remotion videos** | `cd video && npm ci && node render.mjs HomePreview` (or `VoiceSampleEN` / `VoiceSampleZH`). It uses the committed walkthrough unless a fresh one exists. VoiceSample needs `voice/out/sample` from `voice/tts.py voice/sample-lines.json voice/out/sample`. |
+| **Site build** (old live page only) | `node scripts/build-site.cjs && npx serve _site` |
 
 ## 4. Status
 
-### Done and verified
-- **App in mock mode:** 42 automated tests pass.
-- **Real Atlassian clients:** authenticated on 2026-11-30.
-  - Jira: "Authenticated as Angel Jia; project AMDA has 5 issue types".
-  - Confluence: space AMDA (id 262156) and parent page 425985 reachable.
-  - Read only; nothing was written (see Unfinished #3).
+### Verified
+- **App tests:** 42 automated tests pass (mock services). The production build and type-check pass.
 - **Local Whisper medium:**
-  - Upload: 56 s of EN/ZH became 11 segments.
-  - Browser microphone: a 30 s clip became 8 segments, and "AMDA-1" was recognised in English (in Chinese it was misheard as "And the one"). The transcript is `media-src/recordings/sample-stt-transcript.json`.
-- **App fixes (on the branch):**
-  - The mic and the upload were disabled when `STT_PROVIDER=local-whisper`; fixed.
-  - The header showed "STT · OFF" with local Whisper; it now shows "STT · LOCAL".
-- **AMDA scenario variant:** `data/demo/scenarios/points-refund-amda.json` and its eval key (LOY-101 → AMDA-1, LOY-130 → AMDA-2).
-- **3D life tree, deployed:**
-  - scene matched to the approved reference;
-  - guide avatar and 2 pose sprites;
-  - Lite-mode still;
-  - fixed the fallback layer that covered the canvas.
-  - Measured: 55 draw calls, about 73k triangles; scene build about 1.2–1.5 s at 4× CPU throttle (software GPU).
-- **Old home page:** 58.9 fps at 4× throttle.
+  - upload: 56 s of audio → 11 segments;
+  - browser microphone: 30 s → 8 segments, with "AMDA-1" recognised in English.
+- **Real Atlassian clients:** authenticated and read only. Jira: "project AMDA has 5 issue types". Confluence: space 262156 and parent 425985 reachable.
+- **App fixes on the branch:**
+  - the microphone and upload are now enabled in `local-whisper` mode;
+  - the header shows "STT · LOCAL".
+
+### Videos: true status
+Full table: `assets/app-demo/README.md`.
+
+| Video | Real | Mock / missing |
+|---|---|---|
+| `stt-sample-42s__whisper-real__translation-mock.mp4` | App UI, mic capture, **Whisper transcription** | **Translation (mock: "not available")**. No Jira, Confluence or Gmail. Not for public use. |
+| `walkthrough-9ch__mock-all__text-replay.mp4` (4:44) | App UI and flow | Text replay with no audio. AI, STT, Jira, Confluence and email all mock. |
+| `home-preview-26s__mock-all.mp4` | App UI | All mock. Sped up 2–9×. No voice. Live on the old home page. |
+| `voice-sample-30s-{en,zh}__mock-all.mp4` | App UI | All mock. EN uses the old `af_heart` voice and the cancelled guide wording; the source is fixed but the video is not re-rendered. |
 
 ### Known problems
-1. **Old English voice:** the tree tour still uses the old voice `af_heart` (Unfinished #1).
-2. **Sprite cut-outs made locally:** Canva's PNG export flattened transparency to a checkerboard, so the sprites were cut out locally. A small light patch remains inside the bag strap on `guide-present`.
-3. **Style mismatch:** the character is a semi-realistic illustration and the scene is toon-shaded.
-4. **Mobile hero:** the guide is small and partly behind the Lite button.
-5. **Canopy look:** the canopy is still a little faceted compared with the reference.
-6. **Whisper on CPU is slower than real time:** recordings speed up the wait and label the factor.
+1. The `guide-present` cut-out has a small light patch inside the bag strap (see `assets/character/README.md`).
+2. The exported character sheet is 3:2 at 3000×2000, while the original is 2:1. The edges may be slightly cropped; for the exact original, download it from Canva.
+3. Whisper on CPU runs slower than real time. Recordings speed up the wait and label it.
 
 ## 5. Local tools
 
-Install them as described in `MAC_SETUP.md`. They are **not** in the package (venvs and models are re-downloadable):
+Install with `MAC_SETUP.md`. They are not shipped because they can be downloaded again.
 
-| Tool | Location | Source |
-|---|---|---|
-| Kokoro TTS | `$ZP/tools/tts/` (`kokoro-v1.0.onnx`, `voices-v1.0.bin`, `venv/`) | GitHub release `thewh1teagle/kokoro-onnx` `model-files-v1.0`. `voice/tts.py` finds it automatically, or set `KOKORO_DIR`. |
-| Whisper | `$ZP/tools/whisper/` (`venv/`, `models/medium.pt`) | `pip install torch openai-whisper`; the model downloads on the first server start |
-| Playwright Chromium | managed by Playwright | `npx playwright install chromium` |
-| ffmpeg | Homebrew | `brew install ffmpeg` |
+| Tool | Location |
+|---|---|
+| Kokoro TTS | `$ZP/tools/tts/`. `voice/tts.py` finds it automatically, or set `KOKORO_DIR`. |
+| Whisper | `$ZP/tools/whisper/` (`venv/`, `models/`) |
+| Playwright Chromium | `npx playwright install chromium` |
+| ffmpeg | `brew install ffmpeg`. `voice/sample_cut.py` picks a macOS system font, or set `FONT`. |
 
-## 6. Asset paths (all relative to `$ZP/ajwz-website` unless noted)
+## 6. Asset locations
 
-| Asset | Path | Note |
-|---|---|---|
-| **Character sheet (approved)** | Canva `MAHcZtQMF-0`; thumbnail `prototypes/review/media/thumb-sheet-v2.png` | Download the full-size image from Canva if needed |
-| Guide avatar (web) | `prototypes/tree3d/img/guide-avatar.webp` (256 px) | |
-| Guide sprites (web) | `prototypes/tree3d/img/guide-wave.webp`, `guide-present.webp` (640 px tall, alpha) | |
-| **Guide high-res PNG** | `media-src/character/guide-wave-cutout.png`, `guide-present-cutout.png`, `guide-avatar.png` (about 1250 px) | Masters for new crops and sizes |
-| Guide images in Canva | wave `MAHcbAzgxcE` → cut-out `MAHcbHS-zYM`; present `MAHcbKlI5Do` → cut-out `MAHcbNgcynY`; avatar `MAHcbE8nmpg` | |
-| Superseded character art | sheet v1 `MAHcZQ_Tj8Y`; keyframes `MAHcZUIkhb0`, `MAHcZVATdqA`, `MAHcZnu_8rg` (thumbnails in `prototypes/review/media/`) | Do not use |
-| Zhen's photo (identity reference) | Canva `MAHcZdsIZ7I` | **Never publish** |
-| Scene reference | Canva `MAHcaIZAVEU` | |
-| **3D model** | Procedural only: `prototypes/tree3d/scene.js`. There are no glTF, VRM or FBX files. | |
-| Lite-mode still | `prototypes/tree3d/img/scene-still.webp` | Re-render after any scene change |
-| **Motion** | Camera: `scene.js` `STATIONS`/`setStation`. Guide: `scene.js` `GUIDE_AT`. | No animation clips |
-| **Voice: tour** | `prototypes/tree3d/audio/{en,zh}-{hero,roots,lb1,lb2,xgimi,starx,ai,how,contact}.m4a` + `timings.json`; script `voice/guide-lines.json` | EN is the old `af_heart` |
-| **Voice: sample narration** | `voice/out/sample-stt/stt-{intro,mid,outro}.wav` + `timings.json` (Bella); script `voice/sample-stt-lines.json` | git-ignored; included in the package |
-| Voice trials | `prototypes/review/media/voice-*.m4a`; `voice/trial*.json` | History |
-| **Meeting audio** (synthetic, Kokoro) | `media-src/amda/meeting-amda-full.wav` (full AMDA meeting, about 4 min), `media-src/amda/sample-meeting.wav` (30 s) | git-ignored; included in the package |
-| **Subtitles** | None yet. The EN/ZH source text is in `docs/FULL_DEMO_SCRIPT.md` and in `LINES` in `prototypes/tree3d/index.html`. | Unfinished #5 |
-| **Screenshots** | `public/media/screens/*.png` (16 screens, mock mode, app `5d8c94d`; described in `media-src/manifest.json`); `previews/img/*.webp` | |
-| **Recordings** | `media-src/recordings/sample-stt.mp4` (about 45 s cut) and `sample-stt-raw.mp4`, plus markers and transcript JSON | **Mock-AI validation only**: real Whisper, no translation. git-ignored; included in the package. |
-| Older recordings | `previews/media/home-preview.mp4` (live, 26 s); app repo `portfolio/video/public/walkthrough-full.mp4` (9 chapters, mock) | |
-| Remotion markers | `video/src/walkthrough-markers.json` | |
+| Asset | Path |
+|---|---|
+| **Profile content** (EN/ZH) | `content/profile.json`, `content/profile.md` |
+| **Character sheet** (approved) | `assets/character/sheet/character-sheet-v2.png` (+ `-thumb.png`); Canva `MAHcZtQMF-0` |
+| **High-res originals** | `assets/character/originals/guide-wave-original.png`, `guide-present-original.png` (1584×2448) |
+| **Transparent cut-outs** | `assets/character/cutouts/guide-wave.png`, `guide-present.png` |
+| **Avatar** (transparent outside the circle) | `assets/character/avatar/guide-avatar.png`; web: `assets/character/web/guide-avatar-256.webp` |
+| Web sizes | `assets/character/web/*.webp` |
+| Prompts, Canva IDs, provenance | `assets/character/README.md` |
+| **App videos** | `assets/app-demo/videos/` (file names carry the status) |
+| Recording data | `assets/app-demo/data/`: sample markers and transcript, Whisper upload result, walkthrough markers |
+| **Meeting audio** (synthetic) | `assets/app-demo/audio/meeting-amda-full.wav`, `meeting-amda-sample-30s.wav`, `meeting-56s-upload-test.m4a` |
+| **App narration** | `assets/app-demo/narration/stt-sample/` (Bella WAVs + timings); scripts `voice/sample-stt-lines.json`, `voice/sample-lines.json` |
+| **Screenshots** | `assets/app-demo/screenshots/*.png` (16, mock mode) + `manifest.json`; `screenshots/web/*.webp` |
+| **Demo script and subtitle source** | `docs/FULL_DEMO_SCRIPT.md` (no `.vtt` yet) |
+| Feature evidence | `docs/FEATURE_EVIDENCE.md` |
+| Scenario used for the live demo | App repo `data/demo/scenarios/points-refund-amda.json` (+ `data/eval-keys/points-refund-amda.key.json`) |
+| Whisper server | App repo `tools/whisper-server/` |
 
-## 7. Integrations: cloud → Mac reconfiguration
+## 7. Integrations: moving from the cloud to the Mac
 
-In the cloud session, an **HTTPS proxy injected credentials**: the app ran with placeholder values and the proxy added the real token. **None of that exists on the Mac.** Each item below has to be reconfigured. Credentials go only in the app's git-ignored `.env` (copy `.env.example`), or in the macOS Keychain or a password manager. Never put them in git or chat.
+In the cloud session an **HTTPS proxy injected credentials**. None of that exists on the Mac, so reconfigure each item below. Secrets go only in the app's git-ignored `.env` or in the macOS Keychain. Never put them in git or chat.
 
 | # | Item | Cloud (before) | Mac (now) |
 |---|---|---|---|
-| 1 | **Atlassian (Jira + Confluence) token** | Network secret "Atlassian API token (AMDA demo)" on cloud environment `ajwz-portfolio`, injected for `jiazhen8023.atlassian.net`. The app ran with placeholder `ATLASSIAN_EMAIL`/`ATLASSIAN_API_TOKEN` and `NODE_USE_ENV_PROXY=1`. | Create a **new** API token at id.atlassian.com → Security → API tokens; the cloud secret cannot be read back. Put the real `ATLASSIAN_EMAIL` and `ATLASSIAN_API_TOKEN` in `.env`. **Do not** set `NODE_USE_ENV_PROXY` or `NO_PROXY`. Optionally delete the cloud secret and revoke the old token once the Mac works. |
-| 2 | **Claude** `ANTHROPIC_API_KEY` | An environment variable on `ajwz-portfolio`; only sessions started after it was saved could see it (it was never verified). | Put it in `.env` (or export it from the Keychain), and set `AI_PROVIDER=anthropic`. Verify with a short run (§9 task 1). Never print it. |
-| 3 | **Network allowlist** | The proxy allowed only listed hosts (Canva, Atlassian, ajwz.com.au, GitHub Pages, `openaipublic.azureedge.net`, `download.pytorch.org`, package registries). `download-r2.pytorch.org` was blocked, so torch came from PyPI. | No allowlist. Normal internet. A company VPN or firewall may still need `api.anthropic.com`, `*.atlassian.net`, `openaipublic.azureedge.net` and `github.com`. |
-| 4 | **GitHub** | Claude GitHub app through the proxy; pushes to the working branch. | `gh auth login` (or SSH key) with push rights to `ajwz622/*`. Pushing to `ajwz-website` `main` still deploys the live site. |
-| 5 | **Gmail** | Not possible: no SMTP from the cloud. It was planned through Remote Control on the Mac. | In `.env`: `EMAIL_MODE=smtp`, `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER=<Zhen's Gmail>`, `SMTP_PASSWORD=<Gmail app password>` (needs 2-step verification), `EMAIL_FROM`. Recipients: **only Zhen's own `+alias` addresses.** |
-| 6 | **Canva** | The claude.ai Canva connector (generate, remove background, export through a design). | Not transferable. Use Canva directly with the media IDs in §6, or connect OpenDesign's own Canva access. Exported PNGs lose transparency: re-cut, or use Canva's own download with "transparent background". |
-| 7 | **Whisper** | Server in the cloud container; the model came through the allowlist. | Local server (`MAC_SETUP.md` §5); `STT_PROVIDER=local-whisper`, `STT_LOCAL_URL=http://127.0.0.1:8765`. |
-| 8 | **Cloud-only tools** | Remote Control, `request_computer_folder`, session scheduling, cloud artifacts | No longer apply |
-| 9 | **Domain / DNS** | GitHub Pages and `ajwz.com.au` DNS | Unchanged (not tied to the cloud) |
+| 1 | **Atlassian token** (Jira and Confluence) | Network secret "Atlassian API token (AMDA demo)" on the cloud environment `ajwz-portfolio`, injected for `jiazhen8023.atlassian.net`. The app used placeholder values and `NODE_USE_ENV_PROXY=1`. | Create a **new** token at id.atlassian.com → Security → API tokens (the cloud secret cannot be read back). Put `ATLASSIAN_EMAIL` and `ATLASSIAN_API_TOKEN` in `.env`. Do **not** set `NODE_USE_ENV_PROXY` or `NO_PROXY`. Once the Mac works, optionally delete the cloud secret and revoke the old token. |
+| 2 | **Claude** (`ANTHROPIC_API_KEY`) | A cloud environment variable, never seen by a running session | `.env` (or the Keychain) plus `AI_PROVIDER=anthropic` |
+| 3 | **Network** | Proxy allowlist (`download-r2.pytorch.org` was blocked) | Normal internet. On a VPN, allow `api.anthropic.com`, `*.atlassian.net`, `openaipublic.azureedge.net` and `github.com`. |
+| 4 | **GitHub** | Claude GitHub app through the proxy | `gh auth login` or an SSH key with push rights to `ajwz622/*`. A push to the website `main` deploys the site. |
+| 5 | **Gmail** | Not possible (no SMTP from the cloud) | `.env`: `EMAIL_MODE=smtp`, `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER`, `SMTP_PASSWORD` (a Gmail app password; needs 2-step verification), `EMAIL_FROM`. Send only to Zhen's own plus-aliases. |
+| 6 | **Canva** | claude.ai Canva connector | Not transferable. Use the Canva app with the IDs in `assets/character/README.md`, or OpenDesign's own Canva access. |
+| 7 | **Whisper** | Cloud container | Local server; `STT_PROVIDER=local-whisper`, `STT_LOCAL_URL=http://127.0.0.1:8765` |
+| 8 | **Cloud-only features** | Remote Control, computer-folder requests, scheduled wake-ups, artifacts | Not applicable on the Mac |
+| 9 | **Domain and DNS** | GitHub Pages | Unchanged |
 
-**Confirmed test scope (unchanged):**
-- **Jira:** project **AMDA** on `jiazhen8023.atlassian.net`.
-  - **AMDA-1:** the "update existing issue" target. Updates are append-only.
-  - **AMDA-2:** related; it **must not be updated**.
+**Confirmed test scope:**
+- **Jira:** project **AMDA** only.
+  - **AMDA-1:** update, append only.
+  - **AMDA-2:** must not change.
   - Seed label: `demo-seed`.
-  - New issues go into AMDA only.
-- **Confluence:** space **AMDA** (id 262156); publish only under the parent page **Meeting Notes** (425985).
+- **Confluence:** space **AMDA** (262156). Publish only under **Meeting Notes** (425985).
 - **Email:** Zhen's Gmail plus-aliases only.
 - **Approval:** every write happens only after approval inside the app.
-- **Public site:** recordings only. The live connection stays local.
 
-**App `.env` for the live AMDA run** (in `$ZP/ai-meeting-delivery-assistant/.env`; values in `<>` are yours):
+**App `.env` for the live AMDA run.** Create it at `$ZP/ai-meeting-delivery-assistant/.env`; the variable names are documented in `.env.example`.
 
 ```bash
 AI_PROVIDER=anthropic
-ANTHROPIC_API_KEY=<from Anthropic console>
+ANTHROPIC_API_KEY=<from the Anthropic console>
 STT_PROVIDER=local-whisper
 STT_LOCAL_URL=http://127.0.0.1:8765
 JIRA_MODE=real
@@ -191,71 +205,64 @@ SMTP_PASSWORD=<gmail app password>
 EMAIL_FROM="AI Meeting Assistant <gmail address>"
 ```
 
-The full list of variable names, with defaults, is the app's `.env.example`.
+## 8. Replaced or cancelled → current
 
-## 8. Replaced plans → current plan
-
-| Replaced | Use now |
+| Before | Now |
 |---|---|
-| AI-product-first home page (`pearl-rose-v2`, still live) | TPM-first site with the life tree (`PROJECT_BRIEF.md` §4) |
-| 2D SVG tree (`prototypes/tree/`) | 3D tree `prototypes/tree3d/` |
-| First 3D garden (rose palette, pond, petals) | Reference-style scene (`MAHcaIZAVEU`), the current `scene.js` |
-| Character sheet v1 (`MAHcZQ_Tj8Y`) and round-1 keyframes | Sheet v2 **`MAHcZtQMF-0`** and the generated poses |
-| CSS placeholder avatar | `img/guide-avatar.webp` |
-| Voices `af_heart`, `af_emma`, `zf_xiaoyi`, Heart+Nova blend | **`af_bella`** (EN), **`zf_xiaoxiao`** (ZH) |
-| OpenAI transcription | Local Whisper medium |
-| Text-only demo replay; mock Jira and Confluence | Synthetic meeting audio fed to the mic; real AMDA Jira and Confluence |
-| `LOY-101` / `LOY-130` | Scenario `points-refund-amda`: **AMDA-1** / **AMDA-2** |
-| 26 s home preview at 2–9×, no voice | 45–60 s narrated preview, footage ≤2×, speed labelled |
-| Jira project KAN; SMTP from the cloud | Project AMDA; Gmail SMTP from the Mac |
-| Cloud proxy credentials | Local `.env` and Keychain (§7) |
+| Pearl & Rose site and the earlier previews | **Cancelled.** The live page is kept only until the OpenDesign site is approved. |
+| 2D/3D life tree, scenes, camera route, guide tour, tour voice and trials | **Cancelled and removed** (the commit "Remove life tree, …") |
+| Guide character in the page | Character assets kept in `assets/character/`; usage open |
+| Voices `af_heart`, `af_emma`, `zf_xiaoyi`, blends | **`af_bella`** (EN) and **`zf_xiaoxiao`** (ZH) for app narration |
+| OpenAI STT | Local Whisper medium |
+| Text-only replay with mock Jira and Confluence | Synthetic meeting **audio** into the microphone; real AMDA Jira and Confluence |
+| LOY-101 / LOY-130 | AMDA-1 / AMDA-2 (`points-refund-amda`) |
+| 26 s silent mock preview | 45–60 s narrated preview (to make) |
+| Cloud proxy credentials | Mac `.env` and Keychain (§7) |
 
-## 9. Next tasks (in order), with how to verify each
+## 9. Next tasks, in order, with how to verify each
 
 1. **Real AI translation sample (30–45 s).**
-   - Start Whisper.
-   - Put `ANTHROPIC_API_KEY` in `.env`, or export it in the shell that runs the recorder. The recorder passes the environment through to the app it starts.
+   - Set `ANTHROPIC_API_KEY` and start Whisper.
    - Run `cd "$ZP/ajwz-website" && node capture/sample-stt.cjs && python3 voice/sample_cut.py`.
    - **Verify:**
-     - `media-src/recordings/sample-stt-markers.json` has a `modes.ai` that starts with "Claude";
-     - every segment in `sample-stt-transcript.json` has a translation with `status: "ok"`;
-     - the on-video badge reads "Claude translation";
+     - in `media-src/recordings/sample-stt-markers.json`, `modes.ai` starts with "Claude";
+     - in `sample-stt-transcript.json`, every segment has a translation with `status: "ok"`;
+     - the badge reads "Claude translation";
      - the length is 30–45 s.
-2. **Re-voice the tour in Bella.**
-   - Set `"voice": "af_bella"` for the EN lines in `voice/guide-lines.json` and in `voice/sample-lines.json`.
-   - Run `tts.py` into a temporary folder.
-   - Convert to m4a: `ffmpeg -i x.wav -c:a aac -b:a 96k prototypes/tree3d/audio/en-<id>.m4a`.
-   - Update the EN durations in `prototypes/tree3d/audio/timings.json`.
-   - **Verify:** listen to every line in the tree tour, and check that `timings.json` changed.
-3. **Merge the app branch** after `npx vitest run` passes. Ask Zhen first.
-4. **TPM-first site** (`PROJECT_BRIEF.md` §4).
+   - Copy the result into `assets/app-demo/videos/` with a status name such as `stt-sample-XXs__whisper-real__claude-translation.mp4`, then update `assets/app-demo/README.md`.
+2. **Bella for the app voice sample.**
+   - Run `voice/tts.py voice/sample-lines.json voice/out/sample`, then `cd video && node render.mjs VoiceSampleEN`.
+   - **Verify:** listen to the result, and check that it no longer has the guide wording.
+   - Replace the old file in `assets/app-demo/videos/`.
+3. **Merge the app branch** after `npx vitest run` passes (42). Ask Zhen first.
+4. **New website with OpenDesign.**
+   - Content comes from `content/profile.*` and `PROJECT_BRIEF.md` §3.
+   - Media comes from `assets/`.
+   - Put the build in `scripts/build-site.cjs`, replacing `site/index.html`.
    - **Verify:**
-     - every claim maps to `docs/FEATURE_EVIDENCE.md`;
-     - Playwright screenshots at 1280 and 390 px show no horizontal scroll;
-     - `node perf/scroll-perf.cjs` gives about 60 fps at 4× throttle;
+     - every claim matches `docs/FEATURE_EVIDENCE.md`;
+     - screenshots at 1280 and 390 px show no horizontal scroll;
+     - `node perf/scroll-perf.cjs <url> <label>` gives about 60 fps at 4× throttle;
      - Zhen approves before anything is pushed to `main`.
-5. **Full live demo (6–8 min)** following `docs/FULL_DEMO_SCRIPT.md`, against AMDA, with Gmail from the Mac.
+5. **Full live demo (6–8 min)** against AMDA, with Gmail from the Mac, following `docs/FULL_DEMO_SCRIPT.md`.
    - **Verify through the APIs:**
      - the new AMDA issue exists;
      - AMDA-1 shows the appended text;
      - **AMDA-2 is unchanged**;
      - the page exists under 425985;
-     - the emails arrived at the plus-aliases.
-6. **Subtitles, player and home preview.**
-   - WebVTT in EN and ZH, timed from the narration `timings.json`.
-   - A chapter player.
-   - The 45–60 s preview (chapters 2–4, 11–12, 14 and 17).
-   - **Verify:** the subtitles stay in sync on every chapter boundary.
-7. **Character motion and polish.**
-   - More poses from `MAHcZtQMF-0` (Canva).
-   - Simple motion: idle bob, pose cross-fade, and walking between stations by tweening `guide.position`.
-   - Optionally a VRoid or Blender rigged model.
-   - Fix the mobile placement.
-   - **Verify:** screenshots of every station at 1280 and 390 px, and frame rate unchanged.
-8. **Deck, then PPTX and PDF.** Final check; deploy only after Zhen approves. After deploying, check that the GitHub Actions run succeeded and the URLs return 200.
+     - the emails reached the plus-aliases.
+   - Update `docs/FEATURE_EVIDENCE.md`.
+6. **Subtitles and preview.**
+   - Write EN and ZH WebVTT from the narration timings.
+   - Make the 45–60 s narrated preview.
+   - **Verify:** the subtitles stay in sync at every chapter boundary.
+7. **Deck, PPTX and PDF** from the same material. Before any deploy, get Zhen's approval; afterwards, check that the Actions run succeeded and the URLs return 200.
 
 ## 10. Conventions
-
-- **Deploying:** a push to the website `main` is live within about a minute. Always ask Zhen first.
-- **Honesty rules:** every mock is labelled MOCK, every synthetic voice is labelled as AI-generated, every speed change is shown on screen, and no efficiency numbers are quoted (`docs/FEATURE_EVIDENCE.md`).
-- **Image prompts:** no film or studio names; the reference's flying character is never included.
+- **Never push the website `main` without Zhen's approval.** It deploys at once.
+- **Honesty rules:**
+  - label every mock;
+  - label every synthetic voice and AI image;
+  - show every speed change;
+  - quote no efficiency numbers.
+- **Image prompts:** never name films or studios.

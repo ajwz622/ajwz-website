@@ -1,79 +1,39 @@
 # ajwz-website
 
-Zhen Jia's portfolio: the website, an animated deck, PPTX and PDF files, and product videos. Everything here is built around the **AI Meeting & Delivery Assistant**.
+This is the workspace for Zhen Jia's portfolio. Since 2026-12-01 it holds three things:
 
-The app itself lives in its own repository, [ajwz622/ai-meeting-delivery-assistant](https://github.com/ajwz622/ai-meeting-delivery-assistant). This repository only *records* that app and presents it. It contains no app code.
+1. **App demo material and tooling** for the AI Meeting & Delivery Assistant. The app itself is in a separate repository, [ajwz622/ai-meeting-delivery-assistant](https://github.com/ajwz622/ai-meeting-delivery-assistant).
+2. **The approved AI character assets.**
+3. **Verified profile content** (EN and ZH), ready for a new site.
+
+**The previous site design is cancelled**, including the visual direction, the 2D/3D life tree and the website voice tour. **OpenDesign** will design the new site. Until Zhen approves that, https://ajwz.com.au keeps serving the old page from `site/index.html`.
+
+Start with `HANDOFF.md` (state and next steps), then `PROJECT_BRIEF.md` (requirements) and `MAC_SETUP.md` (installation).
 
 | Path | What |
 |---|---|
-| `previews/` | Visual direction previews. `src/pearl-rose-v2.html` is the chosen direction. `node previews/build.cjs` writes single-file versions, with images and video inlined, to `previews/dist/`. |
-| `video/` | Remotion compositions cut from the real app recording (`HomePreview`, 26 s). Render with `cd video && npm install && node render.mjs HomePreview`. |
-| `capture/capture.cjs` | Repeatable Playwright screenshots of the real app, using synthetic data and mock services |
-| `capture/walkthrough.cjs` | The full 9-chapter walkthrough recording, plus chapter markers |
-| `public/media/screens/` | Captured screenshots (2×) |
-| `media-src/manifest.json` | What each asset shows, and the app commit it was captured from |
-| `media-src/recordings/` | Raw recordings (git-ignored; regenerate them with the capture scripts) |
-| `docs/FEATURE_EVIDENCE.md` | Feature → status → evidence checklist. Every public claim is checked against it. File paths in the evidence column refer to the app repository. |
-| `docs/DEMO_STORYBOARD.md` | The demo storyboard: what is real and what is mock, the nine chapters, time changes and viewing levels |
-| `perf/` | Scroll performance probe and findings (before/after) |
-| `.claude/skills/` | Design skills used to build the site, deck and PPTX. Sources and licences are listed in `SOURCES.md`. |
-
-## Setup
-
-Clone both repositories side by side:
-
-```bash
-git clone https://github.com/ajwz622/ai-meeting-delivery-assistant
-```
-
-```bash
-git clone https://github.com/ajwz622/ajwz-website
-```
-
-```bash
-cd ai-meeting-delivery-assistant && npm install && npm run build
-```
-
-```bash
-cd ../ajwz-website && npm install
-```
-
-The capture scripts start the app from `../ai-meeting-delivery-assistant` in mock mode (no keys, fresh database under `var/`). To use a checkout somewhere else, set `APP_DIR`:
-
-```bash
-APP_DIR=/path/to/ai-meeting-delivery-assistant node capture/walkthrough.cjs
-```
-
-## Regenerate media
-
-```bash
-node capture/capture.cjs
-```
-
-```bash
-node capture/walkthrough.cjs
-```
-
-```bash
-cd video && node render.mjs HomePreview
-```
-
-```bash
-node previews/build.cjs
-```
-
-## History
-
-Before this repository existed, these files lived in `portfolio/` inside the app repository. They were moved with `git subtree split`, so the earlier commits are kept.
+| `content/profile.json`, `content/profile.md` | Verified career facts, STAR strengths, how-I-work, ESTJ, certifications and contact, in EN and ZH |
+| `assets/character/` | Approved character sheet, high-res originals, transparent cut-outs, avatar and web sizes, plus prompts and Canva IDs (see its `README.md`) |
+| `assets/app-demo/` | App videos (labelled with their true status), raw recordings data, synthetic meeting audio, narration, screenshots (see its `README.md`) |
+| `capture/` | Playwright recorders for the real app: `capture.cjs` (screenshots), `walkthrough.cjs` (9-chapter walkthrough), `sample-stt.cjs` (fake mic → Whisper → translation) |
+| `voice/` | Kokoro TTS (`tts.py`), synthetic meeting audio (`meeting_audio.py`), app-demo narration lines, the sample cut (`sample_cut.py`) |
+| `video/` | Remotion compositions cut from the real app recording: `HomePreview`, `VoiceSampleEN`, `VoiceSampleZH` |
+| `docs/` | App demo docs: `FULL_DEMO_SCRIPT.md` (17 chapters, EN and ZH), `DEMO_STORYBOARD.md`, `FEATURE_EVIDENCE.md`, `INTEGRATIONS.md` |
+| `site/` | **Current live page only** (`index.html`, cancelled design) and `404.html` |
+| `scripts/build-site.cjs` | Builds `_site/` from `site/` for GitHub Pages |
+| `perf/scroll-perf.cjs` | Generic scroll-performance probe (Playwright, CPU throttle) |
+| `.claude/skills/` | Design and presentation skills (sources in `SOURCES.md`) |
 
 ## Deployment
 
-Every push to `main` triggers `.github/workflows/pages.yml`. The workflow runs `node scripts/build-site.cjs`, which builds `_site/`, and deploys it to GitHub Pages at **https://ajwz.com.au**.
+A push to `main` runs `.github/workflows/pages.yml`, which runs `node scripts/build-site.cjs` and deploys `_site/` to **https://ajwz.com.au**. **Do not push to `main` without Zhen's approval.**
 
-The home page is `previews/src/pearl-rose-v2.html`, and its media come from `previews/media/`.
-
-To preview the build locally:
+Preview the build locally:
 
 ```bash
 node scripts/build-site.cjs && npx serve _site
 ```
+
+## History
+
+These files once lived in `portfolio/` inside the app repository and were moved here with `git subtree split`. The cancelled life-tree site was removed in a normal commit (`git log --grep "Remove life tree"`). Its files remain in git history.
