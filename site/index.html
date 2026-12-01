@@ -575,8 +575,12 @@ const MOODS = {
   think: { img: "think", breath: .8, sway: .6, tilt: 1.6, nod: 0 },
   confused: { img: "confused", breath: 1, sway: .8, tilt: 1.8, nod: 0 },
   pout: { img: "pout", breath: 1.4, sway: .6, tilt: .6, nod: .2, hop: .25 },
-  bye: { img: "sad", breath: .7, sway: .5, tilt: .5, nod: 0 }
+  bye: { img: "sad", breath: .7, sway: .5, tilt: .5, nod: 0 },
+  sad: { img: "sad", breath: .6, sway: .4, tilt: 1.2, nod: 0 },
+  angry: { img: "pout", breath: 1.8, sway: .4, tilt: .3, nod: 1.2, hop: .7 }
 };
+// moods the live AI may choose (chat-api) -> the chat's moods above
+const AI_MOOD = { happy: "smile", wave: "greet", talk: "talk", think: "think", scan: "scan", confused: "confused", pout: "pout", angry: "angry", sad: "sad" };
 function makePuppet(canvas) {
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: true });
   if (!gl) return null;
@@ -686,6 +690,14 @@ function pose(p, hold = 2600) {
   clearTimeout(poseTimer); show(p);
   if (p !== "idle" && hold) poseTimer = setTimeout(() => show("idle"), hold);
 }
+// play a short sequence of moods (e.g. angry -> sad), ~2.2 s each, the last one held a little longer
+function poseSeq(list) {
+  const seq = list.map((m) => AI_MOOD[m]).filter(Boolean);
+  if (!seq.length) return false;
+  clearTimeout(poseTimer);
+  const step = (i) => { show(seq[i]); poseTimer = setTimeout(() => (i + 1 < seq.length ? step(i + 1) : show("idle")), i + 1 < seq.length ? 2200 : 3400); };
+  step(0); return true;
+}
 function addMsg(text, who, node) {
   const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
   if (node && byId[node]) { const b = document.createElement("button"); b.type = "button"; b.className = "act"; b.textContent = UI[lang].show; b.addEventListener("click", () => showOnMap(node)); m.appendChild(document.createElement("br")); m.appendChild(b); }
@@ -721,16 +733,17 @@ async function live(text) {
   pose(x?.pose === "scan" ? "scan" : "think", 0);
   const t = document.createElement("div"); t.className = "msg bot"; t.innerHTML = '<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
-  let out = null;
+  let out = null, moods = [];
   try {
     const r = await fetch(CHAT_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: convo, lang }), signal: ctl.signal });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && typeof j.reply === "string" && j.reply.trim()) out = j.reply.trim();
+    if (r.ok && typeof j.reply === "string" && j.reply.trim()) { out = j.reply.trim(); moods = Array.isArray(j.moods) ? j.moods : []; }
   } catch (e) { out = null; }
   clearTimeout(timer); t.remove(); busy = false; $("ask").querySelector("button").disabled = false;
   if (!out) return scripted(text); // offline, rate-limited or declined: use the prepared answers
   addMsg(out, "bot", x?.node); remember("assistant", out);
-  setChips(x?.next?.length ? x.next : AV.start); pose(x?.pose || "talk", 3200);
+  setChips(x?.next?.length ? x.next : AV.start);
+  if (!poseSeq(moods)) pose(x?.pose || "talk", 3200); // the AI picks the expressions; keyword pose if it didn't
 }
 function ask(text) {
   addMsg(text, "me"); remember("user", text);

@@ -44,6 +44,16 @@ export function cleanMessages(input) {
   return msgs;
 }
 
+// The persona ends each reply with <moods>a,b</moods>: the avatar's expressions, in order. Take it off the text.
+export const MOODS = ["happy", "wave", "talk", "think", "scan", "confused", "pout", "angry", "sad"];
+export function splitMoods(text) {
+  let moods = [];
+  const m = text.match(/<moods>([^<]*)<\/moods>/i);
+  if (m) moods = m[1].split(/[\s,]+/).map((x) => x.toLowerCase()).filter((x) => MOODS.includes(x)).slice(0, 3);
+  const reply = text.replace(/<moods>[^<]*<\/moods>/gi, "").replace(/<\/?moods>/gi, "").trim();
+  return { reply, moods };
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), c = cors(req, env);
@@ -71,9 +81,9 @@ export default {
         messages: [...messages.slice(0, -1), { role: "user", content: `${messages[messages.length - 1].content}\n\n(Site language: ${lang === "zh" ? "Chinese" : "English"})` }]
       });
       if (res.stop_reason === "refusal") return json({ error: "declined" }, 200, c.headers);
-      const reply = res.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+      const { reply, moods } = splitMoods(res.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
       if (!reply) return json({ error: "empty" }, 502, c.headers);
-      return json({ reply }, 200, c.headers);
+      return json({ reply, moods }, 200, c.headers);
     } catch (e) {
       const status = e instanceof Anthropic.RateLimitError ? 429 : e instanceof Anthropic.APIError ? 502 : 500;
       console.log("chat error", status, e?.status ?? "", e?.name ?? "");   // no message content in logs
