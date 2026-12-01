@@ -10,7 +10,13 @@ import numpy as np
 from kokoro_onnx import Kokoro
 
 ROOT = pathlib.Path(__file__).resolve().parent
-MODEL = pathlib.Path("/home/user/tts")
+# Kokoro model files (kokoro-v1.0.onnx, voices-v1.0.bin). Set KOKORO_DIR, or put them in ../tools/tts next to
+# the repositories (the Mac layout in MAC_SETUP.md); /home/user/tts is the old cloud location.
+import os
+_CANDIDATES = [os.environ.get("KOKORO_DIR"), ROOT.parent.parent / "tools/tts", "/home/user/tts"]
+MODEL = next((pathlib.Path(p) for p in _CANDIDATES if p and (pathlib.Path(p) / "kokoro-v1.0.onnx").exists()), None)
+if MODEL is None:
+    sys.exit("Kokoro model not found: set KOKORO_DIR to the folder holding kokoro-v1.0.onnx and voices-v1.0.bin (see MAC_SETUP.md)")
 k = Kokoro(str(MODEL / "kokoro-v1.0.onnx"), str(MODEL / "voices-v1.0.bin"))
 _zh = None
 

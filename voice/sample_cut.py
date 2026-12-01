@@ -19,7 +19,13 @@ SITE = pathlib.Path(__file__).resolve().parent.parent
 REC = SITE / "media-src/recordings"
 NAR = SITE / "voice/out/sample-stt"
 RAW = REC / "sample-stt-raw.mp4"
-FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+import os
+# Overlay font: FONT env var, else the first that exists (Linux Inter, macOS system fonts).
+FONT = next((f for f in [os.environ.get("FONT"), "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf",
+             "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc",
+             "/Library/Fonts/Arial.ttf"] if f and os.path.exists(f)), None)
+if FONT is None:
+    raise SystemExit("No overlay font found: set FONT=/path/to/font.ttf")
 m = json.loads((REC / "sample-stt-markers.json").read_text())
 timings = json.loads((NAR / "timings.json").read_text())
 off = m.get("video_offset_s", 0)
