@@ -212,6 +212,10 @@ h1,h2,h3,.brand{font-family:"Inter Tight",var(--sans)}
 h1 em,footer .sig{font-family:"Inter Tight",var(--sans);font-style:normal;font-weight:600;background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow,.num,.ch .t,.panel .lbl,.st .kind,.hash{font-family:"JetBrains Mono",ui-monospace,monospace}
 nav.top{background:rgba(17,14,25,.92);border-bottom-color:#302039}
+.home{display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid rgba(131,221,235,.45);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.home:hover{border-color:#F394C7;background:rgba(243,148,199,.12);color:#F394C7}
+.home:focus-visible{outline:2px solid #83DDEB;outline-offset:2px}
+@media (max-width:760px){nav.top .wrap{gap:12px}.brand small{display:none}}
 .hero{background:radial-gradient(900px 480px at 85% -10%,rgba(128,104,217,.22),transparent 70%),radial-gradient(700px 420px at -10% 30%,rgba(67,201,160,.10),transparent 70%)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--pearl);box-shadow:none}
 .btn{background:var(--paper);color:var(--ink)}
@@ -243,6 +247,7 @@ nav.top{background:rgba(17,14,25,.92);border-bottom-color:#302039}
 <body>
 <nav class="top" aria-label="Primary">
   <div class="wrap">
+    <a class="home" href="../../index.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 2.5 4 7l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.home">Home</span></a>
     <a class="brand" href="../../index.html" aria-label="Zhen Jia, back to the home page">Zhen Jia <small data-i18n="nav.role">Technical Project Manager</small></a>
     <div class="links">
       <a href="#flow" data-i18n="nav.flow">How it works</a>
@@ -421,7 +426,7 @@ nav.top{background:rgba(17,14,25,.92);border-bottom-color:#302039}
     "hero.eyebrow": "AI 会议与交付助手 · 项目与演示",
     "hero.title": "从双语会议，到<em>经批准的交付。</em>",
     "hero.lede": "这是我主导、借助 AI 构建并亲自验证的会议与交付助手。它把中英混说的会议整理成纪要、需求、Jira 工单和负责人邮件，每一步都要由人审批后才会执行。",
-    "hero.cta1": "完整演示 · 9 个章节", "hero.cta2": "一句话如何变成工单",
+    "nav.home": "回到主页", "hero.cta1": "完整演示 · 9 个章节", "hero.cta2": "一句话如何变成工单",
     "mode.app": "真实应用", "mode.app2": "生产构建，由脚本录制", "mode.meet": "合成会议", "mode.meet2": "脚本驱动，中英双语", "mode.tr": "演示翻译", "mode.tr2": "参考数据", "mode.ai": "启发式模拟", "mode.speed": "3 分 51 秒 · 英文旁白，带字幕",
     "flow.eyebrow": "信息流", "flow.title": "一句话，一路追踪到工单", "flow.lede": "以下均为录制会议中的真实产出。每一项都保留指向原话的引用，点击引用即可查看来源。",
     "s0.h": "有人用中文说出这句话", "s0.p": "S029，来自客服。转录保留原话，并在会议进行中实时翻译。",
