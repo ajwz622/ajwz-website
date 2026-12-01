@@ -2,7 +2,7 @@
 
 Inputs (all regenerable):
   media-src/recordings/sample-stt-raw.mp4 + sample-stt-markers.json   (capture/sample-stt.cjs)
-  media-src/amda/sample-meeting.wav                                    (voice/meeting_audio.py --lines 0,1,5,6,7 --gap 0.7)
+  assets/app-demo/audio/meeting-amda-sample-30s.wav                    (voice/meeting_audio.py --lines 0,1,5,6,7 --gap 0.7)
   voice/out/sample-stt/*.wav                                           (voice/tts.py voice/sample-stt-lines.json voice/out/sample-stt)
 Output: media-src/recordings/sample-stt.mp4
 
@@ -63,7 +63,7 @@ cmd = [
     "ffmpeg", "-y", "-loglevel", "error",
     # each video piece is its own seeked input, so nothing is buffered across the concat (memory)
     "-ss", f"{max(0, B0 - 0.05):.3f}", "-t", "0.1", "-i", str(RAW),
-    "-i", str(SITE / "media-src/amda/sample-meeting.wav"),
+    "-i", str(SITE / "assets/app-demo/audio/meeting-amda-sample-30s.wav"),
     "-i", str(NAR / "stt-intro.wav"), "-i", str(NAR / "stt-mid.wav"), "-i", str(NAR / "stt-outro.wav"),
     "-ss", f"{B0:.3f}", "-t", f"{B1 - B0:.3f}", "-i", str(RAW),
     "-ss", f"{B1:.3f}", "-t", f"{t_result - B1:.3f}", "-i", str(RAW),

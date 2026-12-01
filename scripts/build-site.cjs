@@ -11,7 +11,10 @@ fs.mkdirSync(out, { recursive: true });
 
 // Home page: the current Pearl & Rose build.
 fs.copyFileSync(path.join(root, "previews/src/pearl-rose-v2.html"), path.join(out, "index.html"));
-fs.cpSync(path.join(root, "previews/media"), path.join(out, "media"), { recursive: true });
+// Its only media: the 26 s home preview (mock-mode app recording), kept in assets/app-demo.
+fs.mkdirSync(path.join(out, "media"), { recursive: true });
+fs.copyFileSync(path.join(root, "assets/app-demo/videos/home-preview-26s__mock-all.mp4"), path.join(out, "media/home-preview.mp4"));
+fs.copyFileSync(path.join(root, "assets/app-demo/videos/home-preview-26s__mock-all-poster.webp"), path.join(out, "media/home-preview-poster.webp"));
 
 // Prototypes awaiting review (noindex).
 fs.cpSync(path.join(root, "prototypes/tree"), path.join(out, "preview/tree"), { recursive: true });

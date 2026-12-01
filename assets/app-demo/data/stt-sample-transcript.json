@@ -1,0 +1,258 @@
+[
+  {
+    "id": "seg_3c9db1d172097138",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S001",
+    "seq": 1,
+    "start_ms": 570,
+    "end_ms": 1560,
+    "speaker_label": "Speaker 1",
+    "text": "Thanks for joining.",
+    "language": "en",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-0#0",
+    "flags": [],
+    "created_at": "2026-11-30T17:04:38.592Z",
+    "updated_at": "2026-11-30T17:04:38.592Z",
+    "translations": {
+      "zh": {
+        "id": "trn_11d4800b82738ebd",
+        "segment_id": "seg_3c9db1d172097138",
+        "segment_version": 1,
+        "target_language": "zh",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:04:58.842Z"
+      }
+    }
+  },
+  {
+    "id": "seg_671e1757d2616daf",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S002",
+    "seq": 2,
+    "start_ms": 2040,
+    "end_ms": 5280,
+    "speaker_label": "Speaker 1",
+    "text": "First topic, refund rules for points redemption orders.",
+    "language": "en",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-0#1",
+    "flags": [],
+    "created_at": "2026-11-30T17:04:38.594Z",
+    "updated_at": "2026-11-30T17:04:38.594Z",
+    "translations": {
+      "zh": {
+        "id": "trn_167225232b5a9499",
+        "segment_id": "seg_671e1757d2616daf",
+        "segment_version": 1,
+        "target_language": "zh",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:04:58.849Z"
+      }
+    }
+  },
+  {
+    "id": "seg_a481035c838fa11d",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S003",
+    "seq": 3,
+    "start_ms": 5760,
+    "end_ms": 7470,
+    "speaker_label": "Speaker 1",
+    "text": "The existing ticket is AMDA-1.",
+    "language": "en",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-0#2",
+    "flags": [],
+    "created_at": "2026-11-30T17:04:38.595Z",
+    "updated_at": "2026-11-30T17:04:38.595Z",
+    "translations": {
+      "zh": {
+        "id": "trn_d799d4ee5d20d772",
+        "segment_id": "seg_a481035c838fa11d",
+        "segment_version": 1,
+        "target_language": "zh",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:04:58.850Z"
+      }
+    }
+  },
+  {
+    "id": "seg_6fb82e4fdc1c3794",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S004",
+    "seq": 4,
+    "start_ms": 8330,
+    "end_ms": 12290,
+    "speaker_label": "Speaker 1",
+    "text": "And the one现在只覆盖 full cancellation, partial refund 还没有做",
+    "language": "zh",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-1#0",
+    "flags": [],
+    "created_at": "2026-11-30T17:04:58.838Z",
+    "updated_at": "2026-11-30T17:04:58.838Z",
+    "translations": {
+      "en": {
+        "id": "trn_6cc5ff23b01f47cc",
+        "segment_id": "seg_6fb82e4fdc1c3794",
+        "segment_version": 1,
+        "target_language": "en",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:04:58.874Z"
+      }
+    }
+  },
+  {
+    "id": "seg_41406cf2067729d4",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S005",
+    "seq": 5,
+    "start_ms": 13160,
+    "end_ms": 15980,
+    "speaker_label": "Speaker 1",
+    "text": "我建议客服可以直接手动退款",
+    "language": "zh",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-1#1",
+    "flags": [],
+    "created_at": "2026-11-30T17:04:58.839Z",
+    "updated_at": "2026-11-30T17:04:58.839Z",
+    "translations": {
+      "en": {
+        "id": "trn_640c3e689c2bf0ba",
+        "segment_id": "seg_41406cf2067729d4",
+        "segment_version": 1,
+        "target_language": "en",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:04:58.875Z"
+      }
+    }
+  },
+  {
+    "id": "seg_ef290d665d38f6f3",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S006",
+    "seq": 6,
+    "start_ms": 16000,
+    "end_ms": 17500,
+    "speaker_label": "Speaker 1",
+    "text": "积分不用走审批",
+    "language": "zh",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-2#0",
+    "flags": [],
+    "created_at": "2026-11-30T17:05:23.244Z",
+    "updated_at": "2026-11-30T17:05:23.244Z",
+    "translations": {
+      "en": {
+        "id": "trn_9308b0b2c9597d86",
+        "segment_id": "seg_ef290d665d38f6f3",
+        "segment_version": 1,
+        "target_language": "en",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:05:23.251Z"
+      }
+    }
+  },
+  {
+    "id": "seg_7a4193fba4bfe42a",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S007",
+    "seq": 7,
+    "start_ms": 18370,
+    "end_ms": 23080,
+    "speaker_label": "Speaker 1",
+    "text": "这个不行没有审批的手动,退积分有合规风险这个方案我们否决。",
+    "language": "zh",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-2#1",
+    "flags": [],
+    "created_at": "2026-11-30T17:05:23.245Z",
+    "updated_at": "2026-11-30T17:05:23.245Z",
+    "translations": {
+      "en": {
+        "id": "trn_7b4731f62e9a98af",
+        "segment_id": "seg_7a4193fba4bfe42a",
+        "segment_version": 1,
+        "target_language": "en",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:05:23.252Z"
+      }
+    }
+  },
+  {
+    "id": "seg_d322041bc60f7f0a",
+    "meeting_id": "mtg_b1a700b73c8663cd",
+    "ref": "S008",
+    "seq": 8,
+    "start_ms": 24000,
+    "end_ms": 28800,
+    "speaker_label": "Speaker 1",
+    "text": "Agreed. Decision. Manual refunds must be approved by a CS supervisor.",
+    "language": "en",
+    "status": "final",
+    "version": 1,
+    "source": "stt:whisper-medium",
+    "client_key": "mic-1796058222251-3#0",
+    "flags": [],
+    "created_at": "2026-11-30T17:05:35.151Z",
+    "updated_at": "2026-11-30T17:05:35.151Z",
+    "translations": {
+      "zh": {
+        "id": "trn_a9e6861ff0d0feb0",
+        "segment_id": "seg_d322041bc60f7f0a",
+        "segment_version": 1,
+        "target_language": "zh",
+        "text": null,
+        "status": "unavailable",
+        "provider": "mock",
+        "error": "Machine translation is not configured (mock mode only has reference translations for the synthetic demo scenarios). Set ANTHROPIC_API_KEY to enable translation.",
+        "flags": [],
+        "created_at": "2026-11-30T17:05:35.155Z"
+      }
+    }
+  }
+]

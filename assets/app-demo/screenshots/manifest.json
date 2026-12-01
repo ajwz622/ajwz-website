@@ -8,7 +8,7 @@
   "notes": "All screens are from the running application with synthetic demo data; Jira, Confluence, email and AI run in clearly labelled MOCK mode.",
   "assets": [
     {
-      "file": "media/screens/live-replay.png",
+      "file": "live-replay.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_9c8a8f732bb0b4ac",
       "ui_language": "en",
@@ -25,7 +25,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/transcript-bilingual.png",
+      "file": "transcript-bilingual.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=live",
       "ui_language": "en",
@@ -35,7 +35,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/home.png",
+      "file": "home.png",
       "kind": "screenshot",
       "page": "/#/",
       "ui_language": "en",
@@ -45,7 +45,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/summary.png",
+      "file": "summary.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=summary",
       "ui_language": "en",
@@ -55,7 +55,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/mindmap.png",
+      "file": "mindmap.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=summary",
       "ui_language": "en",
@@ -65,17 +65,17 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/actions-owners.png",
+      "file": "actions-owners.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=actions",
       "ui_language": "en",
-      "shows": "Speaker identities confirmed by a human; action items with explicit owners, pending assignment, and due dates resolved from 'next Friday / 下周五'",
+      "shows": "Speaker identities confirmed by a human; action items with explicit owners, pending assignment, and due dates resolved from 'next Friday / \u4e0b\u5468\u4e94'",
       "source": "real application UI (production build)",
       "data": "synthetic demo data, mock external services",
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/requirements.png",
+      "file": "requirements.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=requirements",
       "ui_language": "en",
@@ -85,7 +85,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/source-drawer.png",
+      "file": "source-drawer.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=requirements",
       "ui_language": "en",
@@ -95,7 +95,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/jira-candidates.png",
+      "file": "jira-candidates.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=jira",
       "ui_language": "en",
@@ -105,7 +105,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/jira-diff.png",
+      "file": "jira-diff.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=jira",
       "ui_language": "en",
@@ -115,7 +115,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/emails.png",
+      "file": "emails.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=emails",
       "ui_language": "en",
@@ -125,7 +125,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/confluence-preview.png",
+      "file": "confluence-preview.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=confluence",
       "ui_language": "en",
@@ -135,7 +135,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/execution-blocked.png",
+      "file": "execution-blocked.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=jira",
       "ui_language": "en",
@@ -145,7 +145,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/approvals-audit.png",
+      "file": "approvals-audit.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=approvals",
       "ui_language": "en",
@@ -155,7 +155,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/evaluation.png",
+      "file": "evaluation.png",
       "kind": "screenshot",
       "page": "/#/evaluation",
       "ui_language": "en",
@@ -165,7 +165,7 @@
       "commit": "5d8c94d"
     },
     {
-      "file": "media/screens/requirements-zh.png",
+      "file": "requirements-zh.png",
       "kind": "screenshot",
       "page": "/#/m/mtg_0b5a9b5512a4e9de?tab=requirements",
       "ui_language": "zh",
@@ -177,7 +177,7 @@
     {
       "file": "media-src/recordings/02-review-approve-execute.webm",
       "kind": "recording",
-      "shows": "Finalize → requirements → open citation → request/approve Jira update → execution blocked → resolve question → execute → per-recipient emails",
+      "shows": "Finalize \u2192 requirements \u2192 open citation \u2192 request/approve Jira update \u2192 execution blocked \u2192 resolve question \u2192 execute \u2192 per-recipient emails",
       "data": "synthetic",
       "commit": "5d8c94d"
     }

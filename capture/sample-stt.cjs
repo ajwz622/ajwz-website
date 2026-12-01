@@ -12,8 +12,8 @@
  *
  * Prerequisites:
  *   - Whisper server running: WHISPER_MODEL=medium python tools/whisper-server/server.py (in the app repo)
- *   - media-src/amda/sample-meeting.wav built by:
- *       python voice/meeting_audio.py <app>/data/demo/scenarios/points-refund-amda.json media-src/amda/sample-meeting.wav --lines 0,1,5,6,7 --gap 0.7
+ *   - assets/app-demo/audio/meeting-amda-sample-30s.wav (committed; rebuild with
+ *       python voice/meeting_audio.py <app>/data/demo/scenarios/points-refund-amda.json assets/app-demo/audio/meeting-amda-sample-30s.wav --lines 0,1,5,6,7 --gap 0.7)
  *   - ANTHROPIC_API_KEY in the environment for real translation (without it the run is labelled AI=mock and
  *     translations will be missing, because the mock provider only knows the scripted reference text).
  * Usage: APP_DIR=../ai-meeting-delivery-assistant node capture/sample-stt.cjs
@@ -29,7 +29,7 @@ if (!fs.existsSync(path.join(ROOT, "server/index.ts"))) throw new Error(`App che
 const WORK = path.join(SITE, "var/sample-stt");
 const FRAMES = path.join(WORK, "frames");
 const OUT_DIR = path.join(SITE, "media-src/recordings");
-const SRC_WAV = path.join(SITE, "media-src/amda/sample-meeting.wav");
+const SRC_WAV = path.join(SITE, "assets/app-demo/audio/meeting-amda-sample-30s.wav");
 const PORT = 8899;
 const BASE = `http://127.0.0.1:${PORT}`;
 const STT_URL = process.env.STT_LOCAL_URL || "http://127.0.0.1:8765";

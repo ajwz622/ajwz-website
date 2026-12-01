@@ -4,7 +4,7 @@
  * - Starts the app (production build) on a fresh, throw-away database seeded only with
  *   SYNTHETIC demo data. All external services run in MOCK mode (no credentials are used).
  * - Drives the normal user interface with Playwright (no DOM manipulation of results).
- * - Writes PNG screenshots (2x) to public/media/screens, WebM recordings to
+ * - Writes PNG screenshots (2x) to assets/app-demo/screenshots, WebM recordings to
  *   media-src/recordings, and a manifest with what each asset shows.
  *
  * Usage (from repo root, after `npm run build`):  APP_DIR=../ai-meeting-delivery-assistant node capture/capture.cjs
@@ -19,7 +19,7 @@ const path = require("node:path");
 const SITE = path.resolve(__dirname, "..");
 const ROOT = path.resolve(process.env.APP_DIR || path.join(SITE, "../ai-meeting-delivery-assistant"));
 if (!fs.existsSync(path.join(ROOT, "server/index.ts"))) throw new Error(`App checkout not found at ${ROOT}; set APP_DIR`);
-const OUT = path.join(SITE, "public/media/screens");
+const OUT = path.join(SITE, "assets/app-demo/screenshots");
 const REC = path.join(SITE, "media-src/recordings");
 const DATA = path.join(SITE, "var/capture-db");
 const PORT = 8899;
@@ -33,7 +33,7 @@ async function shot(page, name, shows, opts = {}) {
   const file = path.join(OUT, `${name}.png`);
   if (opts.clip) await page.screenshot({ path: file, clip: opts.clip });
   else await page.screenshot({ path: file, fullPage: Boolean(opts.full) });
-  manifest.push({ file: `media/screens/${name}.png`, kind: "screenshot", page: page.url().replace(BASE, ""), ui_language: opts.lang ?? "en", shows, source: "real application UI (production build)", data: "synthetic demo data, mock external services", commit });
+  manifest.push({ file: `${name}.png`, kind: "screenshot", page: page.url().replace(BASE, ""), ui_language: opts.lang ?? "en", shows, source: "real application UI (production build)", data: "synthetic demo data, mock external services", commit });
   console.log("  ✓", name);
 }
 const api = (page, method, url, body) => page.evaluate(async ([m, u, b]) => (await fetch(u, { method: m, headers: { "Content-Type": "application/json" }, body: b ? JSON.stringify(b) : undefined })).json(), [method, url, body]);
@@ -237,7 +237,7 @@ async function main() {
   } finally {
     try { process.kill(-server.pid, "SIGTERM"); } catch {}
   }
-  fs.writeFileSync(path.join(SITE, "media-src/manifest.json"), JSON.stringify({ captured_at: new Date().toISOString(), app_commit: commit, viewport: VIEW, notes: "All screens are from the running application with synthetic demo data; Jira, Confluence, email and AI run in clearly labelled MOCK mode.", assets: manifest }, null, 2));
+  fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify({ captured_at: new Date().toISOString(), app_commit: commit, viewport: VIEW, notes: "All screens are from the running application with synthetic demo data; Jira, Confluence, email and AI run in clearly labelled MOCK mode.", assets: manifest }, null, 2));
   console.log(`done: ${manifest.length} assets`);
 }
 main().catch((e) => {
