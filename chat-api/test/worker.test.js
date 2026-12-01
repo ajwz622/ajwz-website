@@ -14,7 +14,7 @@ const mock = http.createServer((req, res) => {
 });
 await new Promise((r) => mock.listen(0, r));
 process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${mock.address().port}`;
-const { default: worker, cleanMessages } = await import("../src/index.js");
+const { default: worker, cleanMessages } = await import(process.env.WORKER || "../src/index.js");
 const env = { ANTHROPIC_API_KEY: "test-key", ALLOWED_ORIGINS: "https://ajwz.com.au", MODEL: "claude-opus-5-5" };
 const call = (body, origin = "https://ajwz.com.au", method = "POST", ip = "1.1.1.1") =>
   worker.fetch(new Request("https://w.example/chat", { method, headers: { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": ip }, body: method === "POST" ? JSON.stringify(body) : undefined }), env);

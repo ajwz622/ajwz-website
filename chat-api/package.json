@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node test/worker.test.js"
+    "test": "node test/worker.test.js",
+    "bundle": "npx -y esbuild@0.24.2 src/index.js --bundle --format=esm --platform=browser --conditions=workerd,worker,browser --target=es2022 --minify --legal-comments=none --outfile=dist/worker.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0"

@@ -21,7 +21,7 @@ function limited(ip) {
 
 function cors(req, env) {
   const origin = req.headers.get("Origin") || "";
-  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const allowed = (env.ALLOWED_ORIGINS || "https://ajwz.com.au,https://www.ajwz.com.au,http://localhost:3000").split(",").map((s) => s.trim()).filter(Boolean);
   return {
     ok: allowed.includes(origin),
     headers: { "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : "null", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin" }

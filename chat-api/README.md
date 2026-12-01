@@ -28,7 +28,11 @@ browser chat ──POST /chat──▶ Worker (holds ANTHROPIC_API_KEY) ──�
 - **Fallback in the page:** if the Worker is unreachable, rate-limited or declines, the page answers from the scripted answers in `content/avatar.json`. The visitor still gets a reply.
 - **Disclosure:** the chat note changes to say replies are live AI, can be wrong, and go to Anthropic's Claude.
 
-## Deploy (about 10 minutes, once)
+## Deploy without a terminal (easiest)
+
+See **[DEPLOY_zh.md](DEPLOY_zh.md)**: paste the single file `dist/worker.js` into the Cloudflare dashboard, then add the key as a secret. `dist/worker.js` is the whole Worker (persona and SDK included), built with `npm run bundle`; rebuild it after content changes.
+
+## Deploy with a terminal (about 10 minutes, once)
 
 You need a free Cloudflare account and your Anthropic API key. Run these on your own computer:
 
