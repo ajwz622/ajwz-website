@@ -270,16 +270,17 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 
 <script id="mindmap-data" type="application/json">__MINDMAP_JSON__</script>
 <script id="avatar-data" type="application/json">__AVATAR_JSON__</script>
+<script id="chat-config" type="application/json">__CHAT_JSON__</script>
 <script>
 {
 const DATA = JSON.parse(document.getElementById("mindmap-data").textContent);
 const UI = {
   en: { skip:"Skip to the mind map", role:"· Technical Project Manager", topProject:"AI project", fit:"Fit", reset:"Collapse", hint:"Click a node to branch out · drag to pan · Ctrl/pinch to zoom · arrow keys move",
     avTitle:"Chat with my AI avatar", avSub:"Ask me anything about work, like how I handle a delay", credit:"Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.",
-    tvCap:"61 s motion trailer with sound. Real app screens with a synthetic meeting.", chatTitle:"Zhen's AI avatar", chatNote:"Answers in my voice, written in advance from my verified profile. Not a live AI model; nothing you type is stored.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
+    tvCap:"61 s motion trailer with sound. Real app screens with a synthetic meeting.", chatTitle:"Zhen's AI avatar", chatNote:"Answers in my voice, written in advance from my verified profile. Not a live AI model; nothing you type is stored.", chatNoteLive:"Live AI replies in my voice, generated from my verified profile. It can get things wrong, so check anything important with me. Your messages go to Anthropic's Claude to write the reply; this site doesn't store them.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
   zh: { skip:"跳到思维导图", role:"· 技术项目经理", topProject:"AI 项目", fit:"适应画面", reset:"收起", hint:"点击节点逐级展开 · 拖动平移 · Ctrl/双指缩放 · 方向键移动",
     avTitle:"和我的 AI 分身聊聊", avSub:"问我工作上的事，比如项目延期怎么办", credit:"借助 AI 制作，由 Zhen Jia 主导、审阅和验证。AI 分身为 AI 生成的形象。",
-    tvCap:"61 秒动态宣传片，有声。真实应用画面 + 合成会议。", chatTitle:"Zhen 的 AI 分身", chatNote:"用我的口吻、根据已核实资料预先写好的回答。不是实时 AI 模型，也不会保存你输入的内容。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
+    tvCap:"61 秒动态宣传片，有声。真实应用画面 + 合成会议。", chatTitle:"Zhen 的 AI 分身", chatNote:"用我的口吻、根据已核实资料预先写好的回答。不是实时 AI 模型，也不会保存你输入的内容。", chatNoteLive:"由 AI 根据我已核实的资料、用我的口吻实时回复，可能会出错，重要的事请直接和我确认。你的消息会发送给 Anthropic 的 Claude 来生成回复，本网站不保存。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
 };
 const BRANCH_COL = ["#43C9A0", "#F394C7", "#83DDEB", "#8068D9", "#43C9A0", "#F394C7", "#83DDEB"];
 let lang = "en"; try { lang = localStorage.getItem("pr-lang") === "zh" ? "zh" : "en"; } catch {}
@@ -668,6 +669,10 @@ const AV = JSON.parse(document.getElementById("avatar-data").textContent);
 const byIntent = Object.fromEntries(AV.intents.map((x) => [x.id, x]));
 const log = $("log"), chips = $("chips"), chat = $("chat"), fig = $("fig");
 let poseTimer = null, fbIx = 0;
+// live AI chat (content/chat.json -> endpoint of chat-api/, the Cloudflare Worker); empty = scripted answers only
+const CHAT_API = (JSON.parse(document.getElementById("chat-config").textContent).endpoint || "").trim();
+const convo = []; // {role, content} sent to the live chat so it remembers the conversation
+const remember = (role, content) => { if (convo.length && convo[convo.length - 1].role === role) convo[convo.length - 1].content += "\n" + content; else convo.push({ role, content }); if (convo.length > 16) convo.splice(0, convo.length - 16); };
 // pose: idle | greet | smile | scan | think | talk | bye — swaps the figure and plays a short motion
 let puppet = null;
 try { puppet = makePuppet($("puppet")); } catch (e) { puppet = null; }
@@ -692,7 +697,7 @@ function reply(x) {
   pose(x.pose === "think" || x.pose === "confused" ? "think" : x.pose === "scan" ? "scan" : "talk", 0);
   const t = document.createElement("div"); t.className = "msg bot"; t.innerHTML = '<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
   const delay = reduce.matches ? 0 : Math.min(1400, 500 + L(x.a).length * 2);
-  setTimeout(() => { t.remove(); addMsg(L(x.a), "bot", x.node); setChips(x.next || []); pose(x.pose || "talk", 3200); }, delay);
+  setTimeout(() => { t.remove(); addMsg(L(x.a), "bot", x.node); remember("assistant", L(x.a)); setChips(x.next || []); pose(x.pose || "talk", 3200); }, delay);
 }
 const escRe = (x) => x.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&");
 function match(text) {
@@ -702,15 +707,38 @@ function match(text) {
   AV.intents.forEach((x) => { const sc = x.keys.reduce((a, w) => a + (hit(w) ? w.length + 2 : 0), 0); if (sc > score) { score = sc; best = x; } });
   return best;
 }
-function ask(text) {
-  addMsg(text, "me");
+function scripted(text) {
   const x = match(text);
   if (x) return reply(x);
   const fb = AV.fallback[fbIx++ % AV.fallback.length];
   reply({ a: fb, pose: "confused", next: AV.fallbackNext });
 }
-chips.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const x = byIntent[b.dataset.i]; if (x.id === "trailer") { chat.close(); openTrailer(); return; } addMsg(b.textContent, "me"); reply(x); });
-$("ask").addEventListener("submit", (e) => { e.preventDefault(); const v = $("q").value.trim(); if (!v) return; $("q").value = ""; ask(v); });
+let busy = false;
+async function live(text) {
+  // the keyword match still picks the pose, the map link and the next chips; the words come from the AI
+  const x = match(text);
+  busy = true; $("ask").querySelector("button").disabled = true;
+  pose(x?.pose === "scan" ? "scan" : "think", 0);
+  const t = document.createElement("div"); t.className = "msg bot"; t.innerHTML = '<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+  let out = null;
+  try {
+    const r = await fetch(CHAT_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: convo, lang }), signal: ctl.signal });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && typeof j.reply === "string" && j.reply.trim()) out = j.reply.trim();
+  } catch (e) { out = null; }
+  clearTimeout(timer); t.remove(); busy = false; $("ask").querySelector("button").disabled = false;
+  if (!out) return scripted(text); // offline, rate-limited or declined: use the prepared answers
+  addMsg(out, "bot", x?.node); remember("assistant", out);
+  setChips(x?.next?.length ? x.next : AV.start); pose(x?.pose || "talk", 3200);
+}
+function ask(text) {
+  addMsg(text, "me"); remember("user", text);
+  if (CHAT_API) return live(text);
+  scripted(text);
+}
+chips.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const x = byIntent[b.dataset.i]; if (x.id === "trailer") { chat.close(); openTrailer(); return; } addMsg(b.textContent, "me"); remember("user", b.textContent); reply(x); });
+$("ask").addEventListener("submit", (e) => { e.preventDefault(); const v = $("q").value.trim(); if (!v || busy) return; $("q").value = ""; ask(v); });
 $("q").addEventListener("input", () => { if (fig.dataset.pose === "idle") pose("talk", 900); });
 $("openChat").addEventListener("click", () => {
   chat.showModal(); puppet?.start(reduce.matches); pose("greet", 2800);
@@ -732,7 +760,7 @@ function showOnMap(id) {
 function renderStatic() {
   const u = UI[lang];
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  document.querySelectorAll("[data-t]").forEach((el) => { const v = u[el.dataset.t]; if (v != null) el.textContent = v; });
+  document.querySelectorAll("[data-t]").forEach((el) => { const k = el.dataset.t === "chatNote" && CHAT_API ? "chatNoteLive" : el.dataset.t; const v = u[k]; if (v != null) el.textContent = v; });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("q").placeholder = u.q;
 }

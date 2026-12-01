@@ -28,6 +28,7 @@ Start with `HANDOFF.md` (state and next steps), then `PROJECT_BRIEF.md` (require
 | `video/` | Remotion compositions cut from the real app recording: `HomePreview`, `VoiceSampleEN`, `VoiceSampleZH` |
 | `docs/` | App demo docs: `FULL_DEMO_SCRIPT.md` (17 chapters, EN and ZH), `DEMO_STORYBOARD.md`, `FEATURE_EVIDENCE.md`, `INTEGRATIONS.md` |
 | `site/` | `index.html`: the home page (v2: multi-level mind map and AI-avatar chat; `content/mindmap.json` is injected at build time). `projects/ai-meeting-delivery-assistant/index.html`: the app detail and demo page, the former home page, unchanged except for its brand link. `404.html`. |
+| `chat-api/` | Optional **live AI chat** for the avatar: Cloudflare Worker holding the Anthropic key; persona from `scripts/build-persona.cjs`; endpoint set in `content/chat.json` (empty = scripted only). See `chat-api/README.md` |
 | `scripts/build-site.cjs` | Builds `_site/` from `site/`: injects the profile, copies the trailer and poster, the avatar and the project page's media, and fails if any local reference is missing |
 | `perf/scroll-perf.cjs` | Generic scroll-performance probe (Playwright, CPU throttle) |
 | `.claude/skills/` | Design and presentation skills (sources in `SOURCES.md`) |

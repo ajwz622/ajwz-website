@@ -1,0 +1,4 @@
+{
+  "_source": "Live AI chat for the avatar. Set endpoint to the deployed chat-api Worker URL ending in /chat (see chat-api/README.md). Empty = the scripted answers in content/avatar.json only.",
+  "endpoint": ""
+}

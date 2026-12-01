@@ -1,0 +1,17 @@
+{
+  "name": "ajwz-chat-api",
+  "private": true,
+  "type": "module",
+  "description": "Live AI chat for the avatar on ajwz.com.au: a Cloudflare Worker that keeps the Anthropic API key server-side.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/worker.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -17,7 +17,12 @@ if (!home.includes("__MINDMAP_JSON__")) throw new Error("site/index.html: missin
 const avatar = JSON.parse(fs.readFileSync(path.join(root, "content/avatar.json"), "utf8"));
 if (!home.includes("__AVATAR_JSON__")) throw new Error("site/index.html: missing __AVATAR_JSON__ placeholder");
 const safe = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
-fs.writeFileSync(path.join(out, "index.html"), home.replace("__MINDMAP_JSON__", () => safe(mindmap)).replace("__AVATAR_JSON__", () => safe(avatar)));
+// live AI chat endpoint (chat-api/ Worker URL); empty keeps the scripted answers only
+const chatCfg = JSON.parse(fs.readFileSync(path.join(root, "content/chat.json"), "utf8"));
+if (chatCfg.endpoint && !/^https:\/\/[^\s"']+$/.test(chatCfg.endpoint)) throw new Error("content/chat.json: endpoint must be an https URL or empty");
+if (!home.includes("__CHAT_JSON__")) throw new Error("site/index.html: missing __CHAT_JSON__ placeholder");
+require("child_process").execFileSync(process.execPath, [path.join(__dirname, "build-persona.cjs"), "--check"], { stdio: "inherit" });
+fs.writeFileSync(path.join(out, "index.html"), home.replace("__MINDMAP_JSON__", () => safe(mindmap)).replace("__AVATAR_JSON__", () => safe(avatar)).replace("__CHAT_JSON__", () => safe({ endpoint: chatCfg.endpoint || "" })));
 const media = path.join(out, "media");
 fs.mkdirSync(media, { recursive: true });
 const demo = path.join(root, "assets/app-demo/videos");

@@ -1,0 +1,13 @@
+# Cloudflare Worker for the avatar's live chat. Deploy: see README.md in this folder.
+name = "ajwz-chat-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Pages allowed to call the chat (comma-separated). Add a preview origin here if you need one.
+ALLOWED_ORIGINS = "https://ajwz.com.au,https://www.ajwz.com.au,http://localhost:3000,http://localhost:8080"
+# Model for the replies (see README.md for cost).
+MODEL = "claude-opus-5-5"
+
+# Secret (never in this file): wrangler secret put ANTHROPIC_API_KEY
