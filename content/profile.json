@@ -1,55 +1,67 @@
 {
-  "_source": "Verified copy approved by Zhen in the (now cancelled) life-tree site, extracted 2026-12-01 from prototypes/tree3d/index.html before deletion. Facts only; no visual design. Keep EN and ZH in sync.",
+  "_source": "Verified copy approved by Zhen in the (now cancelled) life-tree site, extracted 2026-12-01 from prototypes/tree3d/index.html before deletion. Facts only; no visual design. Keep EN and ZH in sync. Japanese (ja) added 2026-12-01 as a translation of the same facts.",
   "name": "Zhen Jia",
   "positioning": {
     "en": "Technical Project Manager with strong applied-AI capability",
     "zh": "具备出色 AI 应用能力的技术项目经理",
-    "note": "Positioning confirmed 2026-12-01. Title alone: Technical Project Manager / 技术项目经理."
+    "note": "Positioning confirmed 2026-12-01. Title alone: Technical Project Manager / 技术项目经理.",
+    "ja": "AI活用に強いテクニカル・プロジェクトマネージャー"
   },
   "tagline": {
     "en": "Structured thinking. Clear communication. AI-enabled delivery.",
-    "zh": "思路清晰，沟通直接，用 AI 推动交付。"
+    "zh": "思路清晰，沟通直接，用 AI 推动交付。",
+    "ja": "構造的に考え、明確に伝え、AIで届ける。"
   },
   "lede": {
     "en": "I turn complex business needs into coordinated delivery, and use AI to build practical tools that support the process.",
-    "zh": "我把复杂的业务需求转化为协调有序的交付，并用 AI 构建支持这个过程的实用工具。"
+    "zh": "我把复杂的业务需求转化为协调有序的交付，并用 AI 构建支持这个过程的实用工具。",
+    "ja": "複雑なビジネス要件を連携の取れたデリバリーへと形にし、そのプロセスを支える実用的なツールをAIで作ります。"
   },
   "location_languages_type": {
-    "en": "Sydney, Australia · English & 中文 · ESTJ",
-    "zh": "澳大利亚悉尼 · English & 中文 · ESTJ"
+    "en": "Sydney, Australia · English · 中文 · 日本語 · ESTJ",
+    "zh": "澳大利亚悉尼 · English · 中文 · 日本語 · ESTJ",
+    "ja": "オーストラリア・シドニー · English · 中文 · 日本語 · ESTJ"
   },
   "skill_tags": [
     {
       "en": "Technical delivery",
-      "zh": "技术交付"
+      "zh": "技术交付",
+      "ja": "技術デリバリー"
     },
     {
       "en": "Business analysis",
-      "zh": "业务分析"
+      "zh": "业务分析",
+      "ja": "業務分析"
     },
     {
       "en": "Cross-functional coordination",
-      "zh": "跨团队协调"
+      "zh": "跨团队协调",
+      "ja": "部門横断の調整"
     },
     {
       "en": "Jira workflow design",
-      "zh": "Jira 流程设计"
+      "zh": "Jira 流程设计",
+      "ja": "Jiraワークフロー設計"
     },
     {
       "en": "AI-assisted building",
-      "zh": "AI 辅助构建"
+      "zh": "AI 辅助构建",
+      "ja": "AIを活用した開発"
     },
     {
       "en": "Client management",
-      "zh": "客户管理"
+      "zh": "客户管理",
+      "ja": "クライアント管理"
     },
     {
       "en": "Priorities & change",
-      "zh": "优先级与变更"
+      "zh": "优先级与变更",
+      "ja": "優先順位と変更管理"
     },
     {
       "en": "Risk & quality",
-      "zh": "风险与质量"
+      "zh": "风险与质量",
+      "ja": "リスクと品質"
     }
   ],
   "experience": [
@@ -59,20 +71,24 @@
       "title": "Education & foundations",
       "heading": {
         "en": "Technology, business sense and two working languages",
-        "zh": "技术、业务理解和双语沟通"
+        "zh": "技术、业务理解和双语沟通",
+        "ja": "技術、ビジネス感覚、そして複数言語でのコミュニケーション"
       },
       "facts": [
         {
           "en": "Bachelor of Computer Science (Information Systems), University of Sydney, 2019",
-          "zh": "悉尼大学计算机科学学士（信息系统方向），2019"
+          "zh": "悉尼大学计算机科学学士（信息系统方向），2019",
+          "ja": "シドニー大学 コンピュータサイエンス学士（情報システム専攻）、2019年"
         },
         {
           "en": "English and Mandarin fluent; Japanese conversational",
-          "zh": "英语、普通话流利；日语可日常交流"
+          "zh": "英语、普通话流利；日语可日常交流",
+          "ja": "英語・中国語（普通話）は流暢、日本語は日常会話レベル"
         },
         {
           "en": "Hands-on with SQL, Postman, Power BI and Git, so I can talk with developers in their own terms",
-          "zh": "会用 SQL、Postman、Power BI 和 Git，能用开发者的语言沟通"
+          "zh": "会用 SQL、Postman、Power BI 和 Git，能用开发者的语言沟通",
+          "ja": "SQL、Postman、Power BI、Gitを実務で使い、開発者と同じ言葉で話せる"
         }
       ]
     },
@@ -82,16 +98,19 @@
       "title": "Programmer Analyst · LifeByte Systems",
       "sub": {
         "en": "Fintech software for trading clients",
-        "zh": "面向交易客户的金融科技软件"
+        "zh": "面向交易客户的金融科技软件",
+        "ja": "トレーディング顧客向けフィンテックソフトウェア"
       },
       "facts": [
         {
           "en": "Started close to the code, learning how requirements turn into systems",
-          "zh": "从靠近代码的位置起步，理解需求如何变成系统"
+          "zh": "从靠近代码的位置起步，理解需求如何变成系统",
+          "ja": "コードに近い立場から始め、要件がシステムになる過程を学ぶ"
         },
         {
           "en": "Promoted to Project Manager (Technical) within six months",
-          "zh": "六个月内晋升为技术项目经理"
+          "zh": "六个月内晋升为技术项目经理",
+          "ja": "6か月以内にプロジェクトマネージャー（テクニカル）へ昇進"
         }
       ]
     },
@@ -101,42 +120,51 @@
       "title": "Project Manager (Technical) · LifeByte Systems",
       "sub": {
         "en": "Key client: TMGM · loyalty and rewards",
-        "zh": "主要客户：TMGM · 积分与奖励"
+        "zh": "主要客户：TMGM · 积分与奖励",
+        "ja": "主要顧客：TMGM · ロイヤルティ・リワード"
       },
       "facts": [
         {
           "en": "Delivered TMGM's loyalty and rewards platform in just over three months with 5–6 developers and 2 designers: points earning, conversion, redemption, inventory and approvals",
-          "zh": "带领 5–6 名开发和 2 名设计，用三个多月交付 TMGM 积分与奖励平台：积分获取、兑换、商品兑换、库存与审批"
+          "zh": "带领 5–6 名开发和 2 名设计，用三个多月交付 TMGM 积分与奖励平台：积分获取、兑换、商品兑换、库存与审批",
+          "ja": "開発者5〜6名・デザイナー2名と、TMGMのロイヤルティ／リワード基盤を3か月強で納品：ポイント付与、交換、引き換え、在庫、承認"
         },
         {
           "en": "Turned sales, marketing and risk requirements into points rules and solutions",
-          "zh": "把销售、市场和风控的需求转化为积分规则和解决方案"
+          "zh": "把销售、市场和风控的需求转化为积分规则和解决方案",
+          "ja": "営業・マーケティング・リスク部門の要件をポイントルールとソリューションに落とし込む"
         },
         {
           "en": "Found calculation errors and API / front-end mismatches before launch, coordinated the fixes and still launched on schedule",
-          "zh": "上线前发现计算错误以及接口与前端不一致的问题，协调修复后仍按期上线"
+          "zh": "上线前发现计算错误以及接口与前端不一致的问题，协调修复后仍按期上线",
+          "ja": "リリース前に計算ミスとAPI／フロントエンドの不整合を発見し、修正を調整したうえで予定どおりリリース"
         },
         {
           "en": "Designed Jira boards, workflows and automated task allocation used by four PMs and all project staff, still in use after I left",
-          "zh": "设计 Jira 看板、流程和自动分派，供四位项目经理及全体项目成员使用，离职后仍在沿用"
+          "zh": "设计 Jira 看板、流程和自动分派，供四位项目经理及全体项目成员使用，离职后仍在沿用",
+          "ja": "PM4名と全プロジェクトメンバーが使うJiraボード、ワークフロー、自動タスク割り当てを設計。退職後も使われ続けている"
         },
         {
           "en": "Handled 2–3 enhancement requests a week after launch",
-          "zh": "上线后每周处理 2–3 个优化需求"
+          "zh": "上线后每周处理 2–3 个优化需求",
+          "ja": "リリース後は週2〜3件の改善要望に対応"
         }
       ],
       "tags": [
         {
           "en": "Business analysis",
-          "zh": "业务分析"
+          "zh": "业务分析",
+          "ja": "業務分析"
         },
         {
           "en": "Jira workflow design",
-          "zh": "Jira 流程设计"
+          "zh": "Jira 流程设计",
+          "ja": "Jiraワークフロー設計"
         },
         {
           "en": "Risk & quality",
-          "zh": "风险与质量"
+          "zh": "风险与质量",
+          "ja": "リスクと品質"
         }
       ]
     },
@@ -146,20 +174,24 @@
       "title": "Business Operations & Commercial Manager · XGIMI Australia",
       "sub": {
         "en": "Co-founder",
-        "zh": "联合创始人"
+        "zh": "联合创始人",
+        "ja": "共同創業者"
       },
       "facts": [
         {
           "en": "Runs sales channels including Amazon and JB Hi-Fi, and works with Harvey Norman",
-          "zh": "负责 Amazon、JB Hi-Fi 等销售渠道，并与 Harvey Norman 合作"
+          "zh": "负责 Amazon、JB Hi-Fi 等销售渠道，并与 Harvey Norman 合作",
+          "ja": "AmazonやJB Hi-Fiなどの販売チャネルを運営し、Harvey Normanとも連携"
         },
         {
           "en": "Coordinates inventory, fulfilment and channel plans with headquarters in China",
-          "zh": "与中国总部协调库存、履约和渠道计划"
+          "zh": "与中国总部协调库存、履约和渠道计划",
+          "ja": "在庫、出荷、チャネル計画を中国本社と調整"
         },
         {
           "en": "Gives me the commercial view: margins, stock and customers, not only tickets",
-          "zh": "让我从商业角度看问题：利润、库存和客户，而不只是工单"
+          "zh": "让我从商业角度看问题：利润、库存和客户，而不只是工单",
+          "ja": "チケットだけでなく、利益・在庫・顧客という商業の視点を持てる"
         }
       ]
     },
@@ -169,42 +201,51 @@
       "title": "Project Manager (Technical) · STAR X Technology Solutions",
       "sub": {
         "en": "Custom software for national distributors",
-        "zh": "为全国性经销商定制软件"
+        "zh": "为全国性经销商定制软件",
+        "ja": "全国規模の販売代理店向けカスタムソフトウェア"
       },
       "facts": [
         {
           "en": "Managed 3–5 concurrent projects with teams of 5–10",
-          "zh": "同时管理 3–5 个项目，团队规模 5–10 人"
+          "zh": "同时管理 3–5 个项目，团队规模 5–10 人",
+          "ja": "5〜10名のチームで3〜5件のプロジェクトを並行して管理"
         },
         {
           "en": "Delivered a custom automotive CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use",
-          "zh": "为一家全国性经销商交付定制汽车 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用"
+          "zh": "为一家全国性经销商交付定制汽车 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用",
+          "ja": "全国規模の自動車販売代理店向けにカスタムCRMを、スコープ合意から本番稼働まで約2か月で納品（デザイナー1名・開発者3名）。現在も毎日使われている"
         },
         {
           "en": "For a second national distributor: CRM, website and WeChat mini-program; led planning, risk and the first demo",
-          "zh": "为另一家全国性经销商建设 CRM、官网和微信小程序，负责规划、风险和首次演示"
+          "zh": "为另一家全国性经销商建设 CRM、官网和微信小程序，负责规划、风险和首次演示",
+          "ja": "別の全国規模の販売代理店向けにCRM、Webサイト、WeChatミニプログラムを構築。計画、リスク管理、初回デモを主導"
         },
         {
           "en": "Brought in the client through my own network and handled quotes, contract and budget",
-          "zh": "通过个人人脉引入客户，负责报价、合同与预算"
+          "zh": "通过个人人脉引入客户，负责报价、合同与预算",
+          "ja": "自身の人脈でクライアントを獲得し、見積もり・契約・予算を担当"
         },
         {
           "en": "Ran UAT and releases in Jira and monday.com",
-          "zh": "在 Jira 和 monday.com 中组织 UAT 与发布"
+          "zh": "在 Jira 和 monday.com 中组织 UAT 与发布",
+          "ja": "JiraとMonday.comでUATとリリースを運営"
         }
       ],
       "tags": [
         {
           "en": "Technical delivery",
-          "zh": "技术交付"
+          "zh": "技术交付",
+          "ja": "技術デリバリー"
         },
         {
           "en": "Client management",
-          "zh": "客户管理"
+          "zh": "客户管理",
+          "ja": "クライアント管理"
         },
         {
           "en": "Priorities & change",
-          "zh": "优先级与变更"
+          "zh": "优先级与变更",
+          "ja": "優先順位と変更管理"
         }
       ]
     },
@@ -214,188 +255,227 @@
       "title": "AI practice",
       "heading": {
         "en": "Case study: AI Meeting & Delivery Assistant",
-        "zh": "案例：AI 会议与交付助手"
+        "zh": "案例：AI 会议与交付助手",
+        "ja": "ケーススタディ：AI会議・デリバリーアシスタント"
       },
       "facts": [
         {
           "en": "A working tool I directed and built with Claude and Codex. It turns a bilingual meeting into requirements, a Confluence page, Jira issues and owner emails, and a person approves each step.",
-          "zh": "一个由我主导、借助 Claude 和 Codex 构建的可用工具。它把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。"
+          "zh": "一个由我主导、借助 Claude 和 Codex 构建的可用工具。它把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。",
+          "ja": "ClaudeとCodexを使って自ら指揮・構築した実用ツール。バイリンガルの会議を要件、Confluenceページ、Jiraチケット、担当者メールへと変換し、各ステップは人が承認します。"
         }
       ],
       "points": [
         {
           "label": {
             "en": "PM skill",
-            "zh": "PM 能力"
+            "zh": "PM 能力",
+            "ja": "PMスキル"
           },
           "text": {
             "en": "Requirements with acceptance criteria and a citation for every fact",
-            "zh": "需求附验收标准，每条事实都能追溯到原话"
+            "zh": "需求附验收标准，每条事实都能追溯到原话",
+            "ja": "受け入れ基準付きの要件と、すべての事実に付く引用元"
           }
         },
         {
           "label": {
             "en": "Control",
-            "zh": "可控"
+            "zh": "可控",
+            "ja": "コントロール"
           },
           "text": {
             "en": "Approval bound to a version; editing after approval makes it stale",
-            "zh": "审批绑定版本，审批后再改内容，审批即失效"
+            "zh": "审批绑定版本，审批后再改内容，审批即失效",
+            "ja": "承認はバージョンに紐づき、承認後に編集すると承認は無効になる"
           }
         },
         {
           "label": {
             "en": "Delivery",
-            "zh": "交付"
+            "zh": "交付",
+            "ja": "デリバリー"
           },
           "text": {
             "en": "Creates or updates Jira, publishes Confluence and emails each owner in their language",
-            "zh": "新建或更新 Jira，发布 Confluence，并按语言给每位负责人发邮件"
+            "zh": "新建或更新 Jira，发布 Confluence，并按语言给每位负责人发邮件",
+            "ja": "Jiraの作成・更新、Confluenceへの公開、担当者ごとの言語でのメール送信"
           }
         },
         {
           "label": {
             "en": "Quality",
-            "zh": "质量"
+            "zh": "质量",
+            "ja": "品質"
           },
           "text": {
             "en": "42 automated tests; idempotent execution with retries checked before repeating",
-            "zh": "42 项自动化测试；执行具备幂等性，重试前先核实结果"
+            "zh": "42 项自动化测试；执行具备幂等性，重试前先核实结果",
+            "ja": "42件の自動テスト。冪等な実行で、再試行の前に結果を確認"
           }
         }
       ],
       "status_note": {
         "en": "Real app with a synthetic meeting. Local Whisper transcription verified; Claude translation/analysis and real Jira/Confluence/email writes not yet verified (see HANDOFF.md).",
-        "zh": "真实应用 + 合成会议。本地 Whisper 转录已验证；Claude 翻译/分析以及 Jira、Confluence、邮件的真实写入尚未验证（见 HANDOFF.md）。"
+        "zh": "真实应用 + 合成会议。本地 Whisper 转录已验证；Claude 翻译/分析以及 Jira、Confluence、邮件的真实写入尚未验证（见 HANDOFF.md）。",
+        "ja": "実アプリと合成会議。ローカルWhisperの文字起こしは検証済み。Claudeによる翻訳・分析と、Jira／Confluence／メールへの実書き込みは未検証（HANDOFF.md参照）。"
       }
     }
   ],
   "strengths_star": {
     "heading": {
       "en": "Situation → what I did → result",
-      "zh": "情境 → 我的行动 → 结果"
+      "zh": "情境 → 我的行动 → 结果",
+      "ja": "状況 → 取った行動 → 結果"
     },
     "labels": {
       "situation": {
         "en": "Situation",
-        "zh": "情境"
+        "zh": "情境",
+        "ja": "状況"
       },
       "action": {
         "en": "Action",
-        "zh": "行动"
+        "zh": "行动",
+        "ja": "行動"
       },
       "result": {
         "en": "Result",
-        "zh": "结果"
+        "zh": "结果",
+        "ja": "結果"
       }
     },
     "items": [
       {
         "title": {
           "en": "Structured thinking",
-          "zh": "结构化思考"
+          "zh": "结构化思考",
+          "ja": "構造的思考"
         },
         "situation": {
           "en": "TMGM wanted points earning, conversion, redemption, inventory and approvals in one platform.",
-          "zh": "TMGM 希望在一个平台里完成积分获取、兑换、商品兑换、库存和审批。"
+          "zh": "TMGM 希望在一个平台里完成积分获取、兑换、商品兑换、库存和审批。",
+          "ja": "TMGMは、ポイント付与・交換・引き換え・在庫・承認を一つの基盤で実現したいと考えていた。"
         },
         "action": {
           "en": "Broke the rules into modules with clear dependencies, and checked the calculations end to end.",
-          "zh": "把规则拆成依赖清晰的模块，并端到端核对计算。"
+          "zh": "把规则拆成依赖清晰的模块，并端到端核对计算。",
+          "ja": "ルールを依存関係の明確なモジュールに分解し、計算をエンドツーエンドで検証した。"
         },
         "result": {
           "en": "Found calculation and API mismatches before launch; shipped on schedule in just over three months.",
-          "zh": "上线前发现计算错误和接口不一致；三个多月按期交付。"
+          "zh": "上线前发现计算错误和接口不一致；三个多月按期交付。",
+          "ja": "リリース前に計算とAPIの不整合を発見。3か月強で予定どおりリリース。"
         }
       },
       {
         "title": {
           "en": "Communication & coordination",
-          "zh": "沟通与协调"
+          "zh": "沟通与协调",
+          "ja": "コミュニケーションと調整"
         },
         "situation": {
           "en": "Sales, marketing, risk, developers and designers each wanted different things.",
-          "zh": "销售、市场、风控、开发和设计各有诉求。"
+          "zh": "销售、市场、风控、开发和设计各有诉求。",
+          "ja": "営業、マーケティング、リスク、開発、デザインがそれぞれ異なる要望を持っていた。"
         },
         "action": {
           "en": "Turned each request into shared requirements and points rules everyone could read.",
-          "zh": "把每个诉求整理成大家都能读懂的共同需求和积分规则。"
+          "zh": "把每个诉求整理成大家都能读懂的共同需求和积分规则。",
+          "ja": "それぞれの要望を、誰もが読める共通の要件とポイントルールにまとめた。"
         },
         "result": {
           "en": "One agreed scope, and 2–3 enhancements a week after launch without chaos.",
-          "zh": "范围达成一致；上线后每周 2–3 个优化需求有序推进。"
+          "zh": "范围达成一致；上线后每周 2–3 个优化需求有序推进。",
+          "ja": "スコープを一本化し、リリース後も週2〜3件の改善を混乱なく進めた。"
         }
       },
       {
         "title": {
           "en": "Delivery & execution",
-          "zh": "推进与执行"
+          "zh": "推进与执行",
+          "ja": "デリバリーと実行"
         },
         "situation": {
           "en": "A national automotive distributor needed a custom CRM, fast.",
-          "zh": "一家全国性汽车经销商急需定制 CRM。"
+          "zh": "一家全国性汽车经销商急需定制 CRM。",
+          "ja": "全国規模の自動車販売代理店が、カスタムCRMを急ぎで必要としていた。"
         },
         "action": {
           "en": "Fixed the scope, ran a team of 1 designer and 3 developers, managed UAT and release.",
-          "zh": "锁定范围，带领 1 名设计和 3 名开发，组织 UAT 与发布。"
+          "zh": "锁定范围，带领 1 名设计和 3 名开发，组织 UAT 与发布。",
+          "ja": "スコープを固め、デザイナー1名・開発者3名のチームを率い、UATとリリースを管理した。"
         },
         "result": {
           "en": "About two months from agreed scope to production; still in daily use.",
-          "zh": "从确定范围到上线约两个月，至今仍每天使用。"
+          "zh": "从确定范围到上线约两个月，至今仍每天使用。",
+          "ja": "スコープ合意から本番稼働まで約2か月。現在も毎日使われている。"
         }
       },
       {
         "title": {
           "en": "Process improvement",
-          "zh": "流程改进"
+          "zh": "流程改进",
+          "ja": "プロセス改善"
         },
         "situation": {
           "en": "Four PMs shared one delivery team with no common workflow.",
-          "zh": "四位项目经理共用一个交付团队，却没有统一流程。"
+          "zh": "四位项目经理共用一个交付团队，却没有统一流程。",
+          "ja": "PM4名が一つのデリバリーチームを共有していたが、共通のワークフローがなかった。"
         },
         "action": {
           "en": "Designed Jira boards, workflows and automated task allocation.",
-          "zh": "设计 Jira 看板、流程和自动分派。"
+          "zh": "设计 Jira 看板、流程和自动分派。",
+          "ja": "Jiraボード、ワークフロー、自動タスク割り当てを設計した。"
         },
         "result": {
           "en": "Used by all four PMs and project staff, and still in use after I left.",
-          "zh": "四位项目经理和项目成员都在使用，离职后仍在沿用。"
+          "zh": "四位项目经理和项目成员都在使用，离职后仍在沿用。",
+          "ja": "PM4名とプロジェクトメンバー全員が使い、私の退職後も使われ続けている。"
         }
       },
       {
         "title": {
           "en": "Business understanding",
-          "zh": "业务理解"
+          "zh": "业务理解",
+          "ja": "ビジネス理解"
         },
         "situation": {
           "en": "Loyalty points, CRM pipelines and retail channels each have their own rules.",
-          "zh": "积分、CRM 销售流程和零售渠道各有规则。"
+          "zh": "积分、CRM 销售流程和零售渠道各有规则。",
+          "ja": "ロイヤルティポイント、CRMの営業プロセス、小売チャネルにはそれぞれ独自のルールがある。"
         },
         "action": {
           "en": "Learned the commercial side first-hand as co-founder of XGIMI Australia.",
-          "zh": "作为 XGIMI Australia 联合创始人，亲身经营商业一线。"
+          "zh": "作为 XGIMI Australia 联合创始人，亲身经营商业一线。",
+          "ja": "XGIMI Australiaの共同創業者として、商業の現場を直接経験した。"
         },
         "result": {
           "en": "Requirements framed around margin, stock and customers, not only screens.",
-          "zh": "需求围绕利润、库存和客户来定义，而不只是页面。"
+          "zh": "需求围绕利润、库存和客户来定义，而不只是页面。",
+          "ja": "画面だけでなく、利益・在庫・顧客を軸に要件を定義できる。"
         }
       },
       {
         "title": {
           "en": "AI in practice",
-          "zh": "AI 实践"
+          "zh": "AI 实践",
+          "ja": "AIの実践"
         },
         "situation": {
           "en": "Meetings in two languages lose decisions before they reach Jira.",
-          "zh": "双语会议里的决定，常常到不了 Jira。"
+          "zh": "双语会议里的决定，常常到不了 Jira。",
+          "ja": "二か国語の会議では、決定事項がJiraに届く前に失われてしまう。"
         },
         "action": {
           "en": "Defined the problem, directed Claude and Codex, tested every step and kept human approval.",
-          "zh": "定义问题，驾驭 Claude 和 Codex，逐步测试，并保留人工审批。"
+          "zh": "定义问题，驾驭 Claude 和 Codex，逐步测试，并保留人工审批。",
+          "ja": "課題を定義し、ClaudeとCodexを指揮し、各ステップをテストし、人による承認を残した。"
         },
         "result": {
           "en": "A working assistant with 42 automated tests; see the case study above.",
-          "zh": "做出可用的助手，42 项自动化测试；见上方案例。"
+          "zh": "做出可用的助手，42 项自动化测试；见上方案例。",
+          "ja": "42件の自動テストを備えた実用アシスタント。上のケーススタディを参照。"
         }
       }
     ]
@@ -403,67 +483,80 @@
   "how_i_work": {
     "heading": {
       "en": "From a messy brief to something the team can ship",
-      "zh": "从模糊的需求，到团队能交付的方案"
+      "zh": "从模糊的需求，到团队能交付的方案",
+      "ja": "あいまいな依頼から、チームが届けられる形へ"
     },
     "principles": [
       {
         "title": {
           "en": "Understand the business",
-          "zh": "理解业务"
+          "zh": "理解业务",
+          "ja": "ビジネスを理解する"
         },
         "text": {
           "en": "Start from the goal and the rules, like points, refunds and approvals, before talking about screens.",
-          "zh": "先弄清目标和规则，比如积分、退款和审批，再谈页面。"
+          "zh": "先弄清目标和规则，比如积分、退款和审批，再谈页面。",
+          "ja": "画面の話をする前に、ポイント・返金・承認といった目的とルールから始める。"
         }
       },
       {
         "title": {
           "en": "Pin down requirements",
-          "zh": "理清需求"
+          "zh": "理清需求",
+          "ja": "要件を固める"
         },
         "text": {
           "en": "Write them so developers and testers read the same thing, with acceptance criteria and open questions listed.",
-          "zh": "让开发和测试读到同一份理解，附上验收标准和待确认问题。"
+          "zh": "让开发和测试读到同一份理解，附上验收标准和待确认问题。",
+          "ja": "開発者とテスターが同じ理解で読めるよう、受け入れ基準と未解決の質問を明記する。"
         }
       },
       {
         "title": {
           "en": "Line up the people",
-          "zh": "协调各方"
+          "zh": "协调各方",
+          "ja": "関係者をそろえる"
         },
         "text": {
           "en": "Clients, developers, designers, QA and business teams each get the information they need, in their language.",
-          "zh": "客户、开发、设计、测试和业务团队，各自拿到需要的信息，用他们习惯的语言。"
+          "zh": "客户、开发、设计、测试和业务团队，各自拿到需要的信息，用他们习惯的语言。",
+          "ja": "クライアント、開発、デザイン、QA、業務チームに、それぞれ必要な情報をその人の言語で届ける。"
         }
       },
       {
         "title": {
           "en": "Priorities, change and risk",
-          "zh": "优先级、变更与风险"
+          "zh": "优先级、变更与风险",
+          "ja": "優先順位・変更・リスク"
         },
         "text": {
           "en": "Make trade-offs visible, track changes in Jira and raise risks early, so launch dates hold.",
-          "zh": "让取舍看得见，在 Jira 中跟踪变更，尽早暴露风险，守住上线日期。"
+          "zh": "让取舍看得见，在 Jira 中跟踪变更，尽早暴露风险，守住上线日期。",
+          "ja": "トレードオフを見える化し、変更をJiraで追跡し、リスクを早めに伝えてリリース日を守る。"
         }
       },
       {
         "title": {
           "en": "Use AI where it helps",
-          "zh": "在有用的地方用 AI"
+          "zh": "在有用的地方用 AI",
+          "ja": "AIは役立つところで使う"
         },
         "text": {
           "en": "Draft, check and build faster with Claude and Codex, and keep a person responsible for every decision.",
-          "zh": "用 Claude 和 Codex 更快地起草、检查和构建，每个决定仍由人负责。"
+          "zh": "用 Claude 和 Codex 更快地起草、检查和构建，每个决定仍由人负责。",
+          "ja": "ClaudeとCodexで起草・確認・構築を速め、すべての判断には人が責任を持つ。"
         }
       },
       {
         "title": {
           "en": "Leave tools behind",
-          "zh": "留下能用的工具"
+          "zh": "留下能用的工具",
+          "ja": "使えるツールを残す"
         },
         "text": {
           "en": "Jira workflows and CRMs I set up are still in use after handover.",
-          "zh": "我搭建的 Jira 流程和 CRM，交接后仍在使用。"
+          "zh": "我搭建的 Jira 流程和 CRM，交接后仍在使用。",
+          "ja": "私が整えたJiraワークフローやCRMは、引き継ぎ後も使われている。"
         }
       }
     ]
@@ -471,29 +564,35 @@
   "estj": {
     "heading": {
       "en": "Self-described ESTJ. Translation: there will be a plan.",
-      "zh": "自评 ESTJ。翻译一下：一定会有计划。"
+      "zh": "自评 ESTJ。翻译一下：一定会有计划。",
+      "ja": "自称ESTJ。つまり、必ず計画があります。"
     },
     "traits": [
       {
         "en": "Likes a clear plan with owners and dates",
-        "zh": "喜欢有负责人、有日期的清晰计划"
+        "zh": "喜欢有负责人、有日期的清晰计划",
+        "ja": "担当者と期日の決まった明確な計画が好き"
       },
       {
         "en": "Cares that things actually get done, and says so early when they won't",
-        "zh": "在乎事情是否真正落地，做不到会提早说"
+        "zh": "在乎事情是否真正落地，做不到会提早说",
+        "ja": "物事が本当に終わることを大切にし、難しいときは早めにそう伝える"
       },
       {
         "en": "Prefers direct, clear communication",
-        "zh": "倾向直接、清楚的沟通"
+        "zh": "倾向直接、清楚的沟通",
+        "ja": "率直で明確なコミュニケーションを好む"
       },
       {
         "en": "Happy to organise people and resources and drive a decision through",
-        "zh": "愿意组织人和资源，推动决定执行"
+        "zh": "愿意组织人和资源，推动决定执行",
+        "ja": "人とリソースをまとめ、決定を最後まで推し進めるのが得意"
       }
     ],
     "note": {
       "en": "A light way in. The evidence is in the experience above.",
-      "zh": "轻松了解我的入口，能力证据都在上面的经历里。"
+      "zh": "轻松了解我的入口，能力证据都在上面的经历里。",
+      "ja": "気軽な入り口です。根拠は上の経歴にあります。"
     }
   },
   "certifications": [
@@ -511,29 +610,34 @@
       "name": "PMP",
       "status": {
         "en": "In progress",
-        "zh": "进行中"
+        "zh": "进行中",
+        "ja": "取得中"
       }
     }
   ],
   "contact": {
     "heading": {
       "en": "Let's talk about your next delivery",
-      "zh": "聊聊你的下一个交付"
+      "zh": "聊聊你的下一个交付",
+      "ja": "次のデリバリーについて話しましょう"
     },
     "lede": {
       "en": "Open to Technical Project Manager roles and project collaborations in Sydney or remote.",
-      "zh": "寻找悉尼或远程的技术项目经理职位与项目合作。"
+      "zh": "寻找悉尼或远程的技术项目经理职位与项目合作。",
+      "ja": "シドニーまたはリモートでのテクニカル・プロジェクトマネージャー職やプロジェクトの協業を歓迎します。"
     },
     "linkedin": "https://www.linkedin.com/in/zhen-jia-pm",
     "email": "jiazhen8023@gmail.com"
   },
   "credit": {
     "en": "Created with AI assistance. Directed, reviewed and validated by Zhen Jia.",
-    "zh": "借助 AI 制作，由 Zhen Jia 主导、审阅和验证。"
+    "zh": "借助 AI 制作，由 Zhen Jia 主导、审阅和验证。",
+    "ja": "AIの支援を受けて制作し、Zhen Jiaが指揮・レビュー・検証しました。"
   },
   "rules": [
     "Use these facts exactly; do not inflate numbers.",
     "No efficiency or time-saving numbers for the AI tool (none measured).",
-    "English first, full Chinese."
+    "English first, full Chinese.",
+    "English first; Chinese and Japanese are full translations of the same facts."
   ]
 }
