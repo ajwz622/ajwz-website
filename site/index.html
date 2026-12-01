@@ -56,12 +56,11 @@ button{font:inherit;color:inherit}
 .nd{position:absolute;left:0;top:0;width:280px;transform-origin:0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);cursor:pointer;transition:border-color .25s,box-shadow .25s}
 .nd:hover{border-color:#5a4570}
 .nd.sel{border-color:transparent;box-shadow:0 0 0 1.5px var(--ice),0 0 0 6px rgba(131,221,235,.12),0 18px 40px -20px rgba(128,104,217,.6)}
-.nd .hd{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
-.nd .hd .ic{width:16px;height:16px;border-radius:5px;flex:none}
-.nd .hd .n{margin-left:auto;display:flex;align-items:center;gap:6px}
-.nd .hd .chev{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--berry);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.nd[aria-expanded=true] .hd .chev{transform:rotate(90deg);background:var(--vio)}
-.nd h3{font-size:17px;padding:0 4px 8px;color:var(--ink)}
+.nd>.n{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.nd:has(>.n) h3{padding-right:58px}
+.nd .chev{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--berry);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nd[aria-expanded=true] .chev{transform:rotate(90deg);background:var(--vio)}
+.nd h3{font-size:17px;padding:4px 4px 8px;color:var(--ink)}
 .nd .bd{background:var(--bg2);border:1px solid #2a2036;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.55;color:#d6cfe2}
 .nd .bd a{color:var(--ice);word-break:break-word}
 .nd.branch{width:280px;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(140deg,rgba(131,221,235,.45),rgba(128,104,217,.35) 60%,rgba(243,148,199,.3)) border-box;border:1px solid transparent}
@@ -197,7 +196,7 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 @media (prefers-reduced-motion:reduce){
  .wire.flow,.wire.born,.nd.root,.live,.typing i,.stagefig *,.stagefig img{animation:none!important}
  .wire.born{stroke-dasharray:none;stroke-dashoffset:0}
- .nd .hd .chev{transition:none}
+ .nd .chev{transition:none}
 }
 </style>
 </head>
@@ -320,7 +319,8 @@ function nodeHTML(n) {
     return `<div class="who"><img src="media/avatar-256.webp" alt="" width="54" height="54" /><div><h1>${esc(L(n.title))}</h1><div class="role">${esc(L(n.tag))}</div></div></div>
       <p>${esc(L(n.body))}</p><div class="pills">${n.pillars.map((p, i) => `<span class="${i === 3 ? "ai" : ""}">${esc(L(p))}</span>`).join("")}</div>`;
   }
-  const head = `<div class="hd"><span class="ic" style="background:${colorOf(n)}"></span>${esc(L(n.tag))}${has ? `<span class="n">${n.children.length}<span class="chev" aria-hidden="true">›</span></span>` : ""}</div>`;
+  // No small type labels on cards; cards with children show only the count + chevron in the corner.
+  const head = has ? `<span class="n" aria-hidden="true">${n.children.length}<span class="chev">›</span></span>` : "";
   let body = n.body ? esc(L(n.body)) : "";
   if (n.url) body = `<a href="${esc(n.url)}" ${n.url.startsWith("http") ? 'rel="noopener" target="_blank"' : ""}>${body || esc(L(n.title))}</a>`;
   if (n.status) body = `<span class="st ${n.status}">${esc(L(n.tag))}</span><br>` + body;
@@ -339,7 +339,7 @@ function ensureEl(n) {
   el.innerHTML = nodeHTML(n);
   const sibs = n.parent ? n.parent.children : [n];
   el.setAttribute("aria-level", n.depth + 1); el.setAttribute("aria-setsize", sibs.length); el.setAttribute("aria-posinset", sibs.indexOf(n) + 1);
-  el.setAttribute("aria-label", `${L(n.title)}${n.tag ? ", " + L(n.tag) : ""}`);
+  el.setAttribute("aria-label", L(n.title));
   if ((n.children || []).length) el.setAttribute("aria-expanded", String(expanded.has(n.id))); else el.removeAttribute("aria-expanded");
   el.classList.toggle("sel", n.id === selected);
   return el;
