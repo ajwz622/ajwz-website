@@ -1,0 +1,1183 @@
+{
+ "_source": "AI avatar Q&A for the home page (2026-12-01). Facts come from content/profile.json and content/mindmap.json. Answers marked \"draft\": true (PM scenarios, weaknesses etc.) are written in Zhen's voice on her behalf and need her review. Poses: greet, smile, scan (check the laptop), think, talk.",
+ "greeting": [
+  {
+   "en": "Hi, I'm Zhen's AI avatar. Ask me about my work, or how I'd handle a project situation, like a delay.",
+   "zh": "你好，我是 Zhen 的 AI 分身。可以问我的工作，也可以问我遇到项目状况会怎么处理，比如延期。"
+  },
+  {
+   "en": "First, a question for you: what brings you here today?",
+   "zh": "先问你一句：你今天来是为了什么？"
+  }
+ ],
+ "start": [
+  "hire",
+  "delay",
+  "career",
+  "languages"
+ ],
+ "fallback": [
+  {
+   "en": "Hmm, that one isn't in my notes. I can talk about delays, scope, conflict, priorities, risk, my career, ESTJ or my AI project. Try one of these?",
+   "zh": "嗯，这个不在我的笔记里。我可以聊延期、需求变更、冲突、优先级、风险，或者我的经历、ESTJ 和 AI 作品。试试这些？"
+  },
+  {
+   "en": "Good question, but I'd only be guessing, and I don't guess. Ask the real Zhen on LinkedIn, or pick one of these:",
+   "zh": "好问题，但我只能瞎猜，而我不爱猜。可以在 LinkedIn 问真正的 Zhen，或者选一个："
+  },
+  {
+   "en": "Let me check my laptop… nothing on that one. These I can answer properly:",
+   "zh": "我翻翻电脑……这个没有记录。这些我能好好回答："
+  }
+ ],
+ "fallbackNext": [
+  "delay",
+  "scope",
+  "conflict",
+  "career",
+  "estj",
+  "ai"
+ ],
+ "intents": [
+  {
+   "id": "hi",
+   "keys": [
+    "hi",
+    "hello",
+    "hey",
+    "good morning",
+    "good afternoon",
+    "你好",
+    "嗨",
+    "哈喽",
+    "早上好",
+    "下午好"
+   ],
+   "a": {
+    "en": "Hi! Nice to meet you. I'm Zhen's AI avatar. Want to talk projects, or just say hi?",
+    "zh": "你好呀！很高兴认识你，我是 Zhen 的 AI 分身。想聊项目，还是只是来打个招呼？"
+   },
+   "pose": "greet",
+   "next": [
+    "hire",
+    "delay",
+    "career"
+   ],
+   "label": {
+    "en": "Say hi",
+    "zh": "打个招呼"
+   }
+  },
+  {
+   "id": "howareyou",
+   "keys": [
+    "how are you",
+    "how's it going",
+    "how are things",
+    "你好吗",
+    "最近怎么样",
+    "还好吗"
+   ],
+   "a": {
+    "en": "Doing well, thanks! A good day is one where the next step is clear. How about you?",
+    "zh": "挺好的，谢谢！对我来说，下一步清清楚楚的就是好日子。你呢？"
+   },
+   "pose": "smile",
+   "next": [
+    "delay",
+    "ai"
+   ],
+   "label": {
+    "en": "How are you?",
+    "zh": "你好吗？"
+   }
+  },
+  {
+   "id": "whoareyou",
+   "keys": [
+    "who are you",
+    "are you real",
+    "are you ai",
+    "are you a bot",
+    "real person",
+    "你是谁",
+    "你是真人",
+    "你是ai",
+    "机器人",
+    "真人吗"
+   ],
+   "a": {
+    "en": "I'm Zhen's AI avatar: a scripted version of her, written from her verified profile and how she works. I'm not a live AI model, so for anything important, message the real Zhen on LinkedIn.",
+    "zh": "我是 Zhen 的 AI 分身：根据她已核实的资料和工作方式预先写好的“她”。我不是实时 AI 模型，重要的事请在 LinkedIn 上找真正的 Zhen。"
+   },
+   "pose": "smile",
+   "next": [
+    "contact",
+    "career"
+   ],
+   "label": {
+    "en": "Are you real?",
+    "zh": "你是真人吗？"
+   }
+  },
+  {
+   "id": "fun",
+   "keys": [
+    "fun",
+    "hobby",
+    "hobbies",
+    "weekend",
+    "free time",
+    "outside work",
+    "爱好",
+    "周末",
+    "业余",
+    "兴趣"
+   ],
+   "a": {
+    "en": "That one's better asked over coffee with the real me. Here I stick to work, but I'm happy to tell you about the projects I'm proud of.",
+    "zh": "这个问题留给和真人喝咖啡时聊吧～在这里我只聊工作，不过很乐意讲讲我得意的项目。"
+   },
+   "pose": "smile",
+   "next": [
+    "starx",
+    "ai"
+   ],
+   "label": {
+    "en": "Hobbies?",
+    "zh": "有什么爱好？"
+   }
+  },
+  {
+   "id": "thanks",
+   "keys": [
+    "thank",
+    "thanks",
+    "thx",
+    "cheers",
+    "谢谢",
+    "感谢",
+    "多谢"
+   ],
+   "a": {
+    "en": "Thank you for stopping by! If you'd like to talk properly, LinkedIn is the fastest way to reach me.",
+    "zh": "谢谢你来看看！想正式聊聊的话，LinkedIn 是最快联系到我的方式。"
+   },
+   "pose": "smile",
+   "next": [
+    "contact"
+   ],
+   "label": {
+    "en": "Thanks!",
+    "zh": "谢谢！"
+   }
+  },
+  {
+   "id": "bye",
+   "keys": [
+    "bye",
+    "goodbye",
+    "see you",
+    "再见",
+    "拜拜",
+    "回头见"
+   ],
+   "a": {
+    "en": "Bye for now! Good luck with your project, and may your launch dates hold.",
+    "zh": "先拜拜啦！祝你的项目顺利，上线日期稳稳的。"
+   },
+   "pose": "bye",
+   "label": {
+    "en": "Bye!",
+    "zh": "再见！"
+   }
+  },
+  {
+   "id": "compliment",
+   "keys": [
+    "cute",
+    "pretty",
+    "beautiful",
+    "love",
+    "awesome",
+    "amazing",
+    "cool",
+    "great",
+    "nice",
+    "可爱",
+    "漂亮",
+    "好看",
+    "厉害",
+    "牛",
+    "棒",
+    "喜欢"
+   ],
+   "a": {
+    "en": "Thank you! The avatar is AI-generated, but the career on this page is real.",
+    "zh": "谢谢夸奖！形象是 AI 生成的，但这页上的经历都是真的。"
+   },
+   "pose": "smile",
+   "next": [
+    "career",
+    "ai"
+   ],
+   "label": {
+    "en": "You're cool!",
+    "zh": "你好厉害！"
+   }
+  },
+  {
+   "id": "delay",
+   "keys": [
+    "delay",
+    "delayed",
+    "late",
+    "behind schedule",
+    "slip",
+    "slipping",
+    "miss the deadline",
+    "deadline",
+    "延期",
+    "延误",
+    "拖延",
+    "赶不上",
+    "来不及",
+    "进度落后",
+    "截止",
+    "delays",
+    "overdue",
+    "running late",
+    "延迟"
+   ],
+   "a": {
+    "en": "First, I flag it early. I'd rather say \"we might slip\" at 60% than \"we slipped\" at 95%. Then I work through three steps:\n1. Size it: what slipped, by how much, and is it on the critical path?\n2. Bring options, not just bad news: phase the scope, add people only where it actually helps, or move the date. Each comes with its cost.\n3. Agree one option with the client and put it in Jira, so everyone works from the same plan.\nThat's also why I fix scope early. At STAR X it's how we took a CRM from agreed scope to production in about two months.",
+    "zh": "第一步是尽早说。我宁可在 60% 的时候说“可能会延”，也不想在 95% 的时候说“已经延了”。然后分三步：\n1. 先量化：哪里慢了、慢多少、在不在关键路径上？\n2. 带着方案去沟通，而不只是坏消息：分阶段交付、只在真正有用的地方加人，或者调整日期，每个方案都说清代价。\n3. 和客户定一个方案，写进 Jira，让大家照同一份计划走。\n这也是我习惯尽早锁定范围的原因。在 STAR X，我们就是这样让一套 CRM 从定范围到上线只用了约两个月。"
+   },
+   "pose": "think",
+   "node": "starx-a2",
+   "next": [
+    "scope",
+    "priorities",
+    "risk"
+   ],
+   "draft": true,
+   "label": {
+    "en": "A project is delayed?",
+    "zh": "项目延期怎么办？"
+   }
+  },
+  {
+   "id": "scope",
+   "keys": [
+    "scope creep",
+    "scope",
+    "change request",
+    "new requirement",
+    "more features",
+    "extra feature",
+    "范围",
+    "需求变更",
+    "加需求",
+    "新需求",
+    "变更",
+    "adding features",
+    "adds features",
+    "keeps adding",
+    "feature request",
+    "features",
+    "加功能"
+   ],
+   "a": {
+    "en": "I welcome change, but through a door, not a window. Every new request goes into Jira with its impact on time and cost, and the client chooses: swap it for something, add time, or move it to the next phase. Saying \"yes, and here's what it costs\" keeps trust and keeps the date.",
+    "zh": "我欢迎变更，但要走正门，不走窗户。每个新需求都进 Jira，写清对时间和成本的影响，由客户来选：替换掉别的、加时间，还是放到下一阶段。说“可以，代价是这些”，既保住信任，也保住日期。"
+   },
+   "pose": "think",
+   "node": "m-t-v",
+   "next": [
+    "delay",
+    "priorities"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Scope creep?",
+    "zh": "需求一直加？"
+   }
+  },
+  {
+   "id": "unclear",
+   "keys": [
+    "unclear",
+    "vague",
+    "ambiguous",
+    "requirement",
+    "requirements",
+    "don't know what they want",
+    "需求不清",
+    "需求模糊",
+    "不明确",
+    "需求分析"
+   ],
+   "a": {
+    "en": "I ask what task the user actually needs to get done, then write it down so developers and testers read the same thing: acceptance criteria plus a list of open questions. If a rule is fuzzy, like \"refunds over 500\" (500 what?), I don't guess. I get the owner to confirm it.",
+    "zh": "我会先问：用户实际要用它完成什么任务？然后写下来，让开发和测试读到同一份理解：验收标准，加上待确认问题清单。规则模糊时，比如“超过 500 的退款”，500 是什么？我不猜，找负责人确认。"
+   },
+   "pose": "scan",
+   "node": "m-s-v",
+   "next": [
+    "scope",
+    "ai"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Unclear requirements?",
+    "zh": "需求不清楚怎么办？"
+   }
+  },
+  {
+   "id": "conflict",
+   "keys": [
+    "conflict",
+    "disagree",
+    "disagreement",
+    "argue",
+    "tension",
+    "fight",
+    "冲突",
+    "分歧",
+    "吵架",
+    "意见不合",
+    "矛盾",
+    "conflicts",
+    "clash",
+    "不和"
+   ],
+   "a": {
+    "en": "I get the people closest to the problem talking, usually together and early. Most conflicts are two different pictures of \"done\". I put both on the table with facts (cost, risk, user impact), agree the criteria first, then the decision. And I write it down so we don't have the same argument twice.",
+    "zh": "我会让最了解问题的人尽早坐到一起谈。大多数冲突，其实是两边对“完成”的理解不一样。我用事实把两种理解摆出来，比如成本、风险、用户影响，先对齐标准，再做决定，然后写下来，免得同一件事吵两次。"
+   },
+   "pose": "talk",
+   "node": "m-e-v",
+   "next": [
+    "difficultclient",
+    "priorities"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Team conflict?",
+    "zh": "团队有冲突？"
+   }
+  },
+  {
+   "id": "difficultclient",
+   "keys": [
+    "difficult client",
+    "angry client",
+    "unhappy client",
+    "demanding",
+    "customer complains",
+    "complain",
+    "难缠",
+    "客户不满",
+    "客户投诉",
+    "客户生气",
+    "甲方"
+   ],
+   "a": {
+    "en": "Listen first, then make it concrete: what exactly isn't working, and what would \"good\" look like? Then I commit to a next step with a date and keep it. Clients calm down when they can see progress, not promises.",
+    "zh": "先听，再把问题具体化：到底哪里不行？怎样才算好？然后承诺一个有日期的下一步，并且做到。客户看到进展会比听到承诺更安心。"
+   },
+   "pose": "talk",
+   "next": [
+    "delay",
+    "conflict"
+   ],
+   "draft": true,
+   "label": {
+    "en": "A difficult client?",
+    "zh": "遇到难缠的客户？"
+   }
+  },
+  {
+   "id": "priorities",
+   "keys": [
+    "priority",
+    "priorities",
+    "prioritise",
+    "prioritize",
+    "multiple projects",
+    "too many projects",
+    "juggle",
+    "busy",
+    "优先级",
+    "多个项目",
+    "同时推进",
+    "忙不过来",
+    "排期",
+    "prioritising",
+    "prioritizing",
+    "multitask"
+   ],
+   "a": {
+    "en": "I've run three to five projects at once at STAR X. What works for me: one list of priorities agreed with the client, clear owners and dates, and repeated work turned into a workflow so it doesn't eat my week. Then I protect the critical path and say early when something has to wait.",
+    "zh": "在 STAR X 我同时推进过三到五个项目。我的做法：和客户对齐一份优先级清单，负责人和日期写清楚，把重复的工作整理成工作流，不让它吃掉我的一周。然后守住关键路径，有事要往后放就尽早说。"
+   },
+   "pose": "scan",
+   "node": "m-j-v",
+   "next": [
+    "delay",
+    "risk"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Juggling projects?",
+    "zh": "多个项目怎么排？"
+   }
+  },
+  {
+   "id": "risk",
+   "keys": [
+    "risk",
+    "risks",
+    "issue",
+    "blocker",
+    "风险",
+    "阻塞",
+    "卡住",
+    "risk register"
+   ],
+   "a": {
+    "en": "I keep risks visible: a short list with owner, likelihood, impact and the next action, reviewed every week. The best risk is one found early. On TMGM I checked the points calculations end to end and caught errors and API / front-end mismatches before launch, so we still launched on schedule.",
+    "zh": "我让风险一直摆在台面上：一份简短清单，写清负责人、可能性、影响和下一步，每周过一遍。最好的风险是早发现的风险。做 TMGM 时我端到端核对积分计算，上线前发现了计算错误和接口与前端不一致，最后仍按期上线。"
+   },
+   "pose": "scan",
+   "node": "lb-d2",
+   "next": [
+    "delay",
+    "quality"
+   ],
+   "draft": true,
+   "label": {
+    "en": "How do you manage risk?",
+    "zh": "怎么管理风险？"
+   }
+  },
+  {
+   "id": "quality",
+   "keys": [
+    "quality",
+    "testing",
+    "test",
+    "uat",
+    "bug",
+    "bugs",
+    "release",
+    "质量",
+    "测试",
+    "上线",
+    "发布",
+    "验收"
+   ],
+   "a": {
+    "en": "Quality starts with testable acceptance criteria, then UAT with the people who'll use it. I ran UAT and releases in Jira and monday.com. I also check the numbers myself: in a points system, one wrong formula is a customer complaint.",
+    "zh": "质量从可测试的验收标准开始，再和真正使用的人一起做 UAT。我用 Jira 和 monday.com 组织 UAT 和发布，也会亲自核对数字：在积分系统里，一个公式错了就是一位客户的投诉。"
+   },
+   "pose": "scan",
+   "node": "starx-d4",
+   "next": [
+    "risk",
+    "unclear"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Quality & UAT?",
+    "zh": "怎么保证质量？"
+   }
+  },
+  {
+   "id": "estimate",
+   "keys": [
+    "estimate",
+    "estimation",
+    "how long",
+    "timeline",
+    "plan a project",
+    "估算",
+    "工期",
+    "多久",
+    "排计划"
+   ],
+   "a": {
+    "en": "I estimate with the people who'll do the work, break it into pieces small enough to judge, and keep a visible buffer for the unknowns. Then I track actuals against the plan, so the next estimate gets better.",
+    "zh": "我和真正干活的人一起估算，把工作拆到能判断的大小，给未知因素留一个看得见的缓冲。然后把实际进度和计划对比，让下一次估得更准。"
+   },
+   "pose": "think",
+   "next": [
+    "delay",
+    "priorities"
+   ],
+   "draft": true,
+   "label": {
+    "en": "How do you estimate?",
+    "zh": "怎么做估算？"
+   }
+  },
+  {
+   "id": "techdebt",
+   "keys": [
+    "technical debt",
+    "tech debt",
+    "refactor",
+    "developers disagree",
+    "dev team",
+    "engineers",
+    "技术债",
+    "重构",
+    "开发不同意",
+    "开发团队"
+   ],
+   "a": {
+    "en": "I started close to the code as a Programmer Analyst, so I can talk with developers in their own terms. I ask what the debt costs us in time or risk, then we plan it like any other work, so it doesn't just live in someone's head.",
+    "zh": "我是从程序分析师起步的，能用开发者的语言沟通。我会问清这笔技术债在时间或风险上让我们付出多少，再像其他工作一样排进计划，不让它只存在于某个人的脑子里。"
+   },
+   "pose": "talk",
+   "node": "an-a1",
+   "next": [
+    "unclear",
+    "priorities"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Tech debt?",
+    "zh": "技术债怎么处理？"
+   }
+  },
+  {
+   "id": "report",
+   "keys": [
+    "status",
+    "report",
+    "update",
+    "stakeholder",
+    "stakeholders",
+    "management",
+    "汇报",
+    "周报",
+    "进度汇报",
+    "干系人",
+    "老板"
+   ],
+   "a": {
+    "en": "Short and in the reader's language: what's done, what's next, what's at risk and what I need from them. Sales, risk, developers and clients each get the part they need. No surprises is the whole point.",
+    "zh": "简短，用对方听得懂的话：完成了什么、接下来做什么、有什么风险、需要对方做什么。销售、风控、开发和客户各拿到自己需要的那一部分。不制造意外，就是汇报的全部意义。"
+   },
+   "pose": "talk",
+   "next": [
+    "conflict",
+    "risk"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Status reporting?",
+    "zh": "怎么做汇报？"
+   }
+  },
+  {
+   "id": "agile",
+   "keys": [
+    "agile",
+    "scrum",
+    "sprint",
+    "kanban",
+    "waterfall",
+    "敏捷",
+    "冲刺",
+    "看板",
+    "瀑布"
+   ],
+   "a": {
+    "en": "I hold PSM II from Scrum.org, but I'm practical about it: use the ceremonies that help this team ship, and drop the ones that don't. At LifeByte I designed the Jira boards, workflows and automated task allocation that four PMs used. They were still in use after I left.",
+    "zh": "我有 Scrum.org 的 PSM II，但用起来很务实：保留帮团队交付的环节，去掉没用的。在 LifeByte，我设计的 Jira 看板、流程和自动分派，四位 PM 都在用，我离开后还在沿用。"
+   },
+   "pose": "scan",
+   "node": "lb-a1",
+   "next": [
+    "priorities",
+    "certs"
+   ],
+   "draft": true,
+   "label": {
+    "en": "Agile or not?",
+    "zh": "你怎么看敏捷？"
+   }
+  },
+  {
+   "id": "mistake",
+   "keys": [
+    "mistake",
+    "failure",
+    "failed",
+    "lesson",
+    "learned",
+    "regret",
+    "失败",
+    "教训",
+    "犯错",
+    "学到"
+   ],
+   "a": {
+    "en": "The lesson I keep relearning: the earlier the bad news, the cheaper it is. Now I build checkpoints where problems can surface early: end-to-end checks, UAT with real users, and asking \"what would make this slip?\" at kickoff.",
+    "zh": "我一再学到的教训是：坏消息越早说越便宜。所以我会设置让问题早暴露的检查点：端到端核对、和真实用户一起 UAT，开工时就问“什么会让它延期？”"
+   },
+   "pose": "think",
+   "next": [
+    "delay",
+    "risk"
+   ],
+   "draft": true,
+   "label": {
+    "en": "A lesson learned?",
+    "zh": "一次教训？"
+   }
+  },
+  {
+   "id": "weakness",
+   "keys": [
+    "weakness",
+    "weaknesses",
+    "improve",
+    "work on",
+    "缺点",
+    "短板",
+    "需要改进"
+   ],
+   "a": {
+    "en": "I like the next step to be clear, so I can be tempted to lock in a solution too early. The balance I keep: make the next step clear, but leave the solution open until we've checked it with the people who'll use it.",
+    "zh": "我喜欢下一步清清楚楚，所以有时会忍不住太早把方案定死。我保持的平衡是：下一步定清楚，但在和真正使用的人确认之前，方案先留有余地。"
+   },
+   "pose": "think",
+   "node": "m-j-v",
+   "next": [
+    "estj",
+    "mistake"
+   ],
+   "label": {
+    "en": "Your weakness?",
+    "zh": "你的短板？"
+   }
+  },
+  {
+   "id": "whyhire",
+   "keys": [
+    "why hire",
+    "why you",
+    "why should",
+    "what makes you",
+    "stand out",
+    "为什么选你",
+    "为什么招你",
+    "优势是什么"
+   ],
+   "a": {
+    "en": "Three things: I make complex business rules concrete enough to build and test; I keep clients, developers and business teams on one understanding, in English or Mandarin; and I deliver: a loyalty platform in just over three months, and a CRM in about two that's still in daily use. Plus I can build with AI, and I'm honest about what's verified.",
+    "zh": "三点：我能把复杂的业务规则拆到能开发、能测试；能让客户、开发和业务团队用同一份理解工作，中英文都可以；而且能交付，三个多月交付积分平台，约两个月上线一套至今每天在用的 CRM。另外我会用 AI 动手做东西，也会实话实说哪些已经验证。"
+   },
+   "pose": "greet",
+   "node": "strengths",
+   "next": [
+    "career",
+    "ai",
+    "contact"
+   ],
+   "label": {
+    "en": "Why hire you?",
+    "zh": "为什么选你？"
+   }
+  },
+  {
+   "id": "aiwork",
+   "keys": [
+    "use ai",
+    "ai at work",
+    "chatgpt",
+    "claude",
+    "codex",
+    "prompt",
+    "ai tools",
+    "工作中用ai",
+    "用ai",
+    "人工智能"
+   ],
+   "a": {
+    "en": "I use Claude and Codex to draft, check and build faster, and I keep a person responsible for every decision. My AI Meeting & Delivery Assistant is the proof: it turns a bilingual meeting into requirements, Jira issues, a Confluence page and owner emails, with approval at every step.",
+    "zh": "我用 Claude 和 Codex 更快地起草、检查和构建，但每个决定都由人负责。我的 AI 会议与交付助手就是例子：把双语会议整理成需求、Jira 工单、Confluence 页面和负责人邮件，每一步都要审批。"
+   },
+   "pose": "scan",
+   "node": "ai",
+   "next": [
+    "ai",
+    "trailer"
+   ],
+   "label": {
+    "en": "How do you use AI?",
+    "zh": "工作中怎么用 AI？"
+   }
+  },
+  {
+   "id": "remote",
+   "keys": [
+    "remote",
+    "hybrid",
+    "onsite",
+    "relocate",
+    "timezone",
+    "time zone",
+    "远程",
+    "混合办公",
+    "坐班",
+    "时区",
+    "搬家",
+    "remotely",
+    "work from home",
+    "wfh",
+    "居家办公"
+   ],
+   "a": {
+    "en": "I'm in Sydney and open to remote. I work across languages and time zones already: at XGIMI I coordinate inventory and channel plans with headquarters in China.",
+    "zh": "我在悉尼，也可以远程。跨语言、跨时区本来就是我的日常：在 XGIMI，我和中国总部协调库存和渠道计划。"
+   },
+   "pose": "talk",
+   "node": "xgimi",
+   "next": [
+    "contact",
+    "languages"
+   ],
+   "label": {
+    "en": "Remote OK?",
+    "zh": "可以远程吗？"
+   }
+  },
+  {
+   "id": "salary",
+   "keys": [
+    "salary",
+    "pay",
+    "rate",
+    "compensation",
+    "expected",
+    "薪资",
+    "工资",
+    "待遇",
+    "期望薪资"
+   ],
+   "a": {
+    "en": "Happy to talk about that directly. Message me on LinkedIn and we'll find what fits the role.",
+    "zh": "可以直接聊～在 LinkedIn 上找我，我们看看怎样适合这个职位。"
+   },
+   "pose": "smile",
+   "next": [
+    "contact"
+   ],
+   "label": {
+    "en": "Salary?",
+    "zh": "薪资？"
+   }
+  },
+  {
+   "id": "hire",
+   "keys": [
+    "hire",
+    "hiring",
+    "recruit",
+    "role",
+    "job",
+    "position",
+    "opening",
+    "招聘",
+    "招人",
+    "职位",
+    "岗位",
+    "机会"
+   ],
+   "a": {
+    "en": "I'm a Technical Project Manager with strong applied-AI skills, open to TPM roles in Sydney or remote. My strengths: logical analysis, communication and coordination, and project delivery.",
+    "zh": "我是具备出色 AI 应用能力的技术项目经理，正在寻找悉尼或远程的 TPM 机会。我的强项是逻辑分析、沟通协调和项目交付。"
+   },
+   "pose": "greet",
+   "node": "strengths",
+   "next": [
+    "whyhire",
+    "career",
+    "contact"
+   ],
+   "label": {
+    "en": "I'm hiring a TPM",
+    "zh": "我在招 TPM"
+   }
+  },
+  {
+   "id": "career",
+   "keys": [
+    "career",
+    "experience",
+    "background",
+    "resume",
+    "cv",
+    "worked",
+    "经历",
+    "履历",
+    "背景",
+    "简历",
+    "做过什么"
+   ],
+   "a": {
+    "en": "2019: Computer Science at the University of Sydney. 2020: Programmer Analyst at LifeByte, promoted to technical PM within six months. 2021–23: delivered TMGM's loyalty platform. 2024–26: technical PM at STAR X, running 3–5 projects at once. Since 2021, part-time: co-founder at XGIMI Australia.",
+    "zh": "2019 年悉尼大学计算机科学毕业；2020 年在 LifeByte 做程序分析师，六个月内升任技术项目经理；2021–23 年交付 TMGM 积分平台；2024–26 年在 STAR X 做技术项目经理，同时推进 3–5 个项目；2021 年起兼职联合创办 XGIMI Australia。"
+   },
+   "pose": "scan",
+   "node": "career",
+   "next": [
+    "starx",
+    "tmgm",
+    "xgimi"
+   ],
+   "label": {
+    "en": "Your career?",
+    "zh": "你的经历？"
+   }
+  },
+  {
+   "id": "starx",
+   "keys": [
+    "star x",
+    "starx",
+    "crm",
+    "distributor",
+    "automotive",
+    "经销商",
+    "汽车"
+   ],
+   "a": {
+    "en": "At STAR X I ran 3–5 projects at once with teams of 5–10. The highlight: a custom automotive CRM for a national distributor, about two months from agreed scope to production, with 1 designer and 3 developers. It's still in daily use.",
+    "zh": "在 STAR X，我同时管理 3–5 个项目，团队 5–10 人。代表作是为一家全国性经销商做的定制汽车 CRM：从确定范围到上线约两个月，1 名设计 + 3 名开发，至今仍每天在用。"
+   },
+   "pose": "scan",
+   "node": "starx",
+   "next": [
+    "delay",
+    "tmgm"
+   ],
+   "label": {
+    "en": "STAR X?",
+    "zh": "STAR X 做了什么？"
+   }
+  },
+  {
+   "id": "tmgm",
+   "keys": [
+    "tmgm",
+    "lifebyte",
+    "loyalty",
+    "points",
+    "rewards",
+    "积分",
+    "奖励"
+   ],
+   "a": {
+    "en": "At LifeByte I delivered TMGM's loyalty and rewards platform in just over three months: points earning, conversion, redemption, inventory and approvals. I caught calculation errors and API / front-end mismatches before launch and still launched on schedule.",
+    "zh": "在 LifeByte，我用三个多月交付了 TMGM 的积分与奖励平台：积分获取、兑换、商品兑换、库存和审批。上线前发现计算错误和接口与前端不一致，仍按期上线。"
+   },
+   "pose": "scan",
+   "node": "lifebyte-pm",
+   "next": [
+    "risk",
+    "agile"
+   ],
+   "label": {
+    "en": "The TMGM project?",
+    "zh": "TMGM 项目？"
+   }
+  },
+  {
+   "id": "xgimi",
+   "keys": [
+    "xgimi",
+    "co-founder",
+    "cofounder",
+    "founder",
+    "amazon",
+    "jb hi-fi",
+    "harvey norman",
+    "创始",
+    "创业",
+    "联合创始"
+   ],
+   "a": {
+    "en": "Since 2021, part-time, I'm co-founder and commercial manager at XGIMI Australia: channels like Amazon and JB Hi-Fi, work with Harvey Norman, and inventory and channel plans with headquarters in China. It gives me the commercial view: margins, stock and customers.",
+    "zh": "2021 年起我兼职担任 XGIMI Australia 联合创始人和商务经理：负责 Amazon、JB Hi-Fi 等渠道，与 Harvey Norman 合作，和中国总部协调库存与渠道计划。这让我从利润、库存和客户的角度看业务。"
+   },
+   "pose": "talk",
+   "node": "xgimi",
+   "next": [
+    "career",
+    "remote"
+   ],
+   "label": {
+    "en": "XGIMI?",
+    "zh": "XGIMI？"
+   }
+  },
+  {
+   "id": "strengths",
+   "keys": [
+    "strength",
+    "strengths",
+    "good at",
+    "skill",
+    "skills",
+    "强项",
+    "优势",
+    "擅长",
+    "能力"
+   ],
+   "a": {
+    "en": "Three things: logical analysis (break rules into parts that can be checked), communication and coordination (one shared understanding across sales, risk, devs and design), and delivery (fix the scope, line up the team, hold the date).",
+    "zh": "三件事：逻辑分析（把规则拆成能核对的部分）、沟通协调（让销售、风控、开发、设计读到同一份理解）、交付（锁范围、带团队、守日期）。"
+   },
+   "pose": "talk",
+   "node": "strengths",
+   "next": [
+    "whyhire",
+    "estj"
+   ],
+   "label": {
+    "en": "Your strengths?",
+    "zh": "你的强项？"
+   }
+  },
+  {
+   "id": "estj",
+   "keys": [
+    "estj",
+    "mbti",
+    "personality",
+    "16 personalities",
+    "性格",
+    "人格"
+   ],
+   "a": {
+    "en": "I relate to the ESTJ working style: I like talking a problem through with the people closest to it, grounding decisions in facts, and making the next step clear.",
+    "zh": "我认同 ESTJ 的工作风格：喜欢和最了解问题的人一起把事情谈清楚，用事实做决定，并把下一步定明确。"
+   },
+   "pose": "smile",
+   "node": "mbti",
+   "next": [
+    "e",
+    "s",
+    "weakness"
+   ],
+   "label": {
+    "en": "Why ESTJ?",
+    "zh": "为什么是 ESTJ？"
+   }
+  },
+  {
+   "id": "e",
+   "keys": [
+    "extravert",
+    "extrovert",
+    "extraversion",
+    "外向",
+    "内向"
+   ],
+   "a": {
+    "en": "E: I think things through by talking them through. At STAR X I clarified requirements directly with clients, then agreed priorities with the developers, so both sides found out early whether they agreed on what we'd deliver.",
+    "zh": "E：通过交流把事情想清楚。在 STAR X，我直接和客户厘清需求，再和开发商定优先级，让双方尽早发现对“要交付什么”的理解是否一致。"
+   },
+   "pose": "talk",
+   "node": "m-e",
+   "next": [
+    "s",
+    "conflict"
+   ],
+   "label": {
+    "en": "What does E bring?",
+    "zh": "E 带来什么？"
+   }
+  },
+  {
+   "id": "s",
+   "keys": [
+    "sensing",
+    "sensor",
+    "detail",
+    "details",
+    "concrete",
+    "实感",
+    "细节",
+    "具体"
+   ],
+   "a": {
+    "en": "S: I value what's concrete and can be checked. In a project it makes me ask one more question: what task does the user actually need to get done? That helps requirements and acceptance.",
+    "zh": "S：看重具体、可验证的东西。在项目里，这让我多问一句：用户实际上要用它完成什么任务？这对需求分析和验收都很有用。"
+   },
+   "pose": "scan",
+   "node": "m-s",
+   "next": [
+    "unclear",
+    "estj"
+   ],
+   "label": {
+    "en": "Why S helps a PM?",
+    "zh": "S 对 PM 有什么用？"
+   }
+  },
+  {
+   "id": "languages",
+   "keys": [
+    "language",
+    "languages",
+    "japanese",
+    "japan",
+    "日本",
+    "日语",
+    "english",
+    "mandarin",
+    "chinese",
+    "bilingual",
+    "语言",
+    "英语",
+    "中文",
+    "普通话",
+    "双语"
+   ],
+   "a": {
+    "en": "English and Mandarin, both fluent, and conversational Japanese. 日本語で日常会話ができます。",
+    "zh": "英语和普通话都流利，日语可以日常交流。日本語で日常会話ができます。"
+   },
+   "pose": "smile",
+   "node": "langs",
+   "next": [
+    "remote",
+    "certs"
+   ],
+   "label": {
+    "en": "Languages?",
+    "zh": "会哪些语言？"
+   }
+  },
+  {
+   "id": "certs",
+   "keys": [
+    "cert",
+    "certs",
+    "certificate",
+    "certification",
+    "psm",
+    "pmp",
+    "google ai",
+    "scrum.org",
+    "证书",
+    "认证",
+    "考证"
+   ],
+   "a": {
+    "en": "PSM II (Scrum.org, Nov 2026), Google AI Professional Certificate (17 Nov 2026), and PMP in progress. The verify links are on the map.",
+    "zh": "PSM II（Scrum.org，2026 年 11 月）、Google AI 专业证书（2026 年 11 月 17 日），PMP 正在考。导图里有验证链接。"
+   },
+   "pose": "scan",
+   "node": "certs",
+   "next": [
+    "agile",
+    "languages"
+   ],
+   "label": {
+    "en": "Certificates?",
+    "zh": "有哪些证书？"
+   }
+  },
+  {
+   "id": "ai",
+   "keys": [
+    "ai project",
+    "assistant",
+    "meeting assistant",
+    "whisper",
+    "jira",
+    "confluence",
+    "作品",
+    "助手",
+    "会议助手",
+    "ai作品"
+   ],
+   "a": {
+    "en": "My AI work is the AI Meeting & Delivery Assistant: it turns a bilingual meeting into requirements, a Confluence page, Jira issues and owner emails, with a person approving each step. To be honest about it: 42 automated tests pass and local Whisper transcription is verified; Jira and Confluence are connected read-only; Claude and Gmail aren't run live yet.",
+    "zh": "我的 AI 作品是 AI 会议与交付助手：把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。实话实说：42 项自动化测试通过，本地 Whisper 转写已验证；Jira 和 Confluence 已连接只读；Claude 和 Gmail 还没真实运行。"
+   },
+   "pose": "scan",
+   "node": "ai",
+   "next": [
+    "trailer",
+    "aiwork"
+   ],
+   "label": {
+    "en": "Your AI project?",
+    "zh": "你的 AI 作品？"
+   }
+  },
+  {
+   "id": "trailer",
+   "keys": [
+    "trailer",
+    "video",
+    "demo",
+    "watch",
+    "宣传片",
+    "视频",
+    "演示"
+   ],
+   "a": {
+    "en": "There's a 61-second trailer on the AI branch, and the project page has the demo and the 9-chapter walkthrough.",
+    "zh": "AI 分支里有一支 61 秒的宣传片，项目详情页有演示和 9 章完整流程。"
+   },
+   "pose": "greet",
+   "node": "ai-trailer",
+   "next": [
+    "ai",
+    "contact"
+   ],
+   "label": {
+    "en": "Show the trailer",
+    "zh": "看宣传片"
+   }
+  },
+  {
+   "id": "contact",
+   "keys": [
+    "contact",
+    "email",
+    "linkedin",
+    "reach",
+    "get in touch",
+    "connect",
+    "联系",
+    "邮箱",
+    "领英",
+    "怎么找你"
+   ],
+   "a": {
+    "en": "LinkedIn: linkedin.com/in/zhen-jia-pm · Email: jiazhen8023@gmail.com. I'm in Sydney and open to remote.",
+    "zh": "LinkedIn：linkedin.com/in/zhen-jia-pm · 邮箱：jiazhen8023@gmail.com。我在悉尼，也可以远程。"
+   },
+   "pose": "greet",
+   "node": "contact",
+   "next": [
+    "whyhire",
+    "career"
+   ],
+   "label": {
+    "en": "How to reach you?",
+    "zh": "怎么联系你？"
+   }
+  }
+ ]
+}

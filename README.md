@@ -19,6 +19,7 @@ Start with `HANDOFF.md` (state and next steps), then `PROJECT_BRIEF.md` (require
 | Path | What |
 |---|---|
 | `content/profile.json`, `content/profile.md` | Verified career facts, STAR strengths, how-I-work, ESTJ, certifications and contact, in EN and ZH |
+| `content/avatar.json` | The AI avatar's answers in Zhen's voice (EN/ZH), with keywords, pose and map link per answer; `"draft": true` answers need her review. Check routing with `node tests/avatar-routing.cjs` |
 | `content/mindmap.json` | The home page's multi-level mind map (EN/ZH), built from the profile facts; nodes with `"draft": true` are wording written on Zhen's behalf and need her review |
 | `assets/character/` | Approved character sheet, high-res originals, transparent cut-outs, avatar and web sizes, plus prompts and Canva IDs (see its `README.md`) |
 | `assets/app-demo/` | App videos (labelled with their true status), raw recordings data, synthetic meeting audio, narration, screenshots (see its `README.md`) |

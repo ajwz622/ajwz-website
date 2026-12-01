@@ -85,7 +85,7 @@ button{font:inherit;color:inherit}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
 .nd.root .who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.nd.root img{width:54px;height:54px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pink)}
+.nd.root img{width:54px;height:54px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pink)}
 .nd.root h1{font-size:30px}
 .nd.root .role{font:500 12px/1.3 "JetBrains Mono",monospace;color:var(--ice);margin-top:4px}
 .nd.root p{font-size:14px;margin:0 0 12px;color:#d9d2e4}
@@ -122,7 +122,35 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 #tv p{margin:0;padding:12px 16px;font-size:13px;color:var(--muted)}
 #chat .dlg{position:relative;width:min(940px,96vw);height:min(640px,92svh);display:grid;grid-template-columns:300px 1fr}
 .fig{position:relative;background:radial-gradient(70% 60% at 50% 60%,rgba(128,104,217,.35),transparent 70%),radial-gradient(40% 30% at 50% 95%,rgba(67,201,160,.25),transparent 70%),var(--bg);border-right:1px solid var(--berry);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 12px 14px}
-.fig img{height:78%;max-height:470px;object-fit:contain;filter:drop-shadow(0 0 1px #83DDEB) drop-shadow(0 0 14px rgba(128,104,217,.55))}
+.stagefig{position:relative;width:100%;flex:1;min-height:0}
+.stagefig img{position:absolute;left:50%;bottom:0;height:100%;max-height:480px;transform:translateX(-50%);object-fit:contain;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 0 1px rgba(131,221,235,.9)) drop-shadow(0 0 16px rgba(128,104,217,.55))}
+.stagefig img.p-close{left:0;right:0;width:100%;height:100%;max-height:none;transform:none;object-fit:cover;object-position:38% 20%;border-radius:16px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.fig[data-pose=idle] .p-front,.fig[data-pose=greet] .p-front,.fig[data-pose=talk] .p-front,.fig[data-pose=scan] .p-front,.fig[data-pose=think] .p-side,.fig[data-pose=bye] .p-back,.fig[data-pose=smile] .p-close{opacity:1}
+.fig[data-pose=idle] .p-front{animation:breathe 4s ease-in-out infinite}
+.fig.play[data-pose=greet] .p-front{animation:hop .9s cubic-bezier(.3,1.6,.5,1) 2}
+.fig[data-pose=talk] .p-front{animation:bobtalk .5s ease-in-out infinite alternate}
+.fig.play[data-pose=think] .p-side{animation:sway 2.4s ease-in-out infinite}
+.fig.play[data-pose=smile] .p-close{animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes breathe{50%{transform:translateX(-50%) translateY(-3px) scale(1.006)}}
+@keyframes hop{0%,100%{transform:translateX(-50%)}35%{transform:translateX(-50%) translateY(-14px) rotate(-1.5deg)}65%{transform:translateX(-50%) translateY(0) rotate(1deg)}}
+@keyframes bobtalk{to{transform:translateX(-50%) translateY(-2px) rotate(.4deg)}}
+@keyframes sway{50%{transform:translateX(-50%) rotate(-1.2deg) translateY(-2px)}}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+.holo{position:absolute;left:calc(50% - 1%);top:19.5%;width:22%;height:15%;border-radius:8px;opacity:0;pointer-events:none;background:linear-gradient(180deg,rgba(131,221,235,.35),rgba(128,104,217,.15));box-shadow:0 0 24px 6px rgba(131,221,235,.35);overflow:hidden;transition:opacity .3s}
+.holo i{position:absolute;left:0;right:0;height:3px;background:#83DDEB;box-shadow:0 0 10px #83DDEB;animation:scanline 1.1s linear infinite}
+@keyframes scanline{from{top:0}to{top:100%}}
+.fig[data-pose=scan] .holo{opacity:1}
+.bubble{position:absolute;top:6%;left:58%;padding:5px 12px;border-radius:14px 14px 14px 4px;background:var(--pink);color:#2a0f22;font-weight:700;font-size:14px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fig[data-pose=greet] .bubble.hi{opacity:1;transform:none}
+.bubble.dots{background:var(--card2);border:1px solid var(--line);display:flex;gap:4px;padding:8px 10px;left:60%}
+.bubble.dots i{width:6px;height:6px;border-radius:50%;background:var(--ice);animation:bob 1s infinite}
+.bubble.dots i:nth-child(2){animation-delay:.15s}.bubble.dots i:nth-child(3){animation-delay:.3s}
+.fig[data-pose=think] .bubble.dots{opacity:1;transform:none}
+.spark{position:absolute;inset:0;pointer-events:none}
+.spark i{position:absolute;width:10px;height:10px;opacity:0;background:var(--pink);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.spark i:nth-child(1){left:18%;top:18%}.spark i:nth-child(2){left:78%;top:28%;background:var(--ice)}.spark i:nth-child(3){left:66%;top:8%;width:7px;height:7px}
+.fig.play[data-pose=smile] .spark i{animation:twinkle 1.4s ease-out 2}
+@keyframes twinkle{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
 .fig .who{margin-top:10px;text-align:center}
 .fig .who b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px}
 .fig .who small{font:500 11px/1.4 "JetBrains Mono",monospace;color:var(--ice)}
@@ -158,11 +186,12 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
  .nd,.nd.branch,.nd.video,.nd.root{width:auto}
  #chat .dlg{grid-template-columns:1fr;grid-template-rows:200px 1fr;height:96svh}
  .fig{flex-direction:row;justify-content:flex-start;gap:12px;border-right:0;border-bottom:1px solid var(--berry);padding:10px 16px 0;align-items:flex-end}
- .fig img{height:190px}
+ .stagefig{height:190px;flex:none;width:180px}
+ .stagefig img{max-height:190px}
  .fig .who{text-align:left;margin:0 0 14px}
 }
 @media (prefers-reduced-motion:reduce){
- .wire.flow,.wire.born,.nd.root,.live,.typing i{animation:none!important}
+ .wire.flow,.wire.born,.nd.root,.live,.typing i,.stagefig *,.stagefig img{animation:none!important}
  .wire.born{stroke-dasharray:none;stroke-dashoffset:0}
  .nd .hd .chev{transition:none}
 }
@@ -196,8 +225,8 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 
 <section class="avbar" aria-label="AI avatar">
   <button type="button" class="avbtn" id="openChat">
-    <img src="media/guide-avatar-256.webp" alt="" width="44" height="44" />
-    <span><b data-t="avTitle">Chat with my AI avatar</b><small data-t="avSub">Ask about my work · answers from my verified profile</small></span>
+    <img src="media/avatar-256.webp" alt="" width="44" height="44" />
+    <span><b data-t="avTitle">Chat with my AI avatar</b><small data-t="avSub">Ask me anything about work, like how I handle a delay</small></span>
     <span class="live" aria-hidden="true"></span>
   </button>
   <p class="credit" data-t="credit">Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.</p>
@@ -214,9 +243,21 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 <dialog id="chat" aria-labelledby="chatTitle">
   <div class="dlg">
     <button class="x" type="button" data-close aria-label="Close">✕</button>
-    <div class="fig"><img id="figImg" src="media/guide-wave-640.webp" alt="Full-body AI-generated illustration of Zhen" /><div class="who"><b>Zhen · AI</b><small data-t="figSub">AI-generated likeness</small></div></div>
+    <div class="fig" id="fig" data-pose="idle">
+      <div class="stagefig" role="img" aria-label="AI-generated illustration of Zhen">
+        <img class="p-front" src="media/pose-front.webp" alt="" />
+        <img class="p-side" src="media/pose-side.webp" alt="" />
+        <img class="p-back" src="media/pose-back.webp" alt="" />
+        <img class="p-close" src="media/pose-closeup.webp" alt="" />
+        <span class="holo" aria-hidden="true"><i></i></span>
+        <span class="bubble hi" aria-hidden="true">Hi!</span>
+        <span class="bubble dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="spark" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="who"><b>Zhen · AI</b><small data-t="figSub">AI-generated likeness</small><span class="mood" id="mood" aria-live="off"></span></div>
+    </div>
     <div class="chatcol">
-      <div class="chathead"><b id="chatTitle" data-t="chatTitle">Zhen's AI avatar</b><p data-t="chatNote">Scripted from my verified profile. It is not a live AI model and doesn't store what you type.</p></div>
+      <div class="chathead"><b id="chatTitle" data-t="chatTitle">Zhen's AI avatar</b><p data-t="chatNote">Answers in my voice, written in advance from my verified profile. Not a live AI model; nothing you type is stored.</p></div>
       <div class="log" id="log" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="ask" id="ask"><input id="q" autocomplete="off" aria-label="Your question" /><button type="submit" data-t="send">Send</button></form>
@@ -225,16 +266,17 @@ dialog::backdrop{background:rgba(8,6,13,.72)}
 </dialog>
 
 <script id="mindmap-data" type="application/json">__MINDMAP_JSON__</script>
+<script id="avatar-data" type="application/json">__AVATAR_JSON__</script>
 <script>
 {
 const DATA = JSON.parse(document.getElementById("mindmap-data").textContent);
 const UI = {
   en: { skip:"Skip to the mind map", role:"· Technical Project Manager", topProject:"AI project", fit:"Fit", reset:"Collapse", hint:"Click a node to branch out · drag to pan · Ctrl/pinch to zoom · arrow keys move",
-    avTitle:"Chat with my AI avatar", avSub:"Ask about my work · answers from my verified profile", credit:"Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.",
-    tvCap:"61 s motion trailer, no sound. Real app screens with a synthetic meeting; it states that translation and external writes are not yet live-verified.", chatTitle:"Zhen's AI avatar", chatNote:"Scripted from my verified profile. It is not a live AI model and doesn't store what you type.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
+    avTitle:"Chat with my AI avatar", avSub:"Ask me anything about work, like how I handle a delay", credit:"Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.",
+    tvCap:"61 s motion trailer, no sound. Real app screens with a synthetic meeting; it states that translation and external writes are not yet live-verified.", chatTitle:"Zhen's AI avatar", chatNote:"Answers in my voice, written in advance from my verified profile. Not a live AI model; nothing you type is stored.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
   zh: { skip:"跳到思维导图", role:"· 技术项目经理", topProject:"AI 项目", fit:"适应画面", reset:"收起", hint:"点击节点逐级展开 · 拖动平移 · Ctrl/双指缩放 · 方向键移动",
-    avTitle:"和我的 AI 分身聊聊", avSub:"问问我的工作 · 回答来自已核实的资料", credit:"借助 AI 制作，由 Zhen Jia 主导、审阅和验证。AI 分身为 AI 生成的形象。",
-    tvCap:"61 秒动态宣传片，无声。真实应用画面 + 合成会议；片中注明翻译和外部写入尚未真实验证。", chatTitle:"Zhen 的 AI 分身", chatNote:"回答基于我已核实的资料预先编写，不是实时 AI 模型，也不会保存你输入的内容。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
+    avTitle:"和我的 AI 分身聊聊", avSub:"问我工作上的事，比如项目延期怎么办", credit:"借助 AI 制作，由 Zhen Jia 主导、审阅和验证。AI 分身为 AI 生成的形象。",
+    tvCap:"61 秒动态宣传片，无声。真实应用画面 + 合成会议；片中注明翻译和外部写入尚未真实验证。", chatTitle:"Zhen 的 AI 分身", chatNote:"用我的口吻、根据已核实资料预先写好的回答。不是实时 AI 模型，也不会保存你输入的内容。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
 };
 const BRANCH_COL = ["#43C9A0", "#F394C7", "#83DDEB", "#8068D9", "#43C9A0", "#F394C7", "#83DDEB"];
 let lang = "en"; try { lang = localStorage.getItem("pr-lang") === "zh" ? "zh" : "en"; } catch {}
@@ -271,7 +313,7 @@ function visibleList() {
 function nodeHTML(n) {
   const u = UI[lang], has = (n.children || []).length > 0;
   if (n.kind === "root") {
-    return `<div class="who"><img src="media/guide-avatar-256.webp" alt="" width="54" height="54" /><div><h1>${esc(L(n.title))}</h1><div class="role">${esc(L(n.tag))}</div></div></div>
+    return `<div class="who"><img src="media/avatar-256.webp" alt="" width="54" height="54" /><div><h1>${esc(L(n.title))}</h1><div class="role">${esc(L(n.tag))}</div></div></div>
       <p>${esc(L(n.body))}</p><div class="pills">${n.pillars.map((p, i) => `<span class="${i === 3 ? "ai" : ""}">${esc(L(p))}</span>`).join("")}</div>`;
   }
   const head = `<div class="hd"><span class="ic" style="background:${colorOf(n)}"></span>${esc(L(n.tag))}${has ? `<span class="n">${n.children.length}<span class="chev" aria-hidden="true">›</span></span>` : ""}</div>`;
@@ -496,59 +538,57 @@ function openTrailer() { tv.showModal(); const v = $("trailer"); v.currentTime =
 tv.addEventListener("close", () => $("trailer").pause());
 document.querySelectorAll("dialog").forEach((d) => { d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); });
 
-// ---------- AI avatar chat (scripted, from the verified content) ----------
-const T = (en, zh) => ({ en, zh });
-const INTENTS = [
-  { k: ["hire","hiring","role","job","position","available","open to","招聘","职位","机会","工作机会","找工作"], a: T("I'm a Technical Project Manager, open to TPM roles in Sydney or remote. My strengths: logical analysis, communication and coordination, and project delivery, with AI I can show evidence for.", "我是技术项目经理，正在寻找悉尼或远程的 TPM 机会。我的强项是逻辑分析、沟通协调和项目交付，AI 能力有实打实的作品作证。"), node: "strengths", next: ["career","ai","contact"] },
-  { id: "career", k: ["career","experience","background","worked","经历","履历","背景","做过"], a: T("2019: Computer Science at the University of Sydney. 2020: Programmer Analyst at LifeByte, promoted to technical PM within six months. 2021–23: delivered TMGM's loyalty platform. 2024–26: technical PM at STAR X, running 3–5 projects at once. Part-time since 2021: co-founder at XGIMI Australia.", "2019 年悉尼大学计算机科学毕业；2020 年在 LifeByte 做程序分析师，六个月内升任技术项目经理；2021–23 年交付 TMGM 积分平台；2024–26 年在 STAR X 做技术项目经理，同时推进 3–5 个项目；2021 年起兼职联合创办 XGIMI Australia。"), node: "career", next: ["starx","tmgm","xgimi"] },
-  { id: "starx", k: ["star x","starx","crm","distributor","经销商"], a: T("At STAR X I ran 3–5 concurrent projects with teams of 5–10. The headline: a custom automotive CRM for a national distributor, about two months from agreed scope to production, with 1 designer and 3 developers. It's still in daily use.", "在 STAR X，我同时管理 3–5 个项目，团队 5–10 人。代表作是为一家全国性经销商做的定制汽车 CRM：从确定范围到上线约两个月，1 名设计 + 3 名开发，至今仍每天在用。"), node: "starx", next: ["tmgm","estj"] },
-  { id: "tmgm", k: ["tmgm","lifebyte","loyalty","points","积分"], a: T("At LifeByte I delivered TMGM's loyalty and rewards platform in just over three months: points earning, conversion, redemption, inventory and approvals. I found calculation errors and API / front-end mismatches before launch and still launched on schedule. The Jira workflows I designed were used by four PMs and stayed in use after I left.", "在 LifeByte，我用三个多月交付了 TMGM 的积分与奖励平台：积分获取、兑换、商品兑换、库存和审批。上线前我发现了计算错误和接口与前端不一致的问题，仍按期上线。我设计的 Jira 流程四位 PM 都在用，我离开后仍在沿用。"), node: "lifebyte-pm", next: ["starx","strengths"] },
-  { id: "xgimi", k: ["xgimi","co-founder","founder","amazon","jb hi-fi","创始","创业"], a: T("Since 2021, part-time, I'm co-founder and commercial manager at XGIMI Australia: sales channels like Amazon and JB Hi-Fi, work with Harvey Norman, and inventory and channel plans with headquarters in China. It gives me the commercial view: margins, stock and customers.", "2021 年起我兼职担任 XGIMI Australia 联合创始人和商务经理：负责 Amazon、JB Hi-Fi 等渠道，与 Harvey Norman 合作，并和中国总部协调库存与渠道计划。这让我从利润、库存和客户的角度看业务。"), node: "xgimi", next: ["career","languages"] },
-  { id: "strengths", k: ["strength","good at","skill","强项","优势","擅长","能力"], a: T("Three things: logical analysis (break rules into parts that can be checked), communication and coordination (one shared understanding across sales, risk, devs and design), and delivery (fix the scope, line up the team, hold the date). Each has a STAR story on the map.", "三件事：逻辑分析（把规则拆成能核对的部分）、沟通协调（让销售、风控、开发、设计读到同一份理解）、交付（锁范围、带团队、守日期）。导图里每项都有 STAR 案例。"), node: "strengths", next: ["estj","ai"] },
-  { id: "estj", k: ["estj","mbti","personality","性格","人格"], a: T("Self-described ESTJ. Translation: there will be a plan. E keeps people talking, S keeps requirements concrete, T keeps trade-offs honest, J keeps owners and dates clear. Open the ESTJ branch to see where each one shows up at work.", "自评 ESTJ，翻译一下：一定会有计划。E 让大家保持沟通，S 让需求具体，T 让取舍诚实，J 让负责人和日期清楚。展开 ESTJ 分支能看到每个字母在工作里怎么体现。"), node: "mbti", next: ["e","s"] },
-  { id: "e", k: ["extravert","extrovert","外向"," e "], a: T("E: I'm energised by working with people. At work that means clients, developers and business teams keep talking, so problems surface early. At STAR X I brought in a client through my own network and led the first demo.", "E：和人一起工作让我更有能量。在职场上，这意味着客户、开发和业务团队一直在沟通，问题能更早暴露。在 STAR X，我通过个人人脉引入客户，并负责首次演示。"), node: "m-e", next: ["s","estj"] },
-  { id: "s", k: ["sensing","detail","细节","实感"," s "], a: T("S: I trust facts and details. As a PM that keeps requirements concrete: real rules, real numbers, testable criteria. It's how I caught calculation errors before the TMGM launch.", "S：我相信事实和细节。做 PM 时，这让需求保持具体：真实规则、真实数字、可测试的标准。我就是这样在 TMGM 上线前发现了计算错误。"), node: "m-s", next: ["estj","tmgm"] },
-  { id: "languages", k: ["language","japanese","日语","日本","english","mandarin","chinese","语言","英语","中文","普通话"], a: T("English and Mandarin, both fluent. Japanese: conversational. 日本語で日常会話ができます。", "英语和普通话都流利，日语可以日常交流。日本語で日常会話ができます。"), node: "langs", next: ["certs","contact"] },
-  { id: "certs", k: ["cert","psm","pmp","google","scrum","证书","认证"], a: T("PSM II (Scrum.org, Nov 2026), Google AI Professional Certificate (17 Nov 2026), and PMP in progress. The verify links are on the map.", "PSM II（Scrum.org，2026 年 11 月）、Google AI 专业证书（2026 年 11 月 17 日），PMP 正在考。导图里有验证链接。"), node: "certs", next: ["languages","ai"] },
-  { id: "ai", k: ["ai","assistant","project","meeting","claude","whisper","作品","项目","助手","会议"], a: T("My AI work is the AI Meeting & Delivery Assistant: it turns a bilingual meeting into requirements, a Confluence page, Jira issues and owner emails, with a person approving each step. Honestly: 42 automated tests pass and local Whisper transcription is verified; Jira and Confluence are connected read-only; Claude and Gmail aren't run live yet.", "我的 AI 作品是 AI 会议与交付助手：把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。实话实说：42 项自动化测试通过，本地 Whisper 转写已验证；Jira 和 Confluence 已连接只读；Claude 和 Gmail 还没真实运行。"), node: "ai", next: ["trailer","contact"] },
-  { id: "trailer", k: ["trailer","video","demo","宣传片","视频","演示"], a: T("There's a 61-second trailer on the AI branch, and the full project page has the demo and the 9-chapter walkthrough.", "AI 分支里有一支 61 秒的宣传片，项目详情页有演示和 9 章完整流程。"), node: "ai-trailer", next: ["ai","contact"] },
-  { id: "contact", k: ["contact","email","linkedin","reach","联系","邮箱","领英"], a: T("LinkedIn: linkedin.com/in/zhen-jia-pm · Email: jiazhen8023@gmail.com. I'm in Sydney and open to remote.", "LinkedIn：linkedin.com/in/zhen-jia-pm · 邮箱：jiazhen8023@gmail.com。我在悉尼，也可以远程。"), node: "contact", next: ["career","ai"] },
-  { id: "hi", k: ["hi","hello","hey","你好","嗨","哈喽"], a: T("Hi! Nice to meet you. What brings you here?", "你好！很高兴认识你。你是来做什么的呢？"), next: ["hire","ai","career"] },
-  { id: "thanks", k: ["thank","thx","谢谢","感谢"], a: T("Thank you for stopping by! If you'd like to talk properly, LinkedIn is the fastest way to reach me.", "谢谢你来看看！想正式聊聊的话，LinkedIn 是最快联系到我的方式。"), next: ["contact"] }
-];
-INTENTS[0].id = "hire";
-const CHIP = { hire: T("I'm hiring a TPM","我在招 TPM"), career: T("Your career?","你的经历？"), starx: T("STAR X?","STAR X 做了什么？"), tmgm: T("The TMGM project?","TMGM 项目？"), xgimi: T("XGIMI?","XGIMI？"), strengths: T("Your strengths?","你的强项？"), estj: T("Why ESTJ?","为什么是 ESTJ？"), e: T("What does E bring?","E 带来什么？"), s: T("Why S helps a PM?","S 对 PM 有什么用？"), languages: T("Languages?","会哪些语言？"), certs: T("Certificates?","有哪些证书？"), ai: T("Your AI project?","你的 AI 作品？"), trailer: T("Show the trailer","看宣传片"), contact: T("How to reach you?","怎么联系你？") };
-const byIntent = Object.fromEntries(INTENTS.map((x) => [x.id, x]));
-const log = $("log"), chips = $("chips"), chat = $("chat");
+// ---------- AI avatar chat: scripted in Zhen's voice (content/avatar.json), with poses ----------
+const AV = JSON.parse(document.getElementById("avatar-data").textContent);
+const byIntent = Object.fromEntries(AV.intents.map((x) => [x.id, x]));
+const log = $("log"), chips = $("chips"), chat = $("chat"), fig = $("fig");
+let poseTimer = null, fbIx = 0;
+// pose: idle | greet | smile | scan | think | talk | bye — swaps the figure and plays a short motion
+function pose(p, hold = 2600) {
+  clearTimeout(poseTimer);
+  fig.dataset.pose = p; fig.classList.remove("play"); void fig.offsetWidth; fig.classList.add("play");
+  if (p !== "idle" && hold) poseTimer = setTimeout(() => (fig.dataset.pose = "idle"), hold);
+}
 function addMsg(text, who, node) {
   const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
   if (node && byId[node]) { const b = document.createElement("button"); b.type = "button"; b.className = "act"; b.textContent = UI[lang].show; b.addEventListener("click", () => showOnMap(node)); m.appendChild(document.createElement("br")); m.appendChild(b); }
   log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
 }
-function setChips(ids) { chips.innerHTML = ids.filter((i) => CHIP[i]).map((i) => `<button type="button" data-i="${i}">${esc(L(CHIP[i]))}</button>`).join(""); }
-function reply(intent) {
+function setChips(ids) { chips.innerHTML = ids.filter((i) => byIntent[i]?.label).map((i) => `<button type="button" data-i="${i}">${esc(L(byIntent[i].label))}</button>`).join(""); }
+function reply(x) {
+  // while "typing": think for situations, check the laptop for facts
+  pose(x.pose === "think" ? "think" : x.pose === "scan" ? "scan" : "talk", 0);
   const t = document.createElement("div"); t.className = "msg bot"; t.innerHTML = '<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
-  setTimeout(() => { t.remove(); addMsg(L(intent.a), "bot", intent.node); setChips(intent.next || []); }, reduce.matches ? 0 : 650);
+  const delay = reduce.matches ? 0 : Math.min(1400, 500 + L(x.a).length * 2);
+  setTimeout(() => { t.remove(); addMsg(L(x.a), "bot", x.node); setChips(x.next || []); pose(x.pose || "talk", 3200); }, delay);
+}
+const escRe = (x) => x.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&");
+function match(text) {
+  const q = " " + text.toLowerCase().replace(/[’']/g, "'") + " ";
+  const hit = (w) => /^[a-z0-9 .'&-]+$/.test(w) ? new RegExp("(^|[^a-z])" + escRe(w) + "([^a-z]|$)").test(q) : q.includes(w);
+  let best = null, score = 0;
+  AV.intents.forEach((x) => { const sc = x.keys.reduce((a, w) => a + (hit(w) ? w.length + 2 : 0), 0); if (sc > score) { score = sc; best = x; } });
+  return best;
 }
 function ask(text) {
   addMsg(text, "me");
-  const q = " " + text.toLowerCase() + " ";
-  let best = null, score = 0;
-  const escRe = (x) => x.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&");
-  const hit = (w) => /^[a-z .-]+$/.test(w.trim()) ? new RegExp("(^|[^a-z])" + escRe(w.trim()) + "([^a-z]|$)").test(q) : q.includes(w);
-  INTENTS.forEach((x) => { const s = x.k.reduce((a, w) => a + (hit(w) ? w.trim().length : 0), 0); if (s > score) { score = s; best = x; } });
-  reply(best || { a: T("I only know what's in my verified profile. Try one of these:", "我只知道已核实资料里的内容，试试这些问题："), next: ["career","strengths","estj","ai","languages","contact"] });
+  const x = match(text);
+  if (x) return reply(x);
+  const fb = AV.fallback[fbIx++ % AV.fallback.length];
+  reply({ a: fb, pose: "scan", next: AV.fallbackNext });
 }
-chips.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const x = byIntent[b.dataset.i]; if (b.dataset.i === "trailer") { chat.close(); openTrailer(); return; } addMsg(b.textContent, "me"); reply(x); });
+chips.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const x = byIntent[b.dataset.i]; if (x.id === "trailer") { chat.close(); openTrailer(); return; } addMsg(b.textContent, "me"); reply(x); });
 $("ask").addEventListener("submit", (e) => { e.preventDefault(); const v = $("q").value.trim(); if (!v) return; $("q").value = ""; ask(v); });
+$("q").addEventListener("input", () => { if (fig.dataset.pose === "idle") pose("talk", 900); });
 $("openChat").addEventListener("click", () => {
-  chat.showModal();
+  chat.showModal(); pose("greet", 2400);
   if (!log.children.length) {
-    addMsg(lang === "zh" ? "你好，我是 Zhen 的 AI 分身。可以问我关于工作、经历、ESTJ、语言或 AI 作品的问题。" : "Hi, I'm Zhen's AI avatar. Ask me about my work, my career, ESTJ, languages or my AI project.", "bot");
-    setTimeout(() => { addMsg(lang === "zh" ? "先问你一句：你今天来是为了什么？" : "First, a question for you: what brings you here today?", "bot"); setChips(["hire","ai","career","languages"]); }, reduce.matches ? 0 : 500);
+    addMsg(L(AV.greeting[0]), "bot");
+    setTimeout(() => { addMsg(L(AV.greeting[1]), "bot"); setChips(AV.start); }, reduce.matches ? 0 : 600);
   }
   $("q").placeholder = UI[lang].q; $("q").focus();
 });
+chat.addEventListener("close", () => { clearTimeout(poseTimer); fig.dataset.pose = "idle"; });
 function showOnMap(id) {
   chat.close();
   const path = []; for (let n = byId[id]; n; n = n.parent) path.unshift(n.id);

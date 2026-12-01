@@ -14,14 +14,16 @@ const mindmap = JSON.parse(fs.readFileSync(path.join(root, "content/mindmap.json
 const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
 if (!home.includes("__MINDMAP_JSON__")) throw new Error("site/index.html: missing __MINDMAP_JSON__ placeholder");
 // "<" is escaped so the JSON can never close the <script> element.
-fs.writeFileSync(path.join(out, "index.html"), home.replace("__MINDMAP_JSON__", () => JSON.stringify(mindmap).replace(/</g, "\\u003c")));
+const avatar = JSON.parse(fs.readFileSync(path.join(root, "content/avatar.json"), "utf8"));
+if (!home.includes("__AVATAR_JSON__")) throw new Error("site/index.html: missing __AVATAR_JSON__ placeholder");
+const safe = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
+fs.writeFileSync(path.join(out, "index.html"), home.replace("__MINDMAP_JSON__", () => safe(mindmap)).replace("__AVATAR_JSON__", () => safe(avatar)));
 const media = path.join(out, "media");
 fs.mkdirSync(media, { recursive: true });
 const demo = path.join(root, "assets/app-demo/videos");
 fs.copyFileSync(path.join(demo, "amda-release-61s-v3.mp4"), path.join(media, "amda-release-61s-v3.mp4"));
 fs.copyFileSync(path.join(demo, "amda-release-61s-v3-poster.webp"), path.join(media, "amda-trailer-poster.webp"));
-fs.copyFileSync(path.join(root, "assets/character/web/guide-avatar-256.webp"), path.join(media, "guide-avatar-256.webp"));
-for (const f of ["guide-wave-640.webp", "guide-present-640.webp"]) fs.copyFileSync(path.join(root, "assets/character/web", f), path.join(media, f));
+for (const f of ["avatar-256.webp", "pose-front.webp", "pose-side.webp", "pose-back.webp", "pose-closeup.webp"]) fs.copyFileSync(path.join(root, "assets/character/web", f), path.join(media, f));
 
 // Project detail + demo page (the former home page), with its own media folder next to it.
 const proj = path.join(out, "projects/ai-meeting-delivery-assistant");
