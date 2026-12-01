@@ -538,14 +538,34 @@ world.addEventListener("keydown", (e) => {
 // pan & zoom (desktop)
 let drag = null, moved = false;
 viewport.addEventListener("pointerdown", (e) => { if (phone.matches || e.button !== 0 || e.target.closest(".nd,.hud")) return; drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; moved = false; viewport.setPointerCapture(e.pointerId); viewport.classList.add("drag"); });
-viewport.addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; cam.x = drag.cx + dx; cam.y = drag.cy + dy; apply(pos, visibleList()); });
+viewport.addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; cam.x = drag.cx + dx; cam.y = drag.cy + dy; clampCam(); apply(pos, visibleList()); });
 viewport.addEventListener("pointerup", () => { drag = null; viewport.classList.remove("drag"); setTimeout(() => (moved = false), 0); });
 viewport.addEventListener("wheel", (e) => {
   if (phone.matches) return; e.preventDefault();
   if (e.ctrlKey || e.metaKey) { zoomAt(Math.exp(-e.deltaY * .01), e.clientX - viewport.getBoundingClientRect().left, e.clientY - viewport.getBoundingClientRect().top); }
-  else { cam.x -= e.deltaX; cam.y -= e.deltaY; apply(pos, visibleList()); }
+  else { cam.x -= e.deltaX; cam.y -= e.deltaY; clampCam(); apply(pos, visibleList()); }
 }, { passive: false });
-function zoomAt(f, px, py) { const s = Math.max(.35, Math.min(1.6, cam.s * f)); cam.x = px - (px - cam.x) * (s / cam.s); cam.y = py - (py - cam.y) * (s / cam.s); cam.s = s; apply(pos, visibleList()); }
+function zoomAt(f, px, py) { const s = Math.max(minScale(), Math.min(1.6, cam.s * f)); cam.x = px - (px - cam.x) * (s / cam.s); cam.y = py - (py - cam.y) * (s / cam.s); cam.s = s; clampCam(); apply(pos, visibleList()); }
+// Keep the board to the size of the map: the content can't be dragged, scrolled or zoomed away into empty space.
+const EDGE = 80, TOPBAR = 54;
+function contentBox() {
+  const ps = visibleList().map((n) => pos[n.id]).filter(Boolean);
+  if (!ps.length) return null;
+  return { x0: Math.min(...ps.map((p) => p.x)), x1: Math.max(...ps.map((p) => p.x + p.w)), y0: Math.min(...ps.map((p) => p.y)), y1: Math.max(...ps.map((p) => p.y + p.h)) };
+}
+function minScale() { // zooming out stops once the whole map fits
+  const b = contentBox(); if (!b) return .35;
+  const VW = viewport.clientWidth, VH = viewport.clientHeight;
+  return Math.max(.35, Math.min(1, (VW - EDGE * 2) / (b.x1 - b.x0), (VH - TOPBAR - EDGE) / (b.y1 - b.y0)));
+}
+function clampAxis(v, lo, hi) { return lo <= hi ? Math.min(hi, Math.max(lo, v)) : Math.min(lo, Math.max(hi, v)); }
+function clampCam() {
+  const b = contentBox(); if (!b) return;
+  const VW = viewport.clientWidth, VH = viewport.clientHeight, s = cam.s;
+  // larger than the view: its edges may come in at most EDGE px; smaller: it stays fully inside the view
+  cam.x = clampAxis(cam.x, VW - EDGE - b.x1 * s, EDGE - b.x0 * s);
+  cam.y = clampAxis(cam.y, VH - EDGE - b.y1 * s, TOPBAR + 8 - b.y0 * s);
+}
 $("zin").addEventListener("click", () => zoomAt(1.2, viewport.clientWidth / 2, viewport.clientHeight / 2));
 $("zout").addEventListener("click", () => zoomAt(1 / 1.2, viewport.clientWidth / 2, viewport.clientHeight / 2));
 $("fit").addEventListener("click", () => relayout(null, { fit: true }));
