@@ -19,13 +19,14 @@ Start with `HANDOFF.md` (state and next steps), then `PROJECT_BRIEF.md` (require
 | Path | What |
 |---|---|
 | `content/profile.json`, `content/profile.md` | Verified career facts, STAR strengths, how-I-work, ESTJ, certifications and contact, in EN and ZH |
+| `content/mindmap.json` | The home page's multi-level mind map (EN/ZH), built from the profile facts; nodes with `"draft": true` are wording written on Zhen's behalf and need her review |
 | `assets/character/` | Approved character sheet, high-res originals, transparent cut-outs, avatar and web sizes, plus prompts and Canva IDs (see its `README.md`) |
 | `assets/app-demo/` | App videos (labelled with their true status), raw recordings data, synthetic meeting audio, narration, screenshots (see its `README.md`) |
 | `capture/` | Playwright recorders for the real app: `capture.cjs` (screenshots), `walkthrough.cjs` (9-chapter walkthrough), `sample-stt.cjs` (fake mic → Whisper → translation) |
 | `voice/` | Kokoro TTS (`tts.py`), synthetic meeting audio (`meeting_audio.py`), app-demo narration lines, the sample cut (`sample_cut.py`) |
 | `video/` | Remotion compositions cut from the real app recording: `HomePreview`, `VoiceSampleEN`, `VoiceSampleZH` |
 | `docs/` | App demo docs: `FULL_DEMO_SCRIPT.md` (17 chapters, EN and ZH), `DEMO_STORYBOARD.md`, `FEATURE_EVIDENCE.md`, `INTEGRATIONS.md` |
-| `site/` | `index.html`: the new home page v1, a node map. `content/profile.json` is injected into it at build time. `projects/ai-meeting-delivery-assistant/index.html`: the app detail and demo page, the former home page, unchanged except for its brand link. `404.html`. |
+| `site/` | `index.html`: the home page (v2: multi-level mind map and AI-avatar chat; `content/mindmap.json` is injected at build time). `projects/ai-meeting-delivery-assistant/index.html`: the app detail and demo page, the former home page, unchanged except for its brand link. `404.html`. |
 | `scripts/build-site.cjs` | Builds `_site/` from `site/`: injects the profile, copies the trailer and poster, the avatar and the project page's media, and fails if any local reference is missing |
 | `perf/scroll-perf.cjs` | Generic scroll-performance probe (Playwright, CPU throttle) |
 | `.claude/skills/` | Design and presentation skills (sources in `SOURCES.md`) |

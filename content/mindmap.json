@@ -1,0 +1,1781 @@
+{
+ "_source": "Mind-map content for the home page (2026-12-01). Facts come from content/profile.json. Nodes with \"draft\": true contain wording written on Zhen's behalf at her request (reflections, MBTI-to-work mapping) and need her review.",
+ "root": {
+  "id": "root",
+  "kind": "root",
+  "tag": {
+   "en": "Technical Project Manager",
+   "zh": "技术项目经理"
+  },
+  "title": {
+   "en": "Zhen Jia",
+   "zh": "Zhen Jia"
+  },
+  "body": {
+   "en": "I turn complex business needs into coordinated delivery, and use AI to build practical tools that support the process.",
+   "zh": "我把复杂的业务需求转化为协调有序的交付，并用 AI 构建支持这个过程的实用工具。"
+  },
+  "children": [
+   {
+    "id": "career",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "Career",
+     "zh": "职业经历"
+    },
+    "body": {
+     "en": "2019 → 2026 · from analyst to technical PM",
+     "zh": "2019 → 2026 · 从分析师到技术项目经理"
+    },
+    "children": [
+     {
+      "id": "starx",
+      "kind": "item",
+      "tag": {
+       "en": "Role",
+       "zh": "职位"
+      },
+      "title": {
+       "en": "STAR X Technology Solutions",
+       "zh": "STAR X Technology Solutions"
+      },
+      "body": {
+       "en": "Project Manager (Technical) · May 2024 – Jun 2026 · custom software for national distributors",
+       "zh": "技术项目经理 · 2024.05 – 2026.06 · 为全国性经销商定制软件"
+      },
+      "children": [
+       {
+        "id": "starx-d",
+        "kind": "detail",
+        "tag": {
+         "en": "Details",
+         "zh": "具体做法"
+        },
+        "title": {
+         "en": "What I ran",
+         "zh": "我负责的工作"
+        },
+        "body": {
+         "en": "Managed 3–5 concurrent projects with teams of 5–10",
+         "zh": "同时管理 3–5 个项目，团队规模 5–10 人"
+        },
+        "children": [
+         {
+          "id": "starx-d1",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "Automotive CRM",
+           "zh": "汽车行业 CRM"
+          },
+          "body": {
+           "en": "Delivered a custom automotive CRM for a national distributor in about two months from agreed scope to production, with 1 designer and 3 developers; still in daily use",
+           "zh": "为一家全国性经销商交付定制汽车 CRM，从确定范围到上线约两个月，团队为 1 名设计和 3 名开发，至今仍每天使用"
+          }
+         },
+         {
+          "id": "starx-d2",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "Second national distributor",
+           "zh": "第二家全国性经销商"
+          },
+          "body": {
+           "en": "For a second national distributor: CRM, website and WeChat mini-program; led planning, risk and the first demo",
+           "zh": "为另一家全国性经销商建设 CRM、官网和微信小程序，负责规划、风险和首次演示"
+          }
+         },
+         {
+          "id": "starx-d3",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "Client & commercials",
+           "zh": "客户与商务"
+          },
+          "body": {
+           "en": "Brought in the client through my own network and handled quotes, contract and budget",
+           "zh": "通过个人人脉引入客户，负责报价、合同与预算"
+          }
+         },
+         {
+          "id": "starx-d4",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "UAT & releases",
+           "zh": "UAT 与发布"
+          },
+          "body": {
+           "en": "Ran UAT and releases in Jira and monday.com",
+           "zh": "在 Jira 和 monday.com 中组织 UAT 与发布"
+          }
+         }
+        ]
+       },
+       {
+        "id": "starx-a",
+        "kind": "detail",
+        "tag": {
+         "en": "Achievement",
+         "zh": "成就"
+        },
+        "title": {
+         "en": "Achievements & reflections",
+         "zh": "成就与感悟"
+        },
+        "body": {
+         "en": "A CRM still in daily use",
+         "zh": "一套至今每天在用的 CRM"
+        },
+        "children": [
+         {
+          "id": "starx-a1",
+          "kind": "leaf",
+          "tag": {
+           "en": "Achievement",
+           "zh": "成就"
+          },
+          "title": {
+           "en": "Scope to production in ~2 months",
+           "zh": "约两个月从定范围到上线"
+          },
+          "body": {
+           "en": "The automotive CRM went live about two months after scope was agreed, and the client still uses it every day.",
+           "zh": "汽车 CRM 在范围确定后约两个月上线，客户至今每天使用。"
+          }
+         },
+         {
+          "id": "starx-a2",
+          "kind": "leaf",
+          "tag": {
+           "en": "Reflection",
+           "zh": "感悟"
+          },
+          "title": {
+           "en": "Fix the scope early",
+           "zh": "尽早锁定范围"
+          },
+          "body": {
+           "en": "Speed came from agreeing the scope first, then protecting it: change went through Jira, not through hallway requests.",
+           "zh": "速度来自先把范围谈定、再守住它：变更走 Jira，而不是口头插队。"
+          },
+          "draft": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "lifebyte-pm",
+      "kind": "item",
+      "tag": {
+       "en": "Role",
+       "zh": "职位"
+      },
+      "title": {
+       "en": "LifeByte Systems · TMGM",
+       "zh": "LifeByte Systems · TMGM"
+      },
+      "body": {
+       "en": "Project Manager (Technical) · Apr 2021 – Nov 2023 · loyalty & rewards",
+       "zh": "技术项目经理 · 2021.04 – 2023.11 · 积分与奖励"
+      },
+      "children": [
+       {
+        "id": "lb-d",
+        "kind": "detail",
+        "tag": {
+         "en": "Details",
+         "zh": "具体做法"
+        },
+        "title": {
+         "en": "The loyalty platform",
+         "zh": "积分平台"
+        },
+        "body": {
+         "en": "Delivered TMGM's loyalty and rewards platform in just over three months with 5–6 developers and 2 designers: points earning, conversion, redemption, inventory and approvals",
+         "zh": "带领 5–6 名开发和 2 名设计，用三个多月交付 TMGM 积分与奖励平台：积分获取、兑换、商品兑换、库存与审批"
+        },
+        "children": [
+         {
+          "id": "lb-d1",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "Requirements into rules",
+           "zh": "需求变规则"
+          },
+          "body": {
+           "en": "Turned sales, marketing and risk requirements into points rules and solutions",
+           "zh": "把销售、市场和风控的需求转化为积分规则和解决方案"
+          }
+         },
+         {
+          "id": "lb-d2",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "Caught before launch",
+           "zh": "上线前发现问题"
+          },
+          "body": {
+           "en": "Found calculation errors and API / front-end mismatches before launch, coordinated the fixes and still launched on schedule",
+           "zh": "上线前发现计算错误以及接口与前端不一致的问题，协调修复后仍按期上线"
+          }
+         },
+         {
+          "id": "lb-d3",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "After launch",
+           "zh": "上线之后"
+          },
+          "body": {
+           "en": "Handled 2–3 enhancement requests a week after launch",
+           "zh": "上线后每周处理 2–3 个优化需求"
+          }
+         }
+        ]
+       },
+       {
+        "id": "lb-a",
+        "kind": "detail",
+        "tag": {
+         "en": "Achievement",
+         "zh": "成就"
+        },
+        "title": {
+         "en": "Achievements & reflections",
+         "zh": "成就与感悟"
+        },
+        "body": {
+         "en": "On schedule, and tooling that outlived the role",
+         "zh": "按期上线，流程工具比我待得更久"
+        },
+        "children": [
+         {
+          "id": "lb-a1",
+          "kind": "leaf",
+          "tag": {
+           "en": "Achievement",
+           "zh": "成就"
+          },
+          "title": {
+           "en": "Jira system for four PMs",
+           "zh": "四位 PM 共用的 Jira 体系"
+          },
+          "body": {
+           "en": "Designed Jira boards, workflows and automated task allocation used by four PMs and all project staff, still in use after I left",
+           "zh": "设计 Jira 看板、流程和自动分派，供四位项目经理及全体项目成员使用，离职后仍在沿用"
+          }
+         },
+         {
+          "id": "lb-a2",
+          "kind": "leaf",
+          "tag": {
+           "en": "Reflection",
+           "zh": "感悟"
+          },
+          "title": {
+           "en": "Check the numbers end to end",
+           "zh": "端到端核对数字"
+          },
+          "body": {
+           "en": "In a points system, one wrong formula is a customer complaint. Testing the calculations myself is what kept the launch date.",
+           "zh": "在积分系统里，一个公式错了就是一位客户的投诉。亲自核对计算，才守住了上线日期。"
+          },
+          "draft": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "lifebyte-an",
+      "kind": "item",
+      "tag": {
+       "en": "Role",
+       "zh": "职位"
+      },
+      "title": {
+       "en": "LifeByte Systems",
+       "zh": "LifeByte Systems"
+      },
+      "body": {
+       "en": "Programmer Analyst · Oct 2020 – Apr 2021 · fintech for trading clients",
+       "zh": "程序分析师 · 2020.10 – 2021.04 · 面向交易客户的金融科技"
+      },
+      "children": [
+       {
+        "id": "an-d",
+        "kind": "leaf",
+        "tag": {
+         "en": "Details",
+         "zh": "具体做法"
+        },
+        "title": {
+         "en": "Close to the code",
+         "zh": "靠近代码起步"
+        },
+        "body": {
+         "en": "Started close to the code, learning how requirements turn into systems",
+         "zh": "从靠近代码的位置起步，理解需求如何变成系统"
+        }
+       },
+       {
+        "id": "an-a",
+        "kind": "detail",
+        "tag": {
+         "en": "Achievement",
+         "zh": "成就"
+        },
+        "title": {
+         "en": "Achievements & reflections",
+         "zh": "成就与感悟"
+        },
+        "body": {
+         "en": "Promoted to Project Manager (Technical) within six months",
+         "zh": "六个月内晋升为技术项目经理"
+        },
+        "children": [
+         {
+          "id": "an-a1",
+          "kind": "leaf",
+          "tag": {
+           "en": "Reflection",
+           "zh": "感悟"
+          },
+          "title": {
+           "en": "Why the code years matter",
+           "zh": "写代码那段经历的意义"
+          },
+          "body": {
+           "en": "Knowing how requirements turn into systems lets me ask developers the right questions and spot unrealistic plans early.",
+           "zh": "懂需求怎样变成系统，我才能问对开发问题，也能尽早看出不现实的计划。"
+          },
+          "draft": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "xgimi",
+      "kind": "item",
+      "tag": {
+       "en": "Role",
+       "zh": "职位"
+      },
+      "title": {
+       "en": "XGIMI Australia",
+       "zh": "XGIMI Australia"
+      },
+      "body": {
+       "en": "Co-founder · Business Operations & Commercial Manager · 2021 – present, part-time",
+       "zh": "联合创始人 · 业务运营与商务经理 · 2021 至今，兼职"
+      },
+      "children": [
+       {
+        "id": "xg-d",
+        "kind": "detail",
+        "tag": {
+         "en": "Details",
+         "zh": "具体做法"
+        },
+        "title": {
+         "en": "Running the channels",
+         "zh": "经营销售渠道"
+        },
+        "body": {
+         "en": "Runs sales channels including Amazon and JB Hi-Fi, and works with Harvey Norman",
+         "zh": "负责 Amazon、JB Hi-Fi 等销售渠道，并与 Harvey Norman 合作"
+        },
+        "children": [
+         {
+          "id": "xg-d1",
+          "kind": "leaf",
+          "tag": {
+           "en": "Detail",
+           "zh": "细节"
+          },
+          "title": {
+           "en": "Working with HQ",
+           "zh": "与总部协同"
+          },
+          "body": {
+           "en": "Coordinates inventory, fulfilment and channel plans with headquarters in China",
+           "zh": "与中国总部协调库存、履约和渠道计划"
+          }
+         }
+        ]
+       },
+       {
+        "id": "xg-a",
+        "kind": "leaf",
+        "tag": {
+         "en": "Reflection",
+         "zh": "感悟"
+        },
+        "title": {
+         "en": "The commercial view",
+         "zh": "商业视角"
+        },
+        "body": {
+         "en": "Gives me the commercial view: margins, stock and customers, not only tickets",
+         "zh": "让我从商业角度看问题：利润、库存和客户，而不只是工单"
+        }
+       }
+      ]
+     },
+     {
+      "id": "edu",
+      "kind": "item",
+      "tag": {
+       "en": "Education",
+       "zh": "教育"
+      },
+      "title": {
+       "en": "University of Sydney",
+       "zh": "悉尼大学"
+      },
+      "body": {
+       "en": "Bachelor of Computer Science (Information Systems) · 2019",
+       "zh": "计算机科学学士（信息系统方向）· 2019"
+      },
+      "children": [
+       {
+        "id": "edu-d",
+        "kind": "leaf",
+        "tag": {
+         "en": "Details",
+         "zh": "具体做法"
+        },
+        "title": {
+         "en": "Technical foundation",
+         "zh": "技术底子"
+        },
+        "body": {
+         "en": "Hands-on with SQL, Postman, Power BI and Git, so I can talk with developers in their own terms",
+         "zh": "会用 SQL、Postman、Power BI 和 Git，能用开发者的语言沟通"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "strengths",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "Core strengths",
+     "zh": "核心强项"
+    },
+    "body": {
+     "en": "Logical analysis · Communication & coordination · Project delivery · AI",
+     "zh": "逻辑分析 · 沟通协调 · 项目交付 · AI"
+    },
+    "children": [
+     {
+      "id": "st-analysis",
+      "kind": "detail",
+      "tag": {
+       "en": "Strength",
+       "zh": "强项"
+      },
+      "title": {
+       "en": "Logical analysis",
+       "zh": "逻辑分析"
+      },
+      "body": {
+       "en": "Break rules and business into parts that can be checked",
+       "zh": "把规则和业务拆成能核对的部分"
+      },
+      "children": [
+       {
+        "id": "s1",
+        "kind": "item",
+        "tag": {
+         "en": "Strength",
+         "zh": "强项"
+        },
+        "title": {
+         "en": "Structured thinking",
+         "zh": "结构化思考"
+        },
+        "body": {
+         "en": "TMGM wanted points earning, conversion, redemption, inventory and approvals in one platform.",
+         "zh": "TMGM 希望在一个平台里完成积分获取、兑换、商品兑换、库存和审批。"
+        },
+        "children": [
+         {
+          "id": "s1-a",
+          "kind": "detail",
+          "tag": {
+           "en": "Action",
+           "zh": "行动"
+          },
+          "title": {
+           "en": "What I did",
+           "zh": "我的做法"
+          },
+          "body": {
+           "en": "Broke the rules into modules with clear dependencies, and checked the calculations end to end.",
+           "zh": "把规则拆成依赖清晰的模块，并端到端核对计算。"
+          },
+          "children": [
+           {
+            "id": "s1-r",
+            "kind": "leaf",
+            "tag": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "title": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "body": {
+             "en": "Found calculation and API mismatches before launch; shipped on schedule in just over three months.",
+             "zh": "上线前发现计算错误和接口不一致；三个多月按期交付。"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "s5",
+        "kind": "item",
+        "tag": {
+         "en": "Strength",
+         "zh": "强项"
+        },
+        "title": {
+         "en": "Business understanding",
+         "zh": "业务理解"
+        },
+        "body": {
+         "en": "Loyalty points, CRM pipelines and retail channels each have their own rules.",
+         "zh": "积分、CRM 销售流程和零售渠道各有规则。"
+        },
+        "children": [
+         {
+          "id": "s5-a",
+          "kind": "detail",
+          "tag": {
+           "en": "Action",
+           "zh": "行动"
+          },
+          "title": {
+           "en": "What I did",
+           "zh": "我的做法"
+          },
+          "body": {
+           "en": "Learned the commercial side first-hand as co-founder of XGIMI Australia.",
+           "zh": "作为 XGIMI Australia 联合创始人，亲身经营商业一线。"
+          },
+          "children": [
+           {
+            "id": "s5-r",
+            "kind": "leaf",
+            "tag": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "title": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "body": {
+             "en": "Requirements framed around margin, stock and customers, not only screens.",
+             "zh": "需求围绕利润、库存和客户来定义，而不只是页面。"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "st-comm",
+      "kind": "detail",
+      "tag": {
+       "en": "Strength",
+       "zh": "强项"
+      },
+      "title": {
+       "en": "Communication & coordination",
+       "zh": "沟通协调"
+      },
+      "body": {
+       "en": "One shared understanding across sales, risk, devs and design",
+       "zh": "让销售、风控、开发、设计读到同一份理解"
+      },
+      "children": [
+       {
+        "id": "s2",
+        "kind": "item",
+        "tag": {
+         "en": "Strength",
+         "zh": "强项"
+        },
+        "title": {
+         "en": "Communication & coordination",
+         "zh": "沟通与协调"
+        },
+        "body": {
+         "en": "Sales, marketing, risk, developers and designers each wanted different things.",
+         "zh": "销售、市场、风控、开发和设计各有诉求。"
+        },
+        "children": [
+         {
+          "id": "s2-a",
+          "kind": "detail",
+          "tag": {
+           "en": "Action",
+           "zh": "行动"
+          },
+          "title": {
+           "en": "What I did",
+           "zh": "我的做法"
+          },
+          "body": {
+           "en": "Turned each request into shared requirements and points rules everyone could read.",
+           "zh": "把每个诉求整理成大家都能读懂的共同需求和积分规则。"
+          },
+          "children": [
+           {
+            "id": "s2-r",
+            "kind": "leaf",
+            "tag": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "title": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "body": {
+             "en": "One agreed scope, and 2–3 enhancements a week after launch without chaos.",
+             "zh": "范围达成一致；上线后每周 2–3 个优化需求有序推进。"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "st-delivery",
+      "kind": "detail",
+      "tag": {
+       "en": "Strength",
+       "zh": "强项"
+      },
+      "title": {
+       "en": "Project delivery",
+       "zh": "项目交付"
+      },
+      "body": {
+       "en": "Scope fixed, team lined up, dates held",
+       "zh": "锁定范围，带齐团队，守住日期"
+      },
+      "children": [
+       {
+        "id": "s3",
+        "kind": "item",
+        "tag": {
+         "en": "Strength",
+         "zh": "强项"
+        },
+        "title": {
+         "en": "Delivery & execution",
+         "zh": "推进与执行"
+        },
+        "body": {
+         "en": "A national automotive distributor needed a custom CRM, fast.",
+         "zh": "一家全国性汽车经销商急需定制 CRM。"
+        },
+        "children": [
+         {
+          "id": "s3-a",
+          "kind": "detail",
+          "tag": {
+           "en": "Action",
+           "zh": "行动"
+          },
+          "title": {
+           "en": "What I did",
+           "zh": "我的做法"
+          },
+          "body": {
+           "en": "Fixed the scope, ran a team of 1 designer and 3 developers, managed UAT and release.",
+           "zh": "锁定范围，带领 1 名设计和 3 名开发，组织 UAT 与发布。"
+          },
+          "children": [
+           {
+            "id": "s3-r",
+            "kind": "leaf",
+            "tag": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "title": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "body": {
+             "en": "About two months from agreed scope to production; still in daily use.",
+             "zh": "从确定范围到上线约两个月，至今仍每天使用。"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "s4",
+        "kind": "item",
+        "tag": {
+         "en": "Strength",
+         "zh": "强项"
+        },
+        "title": {
+         "en": "Process improvement",
+         "zh": "流程改进"
+        },
+        "body": {
+         "en": "Four PMs shared one delivery team with no common workflow.",
+         "zh": "四位项目经理共用一个交付团队，却没有统一流程。"
+        },
+        "children": [
+         {
+          "id": "s4-a",
+          "kind": "detail",
+          "tag": {
+           "en": "Action",
+           "zh": "行动"
+          },
+          "title": {
+           "en": "What I did",
+           "zh": "我的做法"
+          },
+          "body": {
+           "en": "Designed Jira boards, workflows and automated task allocation.",
+           "zh": "设计 Jira 看板、流程和自动分派。"
+          },
+          "children": [
+           {
+            "id": "s4-r",
+            "kind": "leaf",
+            "tag": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "title": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "body": {
+             "en": "Used by all four PMs and project staff, and still in use after I left.",
+             "zh": "四位项目经理和项目成员都在使用，离职后仍在沿用。"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "st-ai",
+      "kind": "detail",
+      "tag": {
+       "en": "Strength",
+       "zh": "强项"
+      },
+      "title": {
+       "en": "AI in practice",
+       "zh": "AI 实践"
+      },
+      "body": {
+       "en": "AI as a tool with a person accountable",
+       "zh": "AI 是工具，决定仍由人负责"
+      },
+      "children": [
+       {
+        "id": "s6",
+        "kind": "item",
+        "tag": {
+         "en": "Strength",
+         "zh": "强项"
+        },
+        "title": {
+         "en": "AI in practice",
+         "zh": "AI 实践"
+        },
+        "body": {
+         "en": "Meetings in two languages lose decisions before they reach Jira.",
+         "zh": "双语会议里的决定，常常到不了 Jira。"
+        },
+        "children": [
+         {
+          "id": "s6-a",
+          "kind": "detail",
+          "tag": {
+           "en": "Action",
+           "zh": "行动"
+          },
+          "title": {
+           "en": "What I did",
+           "zh": "我的做法"
+          },
+          "body": {
+           "en": "Defined the problem, directed Claude and Codex, tested every step and kept human approval.",
+           "zh": "定义问题，驾驭 Claude 和 Codex，逐步测试，并保留人工审批。"
+          },
+          "children": [
+           {
+            "id": "s6-r",
+            "kind": "leaf",
+            "tag": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "title": {
+             "en": "Result",
+             "zh": "结果"
+            },
+            "body": {
+             "en": "A working assistant with 42 automated tests; see the case study above.",
+             "zh": "做出可用的助手，42 项自动化测试；见上方案例。"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "mbti",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "ESTJ (self-described)",
+     "zh": "ESTJ（自评）"
+    },
+    "body": {
+     "en": "Self-described ESTJ. Translation: there will be a plan.",
+     "zh": "自评 ESTJ。翻译一下：一定会有计划。"
+    },
+    "children": [
+     {
+      "id": "m-e",
+      "kind": "item",
+      "tag": {
+       "en": "Trait",
+       "zh": "特质"
+      },
+      "title": {
+       "en": "E · Extraversion",
+       "zh": "E · 外向"
+      },
+      "body": {
+       "en": "Energised by working with people",
+       "zh": "和人一起工作会让我更有能量"
+      },
+      "children": [
+       {
+        "id": "m-e-w",
+        "kind": "detail",
+        "tag": {
+         "en": "At work",
+         "zh": "职场价值"
+        },
+        "title": {
+         "en": "What it brings to work",
+         "zh": "给职场带来什么"
+        },
+        "body": {
+         "en": "Keeps clients, developers and business teams talking, so problems surface early.",
+         "zh": "让客户、开发和业务团队保持沟通，问题能更早浮出水面。"
+        },
+        "children": [
+         {
+          "id": "m-e-p",
+          "kind": "leaf",
+          "tag": {
+           "en": "Evidence",
+           "zh": "证据"
+          },
+          "title": {
+           "en": "Seen in",
+           "zh": "体现在"
+          },
+          "body": {
+           "en": "At STAR X I brought in a client through my own network and led planning and the first demo.",
+           "zh": "在 STAR X，我通过个人人脉引入客户，并负责规划和首次演示。"
+          }
+         }
+        ]
+       }
+      ],
+      "draft": true
+     },
+     {
+      "id": "m-s",
+      "kind": "item",
+      "tag": {
+       "en": "Trait",
+       "zh": "特质"
+      },
+      "title": {
+       "en": "S · Sensing",
+       "zh": "S · 实感"
+      },
+      "body": {
+       "en": "Trusts facts, details and what can be checked",
+       "zh": "相信事实、细节和能核对的东西"
+      },
+      "children": [
+       {
+        "id": "m-s-w",
+        "kind": "detail",
+        "tag": {
+         "en": "PM advantage",
+         "zh": "PM 优势"
+        },
+        "title": {
+         "en": "Advantage as a PM",
+         "zh": "在 PM 工作中的优势"
+        },
+        "body": {
+         "en": "Requirements stay concrete: real rules, real numbers, testable criteria.",
+         "zh": "需求保持具体：真实的规则、真实的数字、可测试的标准。"
+        },
+        "children": [
+         {
+          "id": "m-s-p",
+          "kind": "leaf",
+          "tag": {
+           "en": "Evidence",
+           "zh": "证据"
+          },
+          "title": {
+           "en": "Seen in",
+           "zh": "体现在"
+          },
+          "body": {
+           "en": "Found calculation errors and API / front-end mismatches before the TMGM launch.",
+           "zh": "在 TMGM 上线前发现计算错误和接口与前端不一致的问题。"
+          }
+         }
+        ]
+       }
+      ],
+      "draft": true
+     },
+     {
+      "id": "m-t",
+      "kind": "item",
+      "tag": {
+       "en": "Trait",
+       "zh": "特质"
+      },
+      "title": {
+       "en": "T · Thinking",
+       "zh": "T · 思考"
+      },
+      "body": {
+       "en": "Decides on criteria, not on volume",
+       "zh": "按标准做决定，而不是谁声音大"
+      },
+      "children": [
+       {
+        "id": "m-t-w",
+        "kind": "detail",
+        "tag": {
+         "en": "PM advantage",
+         "zh": "PM 优势"
+        },
+        "title": {
+         "en": "Advantage as a PM",
+         "zh": "在 PM 工作中的优势"
+        },
+        "body": {
+         "en": "Trade-offs are made visible and judged against goals, so priorities hold up.",
+         "zh": "把取舍摆到台面上、对照目标来判断，优先级才站得住。"
+        },
+        "children": [
+         {
+          "id": "m-t-p",
+          "kind": "leaf",
+          "tag": {
+           "en": "Evidence",
+           "zh": "证据"
+          },
+          "title": {
+           "en": "Seen in",
+           "zh": "体现在"
+          },
+          "body": {
+           "en": "Made trade-offs visible and tracked change in Jira so launch dates held.",
+           "zh": "让取舍看得见，在 Jira 中跟踪变更，守住上线日期。"
+          }
+         }
+        ]
+       }
+      ],
+      "draft": true
+     },
+     {
+      "id": "m-j",
+      "kind": "item",
+      "tag": {
+       "en": "Trait",
+       "zh": "特质"
+      },
+      "title": {
+       "en": "J · Judging",
+       "zh": "J · 判断"
+      },
+      "body": {
+       "en": "Likes a clear plan with owners and dates",
+       "zh": "喜欢有负责人、有日期的清晰计划"
+      },
+      "children": [
+       {
+        "id": "m-j-w",
+        "kind": "detail",
+        "tag": {
+         "en": "At work",
+         "zh": "职场价值"
+        },
+        "title": {
+         "en": "What it brings to work",
+         "zh": "给职场带来什么"
+        },
+        "body": {
+         "en": "Says early when something won't land, and drives a decision through.",
+         "zh": "做不到会提早说，并推动决定落地。"
+        },
+        "children": [
+         {
+          "id": "m-j-p",
+          "kind": "leaf",
+          "tag": {
+           "en": "Evidence",
+           "zh": "证据"
+          },
+          "title": {
+           "en": "Seen in",
+           "zh": "体现在"
+          },
+          "body": {
+           "en": "Ran 3–5 concurrent projects with UAT and releases in Jira and monday.com.",
+           "zh": "同时推进 3–5 个项目，在 Jira 和 monday.com 中组织 UAT 与发布。"
+          }
+         }
+        ]
+       }
+      ],
+      "draft": true
+     },
+     {
+      "id": "m-note",
+      "kind": "leaf",
+      "tag": {
+       "en": "Note",
+       "zh": "说明"
+      },
+      "title": {
+       "en": "A light way in",
+       "zh": "轻松了解我的入口"
+      },
+      "body": {
+       "en": "A light way in. The evidence is in the experience above.",
+       "zh": "轻松了解我的入口，能力证据都在上面的经历里。"
+      }
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "How I work",
+     "zh": "工作方式"
+    },
+    "body": {
+     "en": "From a messy brief to something the team can ship",
+     "zh": "从模糊的需求，到团队能交付的方案"
+    },
+    "children": [
+     {
+      "id": "w0",
+      "kind": "leaf",
+      "tag": {
+       "en": "Principle",
+       "zh": "原则"
+      },
+      "title": {
+       "en": "Understand the business",
+       "zh": "理解业务"
+      },
+      "body": {
+       "en": "Start from the goal and the rules, like points, refunds and approvals, before talking about screens.",
+       "zh": "先弄清目标和规则，比如积分、退款和审批，再谈页面。"
+      }
+     },
+     {
+      "id": "w1",
+      "kind": "leaf",
+      "tag": {
+       "en": "Principle",
+       "zh": "原则"
+      },
+      "title": {
+       "en": "Pin down requirements",
+       "zh": "理清需求"
+      },
+      "body": {
+       "en": "Write them so developers and testers read the same thing, with acceptance criteria and open questions listed.",
+       "zh": "让开发和测试读到同一份理解，附上验收标准和待确认问题。"
+      }
+     },
+     {
+      "id": "w2",
+      "kind": "leaf",
+      "tag": {
+       "en": "Principle",
+       "zh": "原则"
+      },
+      "title": {
+       "en": "Line up the people",
+       "zh": "协调各方"
+      },
+      "body": {
+       "en": "Clients, developers, designers, QA and business teams each get the information they need, in their language.",
+       "zh": "客户、开发、设计、测试和业务团队，各自拿到需要的信息，用他们习惯的语言。"
+      }
+     },
+     {
+      "id": "w3",
+      "kind": "leaf",
+      "tag": {
+       "en": "Principle",
+       "zh": "原则"
+      },
+      "title": {
+       "en": "Priorities, change and risk",
+       "zh": "优先级、变更与风险"
+      },
+      "body": {
+       "en": "Make trade-offs visible, track changes in Jira and raise risks early, so launch dates hold.",
+       "zh": "让取舍看得见，在 Jira 中跟踪变更，尽早暴露风险，守住上线日期。"
+      }
+     },
+     {
+      "id": "w4",
+      "kind": "leaf",
+      "tag": {
+       "en": "Principle",
+       "zh": "原则"
+      },
+      "title": {
+       "en": "Use AI where it helps",
+       "zh": "在有用的地方用 AI"
+      },
+      "body": {
+       "en": "Draft, check and build faster with Claude and Codex, and keep a person responsible for every decision.",
+       "zh": "用 Claude 和 Codex 更快地起草、检查和构建，每个决定仍由人负责。"
+      }
+     },
+     {
+      "id": "w5",
+      "kind": "leaf",
+      "tag": {
+       "en": "Principle",
+       "zh": "原则"
+      },
+      "title": {
+       "en": "Leave tools behind",
+       "zh": "留下能用的工具"
+      },
+      "body": {
+       "en": "Jira workflows and CRMs I set up are still in use after handover.",
+       "zh": "我搭建的 Jira 流程和 CRM，交接后仍在使用。"
+      }
+     }
+    ]
+   },
+   {
+    "id": "growth",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "Growth & certifications",
+     "zh": "个人发展与证书"
+    },
+    "body": {
+     "en": "Certificates, languages incl. Japanese, tools",
+     "zh": "证书、语言（含日语）、工具"
+    },
+    "children": [
+     {
+      "id": "certs",
+      "kind": "item",
+      "tag": {
+       "en": "Certificate",
+       "zh": "证书"
+      },
+      "title": {
+       "en": "Certifications",
+       "zh": "证书"
+      },
+      "body": {
+       "en": "PSM II · Google AI · PMP in progress",
+       "zh": "PSM II · Google AI · PMP 进行中"
+      },
+      "children": [
+       {
+        "id": "c1",
+        "kind": "leaf",
+        "tag": {
+         "en": "Certificate",
+         "zh": "证书"
+        },
+        "title": {
+         "en": "PSM II · Scrum.org",
+         "zh": "PSM II · Scrum.org"
+        },
+        "body": {
+         "en": "Nov 2026",
+         "zh": "2026 年 11 月"
+        },
+        "url": "https://www.credly.com/badges/ce30f5f1-3075-41be-a631-d5a423a7e08c/linked_in_profile"
+       },
+       {
+        "id": "c2",
+        "kind": "leaf",
+        "tag": {
+         "en": "Certificate",
+         "zh": "证书"
+        },
+        "title": {
+         "en": "Google AI Professional Certificate",
+         "zh": "Google AI 专业证书"
+        },
+        "body": {
+         "en": "17 Nov 2026",
+         "zh": "2026 年 11 月 17 日"
+        },
+        "url": "https://coursera.org/verify/professional-cert/3K0NB06QYLG7"
+       },
+       {
+        "id": "c3",
+        "kind": "leaf",
+        "tag": {
+         "en": "Certificate",
+         "zh": "证书"
+        },
+        "title": {
+         "en": "PMP",
+         "zh": "PMP"
+        },
+        "body": {
+         "en": "In progress",
+         "zh": "进行中"
+        }
+       }
+      ]
+     },
+     {
+      "id": "langs",
+      "kind": "item",
+      "tag": {
+       "en": "Language",
+       "zh": "语言"
+      },
+      "title": {
+       "en": "Languages",
+       "zh": "语言能力"
+      },
+      "body": {
+       "en": "English · Mandarin · Japanese",
+       "zh": "英语 · 普通话 · 日语"
+      },
+      "children": [
+       {
+        "id": "l1",
+        "kind": "leaf",
+        "tag": {
+         "en": "Language",
+         "zh": "语言"
+        },
+        "title": {
+         "en": "English",
+         "zh": "英语"
+        },
+        "body": {
+         "en": "Fluent · working language in Sydney",
+         "zh": "流利 · 在悉尼的工作语言"
+        }
+       },
+       {
+        "id": "l2",
+        "kind": "leaf",
+        "tag": {
+         "en": "Language",
+         "zh": "语言"
+        },
+        "title": {
+         "en": "Mandarin",
+         "zh": "普通话"
+        },
+        "body": {
+         "en": "Fluent · works with headquarters in China",
+         "zh": "流利 · 与中国总部沟通"
+        }
+       },
+       {
+        "id": "l3",
+        "kind": "leaf",
+        "tag": {
+         "en": "Language",
+         "zh": "语言"
+        },
+        "title": {
+         "en": "Japanese · 日本語",
+         "zh": "日语 · 日本語"
+        },
+        "body": {
+         "en": "Conversational",
+         "zh": "可日常交流"
+        }
+       }
+      ]
+     },
+     {
+      "id": "tools",
+      "kind": "leaf",
+      "tag": {
+       "en": "Tools",
+       "zh": "工具"
+      },
+      "title": {
+       "en": "Hands-on tools",
+       "zh": "会用的工具"
+      },
+      "body": {
+       "en": "SQL, Postman, Power BI, Git, Jira, monday.com, Claude and Codex",
+       "zh": "SQL、Postman、Power BI、Git、Jira、monday.com、Claude 和 Codex"
+      }
+     },
+     {
+      "id": "path",
+      "kind": "item",
+      "tag": {
+       "en": "Growth",
+       "zh": "成长"
+      },
+      "title": {
+       "en": "Growth path",
+       "zh": "成长路径"
+      },
+      "body": {
+       "en": "From analyst to TPM, then building with AI",
+       "zh": "从分析师到技术 PM，再到用 AI 动手构建"
+      },
+      "children": [
+       {
+        "id": "p1",
+        "kind": "leaf",
+        "tag": {
+         "en": "Growth",
+         "zh": "成长"
+        },
+        "title": {
+         "en": "Six months to PM",
+         "zh": "六个月升任 PM"
+        },
+        "body": {
+         "en": "Promoted to Project Manager (Technical) within six months",
+         "zh": "六个月内晋升为技术项目经理"
+        }
+       },
+       {
+        "id": "p2",
+        "kind": "leaf",
+        "tag": {
+         "en": "Growth",
+         "zh": "成长"
+        },
+        "title": {
+         "en": "AI practice, 2026",
+         "zh": "2026 年的 AI 实践"
+        },
+        "body": {
+         "en": "Built a working AI assistant with Claude and Codex, tested step by step.",
+         "zh": "用 Claude 和 Codex 做出可用的 AI 助手，逐步测试。"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ai",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "AI work",
+     "zh": "AI 作品"
+    },
+    "body": {
+     "en": "AI Meeting & Delivery Assistant",
+     "zh": "AI 会议与交付助手"
+    },
+    "children": [
+     {
+      "id": "ai-trailer",
+      "kind": "video",
+      "tag": {
+       "en": "Trailer",
+       "zh": "宣传片"
+      },
+      "title": {
+       "en": "Watch the trailer",
+       "zh": "观看宣传片"
+      },
+      "body": {
+       "en": "61 s motion trailer, no sound. Real app screens with a synthetic meeting; it states that translation and external writes are not yet live-verified.",
+       "zh": "61 秒动态宣传片，无声。真实应用画面 + 合成会议；片中注明翻译和外部写入尚未真实验证。"
+      }
+     },
+     {
+      "id": "ai-what",
+      "kind": "item",
+      "tag": {
+       "en": "Project",
+       "zh": "项目"
+      },
+      "title": {
+       "en": "What it does",
+       "zh": "它做什么"
+      },
+      "body": {
+       "en": "A working tool I directed and built with Claude and Codex. It turns a bilingual meeting into requirements, a Confluence page, Jira issues and owner emails, and a person approves each step.",
+       "zh": "一个由我主导、借助 Claude 和 Codex 构建的可用工具。它把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。"
+      },
+      "children": [
+       {
+        "id": "ai-p0",
+        "kind": "leaf",
+        "tag": {
+         "en": "PM skill",
+         "zh": "PM 能力"
+        },
+        "title": {
+         "en": "PM skill",
+         "zh": "PM 能力"
+        },
+        "body": {
+         "en": "Requirements with acceptance criteria and a citation for every fact",
+         "zh": "需求附验收标准，每条事实都能追溯到原话"
+        }
+       },
+       {
+        "id": "ai-p1",
+        "kind": "leaf",
+        "tag": {
+         "en": "Control",
+         "zh": "可控"
+        },
+        "title": {
+         "en": "Control",
+         "zh": "可控"
+        },
+        "body": {
+         "en": "Approval bound to a version; editing after approval makes it stale",
+         "zh": "审批绑定版本，审批后再改内容，审批即失效"
+        }
+       },
+       {
+        "id": "ai-p2",
+        "kind": "leaf",
+        "tag": {
+         "en": "Delivery",
+         "zh": "交付"
+        },
+        "title": {
+         "en": "Delivery",
+         "zh": "交付"
+        },
+        "body": {
+         "en": "Creates or updates Jira, publishes Confluence and emails each owner in their language",
+         "zh": "新建或更新 Jira，发布 Confluence，并按语言给每位负责人发邮件"
+        }
+       },
+       {
+        "id": "ai-p3",
+        "kind": "leaf",
+        "tag": {
+         "en": "Quality",
+         "zh": "质量"
+        },
+        "title": {
+         "en": "Quality",
+         "zh": "质量"
+        },
+        "body": {
+         "en": "42 automated tests; idempotent execution with retries checked before repeating",
+         "zh": "42 项自动化测试；执行具备幂等性，重试前先核实结果"
+        }
+       }
+      ]
+     },
+     {
+      "id": "ai-ev",
+      "kind": "item",
+      "tag": {
+       "en": "Evidence",
+       "zh": "证据"
+      },
+      "title": {
+       "en": "What is verified",
+       "zh": "已经验证了什么"
+      },
+      "body": {
+       "en": "Honest status of each capability",
+       "zh": "每项能力的真实状态"
+      },
+      "children": [
+       {
+        "id": "ev1",
+        "kind": "leaf",
+        "tag": {
+         "en": "Verified",
+         "zh": "已验证"
+        },
+        "title": {
+         "en": "Tested logic",
+         "zh": "经过测试的逻辑"
+        },
+        "body": {
+         "en": "42 automated tests: requirements with acceptance criteria and a citation per fact, approvals bound to a version, Jira matching and append-only diffs (mock services).",
+         "zh": "42 项自动化测试：带验收标准和逐条引用的需求、绑定版本的审批、Jira 匹配与只追加的变更（模拟服务）。"
+        },
+        "status": "ok"
+       },
+       {
+        "id": "ev2",
+        "kind": "leaf",
+        "tag": {
+         "en": "Verified",
+         "zh": "已验证"
+        },
+        "title": {
+         "en": "Speech-to-text",
+         "zh": "语音转写"
+        },
+        "body": {
+         "en": "Local Whisper on real audio: 30 s microphone test gave 8 segments; a 56 s upload gave 11.",
+         "zh": "本地 Whisper 处理真实音频：30 秒麦克风测试得到 8 段，56 秒上传得到 11 段。"
+        },
+        "status": "ok"
+       },
+       {
+        "id": "ev3",
+        "kind": "leaf",
+        "tag": {
+         "en": "Partly verified",
+         "zh": "部分验证"
+        },
+        "title": {
+         "en": "Jira & Confluence",
+         "zh": "Jira 与 Confluence"
+        },
+        "body": {
+         "en": "Test project and space connected and read; nothing written live yet.",
+         "zh": "已连接并读取测试项目和空间；尚未真实写入。"
+        },
+        "status": "part"
+       },
+       {
+        "id": "ev4",
+        "kind": "leaf",
+        "tag": {
+         "en": "Not yet live",
+         "zh": "尚未真实运行"
+        },
+        "title": {
+         "en": "Claude & Gmail",
+         "zh": "Claude 与 Gmail"
+        },
+        "body": {
+         "en": "Translation/analysis with Claude and Gmail sending are built but not yet run live.",
+         "zh": "Claude 翻译与分析、Gmail 发送已实现，尚未真实运行。"
+        },
+        "status": "no"
+       }
+      ]
+     },
+     {
+      "id": "ai-link",
+      "kind": "link",
+      "tag": {
+       "en": "Link",
+       "zh": "链接"
+      },
+      "title": {
+       "en": "Explore the project & demo",
+       "zh": "查看项目详情与演示"
+      },
+      "body": {
+       "en": "Full case study, how it works, approval flow and the 9-chapter walkthrough",
+       "zh": "完整案例、工作原理、审批流程与 9 章演示"
+      },
+      "href": "projects/ai-meeting-delivery-assistant/index.html"
+     }
+    ]
+   },
+   {
+    "id": "contact",
+    "kind": "branch",
+    "tag": {
+     "en": "Branch",
+     "zh": "分支"
+    },
+    "title": {
+     "en": "Contact",
+     "zh": "联系"
+    },
+    "body": {
+     "en": "Open to Technical Project Manager roles and project collaborations in Sydney or remote.",
+     "zh": "寻找悉尼或远程的技术项目经理职位与项目合作。"
+    },
+    "children": [
+     {
+      "id": "ct-li",
+      "kind": "leaf",
+      "tag": {
+       "en": "Contact",
+       "zh": "联系"
+      },
+      "title": {
+       "en": "LinkedIn",
+       "zh": "LinkedIn"
+      },
+      "body": {
+       "en": "linkedin.com/in/zhen-jia-pm",
+       "zh": "linkedin.com/in/zhen-jia-pm"
+      },
+      "url": "https://www.linkedin.com/in/zhen-jia-pm"
+     },
+     {
+      "id": "ct-em",
+      "kind": "leaf",
+      "tag": {
+       "en": "Contact",
+       "zh": "联系"
+      },
+      "title": {
+       "en": "Email",
+       "zh": "邮件"
+      },
+      "body": {
+       "en": "jiazhen8023@gmail.com",
+       "zh": "jiazhen8023@gmail.com"
+      },
+      "url": "mailto:jiazhen8023@gmail.com"
+     },
+     {
+      "id": "ct-where",
+      "kind": "leaf",
+      "tag": {
+       "en": "Contact",
+       "zh": "联系"
+      },
+      "title": {
+       "en": "Where",
+       "zh": "地点"
+      },
+      "body": {
+       "en": "Sydney, Australia · open to remote",
+       "zh": "澳大利亚悉尼 · 可远程"
+      }
+     }
+    ]
+   }
+  ],
+  "pillars": [
+   {
+    "en": "Logical analysis",
+    "zh": "逻辑分析"
+   },
+   {
+    "en": "Communication & coordination",
+    "zh": "沟通协调"
+   },
+   {
+    "en": "Project delivery",
+    "zh": "项目交付"
+   },
+   {
+    "en": "AI, with evidence",
+    "zh": "有证据的 AI 能力"
+   }
+  ]
+ }
+}

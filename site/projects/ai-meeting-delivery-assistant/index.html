@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta name="theme-color" content="#110E19" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Zhen Jia · Technical Project Manager</title>
 <meta name="description" content="Zhen Jia, Technical Project Manager with hands-on AI capability. Turns complex business needs into coordinated delivery, and uses AI to build practical tools that support it." />
@@ -12,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
-/* Pearl & Rose v2 — performance rules (see perf/FINDINGS.md):
+/* Project page base styles — performance rules (see perf/FINDINGS.md):
    no animated filter/backdrop-filter, no full-viewport blend layers, static gradients only,
    animations use transform/opacity, pause off-screen, respect reduced motion. */
 :root {
@@ -201,11 +202,48 @@ footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-dee
   html { scroll-behavior: auto; }
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style id="cyber-theme">
+/* Site-wide look (2026-12-01): girlish + cyberpunk "colourful black", shared with the home page.
+   Overrides only colours, fonts and surfaces; content, layout, video and interactions are unchanged. */
+:root{--pearl:#110E19;--paper:#1c1626;--mist:#302039;--rose:#F394C7;--rose-soft:rgba(243,148,199,.32);--berry:#83DDEB;--berry-deep:#E3DDEB;--ink:#E3DDEB;--muted:#a99fb8;--line:#3a2b47;--proc:#8068D9;--proc-bg:#1f1830;--appr:#83DDEB;--exec:#302039;--ok:#43C9A0;--iri:linear-gradient(100deg,#83DDEB,#43C9A0 45%,#8068D9);--sans:Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--shadow:0 24px 60px -32px rgba(0,0,0,.85);color-scheme:dark}
+body{background-color:var(--pearl);background-image:radial-gradient(#2c2238 1.3px,transparent 1.4px);background-size:26px 26px}
+h1,h2,h3,.brand{font-family:"Inter Tight",var(--sans)}
+h1 em,footer .sig{font-family:"Inter Tight",var(--sans);font-style:normal;font-weight:600;background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow,.num,.ch .t,.panel .lbl,.st .kind,.hash{font-family:"JetBrains Mono",ui-monospace,monospace}
+nav.top{background:rgba(17,14,25,.92);border-bottom-color:#302039}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(128,104,217,.22),transparent 70%),radial-gradient(700px 420px at -10% 30%,rgba(67,201,160,.10),transparent 70%)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--pearl);box-shadow:none}
+.btn{background:var(--paper);color:var(--ink)}
+.btn.primary{background:var(--iri);border-color:transparent;color:#120d1c;font-weight:600}
+.btn.primary:hover{background:var(--iri);filter:brightness(1.08)}
+.window{border:1px solid transparent;background:linear-gradient(var(--pearl),var(--pearl)) padding-box,linear-gradient(140deg,rgba(131,221,235,.55),rgba(128,104,217,.45) 60%,rgba(243,148,199,.4)) border-box;box-shadow:0 30px 70px -40px rgba(128,104,217,.7)}
+.vctl button{background:rgba(28,22,38,.92);color:var(--ink);box-shadow:0 4px 14px -6px rgba(0,0,0,.8)}
+.vprog{background:rgba(131,221,235,.15)}
+.vprog i{background:var(--iri)}
+.mode b{color:var(--ink)}
+.mode.mock b{color:var(--rose)}
+.flow,section#chapters{background:rgba(23,18,31,.82)!important;border-color:#302039!important}
+.board-in{background:#151020;border-color:#302039}
+.panel{box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+.sum-line.new{background:rgba(131,221,235,.08)}
+.node.root{background:#8068D9;border-color:#8068D9;color:#fff}
+.node.leaf{background:rgba(243,148,199,.12);border-color:var(--rose);color:var(--ink)}
+.ghost{background:var(--berry);color:#120d1c}
+.cite{background:var(--pearl)}
+.st.proc{border-color:rgba(128,104,217,.6)}
+.st.appr{background:var(--paper)}
+.st.exec{background:linear-gradient(160deg,#302039,#1f1830);border:1px solid #4a3560}
+.stale{color:var(--rose);background:rgba(243,148,199,.12)}
+.flowline span.cur{border-color:var(--berry);color:var(--berry)}
+.ch:hover{border-color:rgba(131,221,235,.45);box-shadow:0 12px 24px -20px rgba(0,0,0,.9)}
+@media (max-width:900px){.step .txt{background:rgba(28,22,38,.97)}}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Primary">
   <div class="wrap">
-    <a class="brand" href="../../index.html" aria-label="Zhen Jia, back to the home page">Zhen Jia <small data-i18n="nav.role">TPM · AI Product Builder</small></a>
+    <a class="brand" href="../../index.html" aria-label="Zhen Jia, back to the home page">Zhen Jia <small data-i18n="nav.role">Technical Project Manager</small></a>
     <div class="links">
       <a href="#flow" data-i18n="nav.flow">How it works</a>
       <a href="#states" data-i18n="nav.states">Approval</a>
@@ -222,7 +260,7 @@ footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-dee
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow" data-i18n="hero.eyebrow">Pearl &amp; Rose · an interactive AI product portfolio</div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">AI Meeting &amp; Delivery Assistant · project &amp; demo</div>
         <h1 data-i18n-html="hero.title">From a bilingual meeting to <em>approved delivery.</em></h1>
       </div>
       <div>
@@ -383,8 +421,8 @@ footer .sig { font-family: var(--serif); font-size: 28px; color: var(--berry-dee
 
   /* ——— i18n ——— */
   const ZH = {
-    "nav.role": "技术项目经理 · AI 产品构建者", "nav.flow": "工作原理", "nav.states": "审批", "nav.demo": "完整演示",
-    "hero.eyebrow": "Pearl & Rose · 交互式 AI 产品作品集",
+    "nav.role": "技术项目经理", "nav.flow": "工作原理", "nav.states": "审批", "nav.demo": "完整演示",
+    "hero.eyebrow": "AI 会议与交付助手 · 项目与演示",
     "hero.title": "从双语会议，到<em>经批准的交付。</em>",
     "hero.lede": "这是我主导、借助 AI 构建并亲自验证的会议与交付助手。它把中英混说的会议整理成纪要、需求、Jira 工单和负责人邮件，每一步都要由人审批后才会执行。",
     "hero.cta1": "完整演示 · 9 个章节", "hero.cta2": "一句话如何变成工单",

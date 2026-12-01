@@ -1,149 +1,177 @@
 <!doctype html>
-<!-- Zhen Jia home page, v1 (node map). Source template: scripts/build-site.cjs injects content/profile.json into #profile-data. -->
+<!-- Zhen Jia home page v2: multi-level mind map + AI avatar. scripts/build-site.cjs injects content/mindmap.json into #mindmap-data. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="claude:viewport-fit-sides" content="cover" />
+<meta name="theme-color" content="#110E19" />
 <title>Zhen Jia · Technical Project Manager</title>
 <meta name="description" content="Zhen Jia, Technical Project Manager in Sydney: logical analysis, communication and coordination, project delivery, and applied AI with evidence." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 <style>
-/* VOICE work: a hiring manager should get the person in 30 s and the evidence in 5 min
-   IDEA a delivery workflow canvas: Zhen is the root node, each part of the career is a node that forks off it
-   PICTURE the node map itself: root card, six node cards, bezier connectors that fork at junctions, focus-zoom on click
-   COLOUR paper #f6f4ef ground, ink #15152e, ultramarine #2f36e8 leading, lavender #dcd8ff support, lime #c9f26a accent (same world as the trailer)
-   TYPE Inter Tight 600 display + Inter text
-   LAYOUT laptop: map fills the first screen, detail panel slides in from the right; phone: root card, then a spine with stacked node cards, detail as a full sheet */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0e0f1d);--surface:light-dark(#ffffff,#171933);--ink:light-dark(#15152e,#ecebf7);--muted:light-dark(#5b5c76,#a8a9c4);--line:light-dark(#d9d6e8,#2c2e52);--blue:light-dark(#2f36e8,#8f95ff);--blue-ink:light-dark(#ffffff,#0e0f1d);--lav:light-dark(#e6e3ff,#262a5c);--lime:light-dark(#c9f26a,#b5e05a);--shadow:light-dark(rgba(47,54,232,.10),rgba(0,0,0,.45));--ok:light-dark(#1d7a4c,#7fd8a6);--warn:light-dark(#9a5a00,#f0b866)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE work, with personality: girlish + cyberpunk, "colourful black"
+   IDEA a node-based workflow canvas: Zhen is the root; every part of the career branches out level by level
+   PICTURE the live mind map itself: dark cards on a dotted canvas, thick coloured bezier wires, an iridescent active path
+   COLOUR ink-violet black #110E19 ground, blackberry #302039 layers, ice #83DDEB · peacock #43C9A0 · violet #8068D9 sheen, berry pink #F394C7 for one cute detail, moonlight #E3DDEB text
+   TYPE Inter Tight 600 display + Inter text + JetBrains Mono for node tags
+   LAYOUT laptop: the map fills the first screen, root on the left, levels grow to the right; phone: an outline tree that unfolds downwards */
+:root{color-scheme:dark;--bg:#110E19;--bg2:#17121f;--card:#1c1626;--card2:#241b30;--berry:#302039;--line:#3a2b47;--ink:#E3DDEB;--muted:#a99fb8;--ice:#83DDEB;--pea:#43C9A0;--vio:#8068D9;--pink:#F394C7;--iri:linear-gradient(100deg,#83DDEB,#43C9A0 45%,#8068D9)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,"PingFang SC",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-a{color:var(--blue)}
+h1,h2,h3{font-family:"Inter Tight",Inter,"PingFang SC",sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--ice)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:50}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:8px;z-index:60}
 .skip:focus{left:16px}
-.top{display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 14px max(4vw,16px,env(safe-area-inset-left,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+/* header */
+.top{position:relative;z-index:10;display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px,env(safe-area-inset-right,0px)) 12px max(3vw,16px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--berry)}
 .brand{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand span{color:var(--muted);font-weight:500}
-.top .sp{flex:1}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:14px;min-height:36px;white-space:nowrap}
+.brand i{font-style:normal;background:var(--iri);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp{flex:1}
+.toplink{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.toplink:hover{border-color:var(--pink);color:var(--pink)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg2)}
+.lang button{border:0;background:none;padding:5px 12px;border-radius:999px;cursor:pointer;font-size:13.5px;min-height:34px;white-space:nowrap;color:var(--muted)}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.toplink{font-size:15px;white-space:nowrap}
-/* map */
-.stage{position:relative;padding:8px max(4vw,16px) 28px;overflow:hidden}
-.canvas{position:relative;max-width:1240px;margin:0 auto;height:min(720px,calc(100svh - 150px));min-height:600px;border-radius:28px;background-color:var(--surface);background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:22px 22px;border:1px solid var(--line);overflow:hidden}
-.graph{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.wire{fill:none;stroke:var(--line);stroke-width:2;transition:stroke .4s,opacity .4s}
-.wire.on{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
-.dot{fill:var(--surface);stroke:var(--blue);stroke-width:2}
-@keyframes flow{to{stroke-dashoffset:-28}}
-.node{position:absolute;width:min(250px,25%);text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px;box-shadow:0 10px 24px -14px var(--shadow);cursor:pointer;transition:transform .35s,opacity .45s,border-color .2s,box-shadow .2s}
-.node:hover{border-color:var(--blue);transform:translateY(-2px)}
-.node .k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:6px}
-.node .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--lav);color:var(--blue);flex:none}
-.node .ico svg{width:15px;height:15px}
-.node h2{font-size:20px}
-.node p{margin:6px 0 10px;font-size:14px;color:var(--muted);line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--lav);color:var(--ink);white-space:nowrap}
-.node.ai{border-color:var(--blue)}
-.node.ai .ico{background:var(--blue);color:var(--blue-ink)}
-.root{position:absolute;width:min(330px,32%);background:var(--ink);color:var(--bg);border-radius:24px;padding:20px 22px;box-shadow:0 24px 50px -24px var(--shadow);transition:opacity .45s}
-.root .who{display:flex;gap:14px;align-items:center}
-.root img{width:58px;height:58px;border-radius:50%;background:var(--lav);flex:none}
-.root h1{font-size:30px}
-.root .role{font-size:15px;opacity:.8;margin-top:4px}
-.root .lede{font-size:14.5px;line-height:1.5;margin:14px 0 12px;opacity:.92}
-.pillars{display:flex;flex-wrap:wrap;gap:6px}
-.pillars span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 14%,transparent);border:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
-.pillars span.ai{background:var(--lime);color:#15152e;border-color:transparent}
-.root .fig{font-size:11.5px;opacity:.65;margin-top:10px}
-.hint{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--muted);background:var(--surface);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
-.canvas.focus .node:not(.sel),.canvas.focus .root{opacity:.18}
-.canvas.focus .hint{display:none}
-.canvas.focus .node.sel{border-color:var(--blue);box-shadow:0 0 0 4px var(--lav),0 16px 30px -16px var(--shadow)}
-/* detail panel */
-.panel{position:absolute;top:0;right:0;bottom:0;width:min(600px,54%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:5}
-.panel.open{transform:none}
-.phead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;font-size:14px}
-.back:hover{border-color:var(--blue)}
-.crumb{font-size:13px;color:var(--muted)}
-.pbody{overflow:auto;padding:22px 24px 40px;flex:1}
-.pbody h2{font-size:32px;margin-bottom:6px}
-.pbody .sub{color:var(--muted);margin:0 0 18px}
-.pbody h3{font-size:19px;margin:24px 0 8px}
-.pbody ul{padding-left:18px;margin:6px 0}
-.pbody li{margin:4px 0}
-.tl{border-left:2px solid var(--lav);margin-left:6px;padding-left:18px}
-.tl .item{position:relative;margin:0 0 22px}
-.tl .item::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--blue)}
-.tl .when{font-size:13.5px;color:var(--blue);font-weight:600}
-.tl .what{font-weight:600;font-size:16.5px}
-.tl .note{color:var(--muted);font-size:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
-.star{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14.5px}
-.star b{color:var(--blue);font-weight:600;white-space:nowrap}
-.group{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--lime);color:#15152e;margin-bottom:6px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.player{position:relative;border-radius:16px;overflow:hidden;background:#15152e;aspect-ratio:16/9;margin:8px 0 6px}
-.player video{width:100%;height:100%;display:block;object-fit:contain;background:#15152e}
-.play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:16px;border:0;cursor:pointer;background:linear-gradient(180deg,transparent 45%,rgba(21,21,46,.72)) ,url(media/amda-trailer-poster.webp) center/cover;color:#fff}
-.play span{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:999px;padding:10px 18px 10px 12px;font-weight:600;font-size:15px}
-.play span i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.play span i::before{content:"";border-left:10px solid #2f36e8;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-.cap{font-size:13px;color:var(--muted)}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:600;margin:14px 0 4px}
-.cta:hover{background:var(--blue);color:#fff}
-.ev{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:start;font-size:14.5px}
-.pill{font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
-.pill.ok{color:var(--ok)}.pill.part{color:var(--blue)}.pill.no{color:var(--warn)}
-.contact a{font-size:18px;font-weight:600}
-footer{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) calc(28px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
-footer img{width:36px;height:36px;border-radius:50%}
-/* phone: spine + list, sheet detail */
-@media (max-width:960px){
- .canvas{height:auto;min-height:0;padding:16px 14px 18px;background-size:18px 18px}
- .graph{position:relative;transform:none!important}
- .wires{display:none}
- .root{position:relative;width:auto;left:auto!important;top:auto!important}
- .list{position:relative;margin-top:16px;padding-left:22px}
- .list::before{content:"";position:absolute;left:8px;top:0;bottom:24px;width:2px;background:var(--lav)}
- .node{position:relative;width:auto;left:auto!important;top:auto!important;margin:0 0 12px}
- .node::before{content:"";position:absolute;left:-15px;top:26px;width:14px;height:2px;background:var(--lav)}
- .node::after{content:"";position:absolute;left:-19px;top:22px;width:8px;height:8px;border-radius:50%;background:var(--surface);border:2px solid var(--blue)}
- .hint{display:none}
- .canvas.focus .node:not(.sel),.canvas.focus .root{opacity:1}
- .panel{position:fixed;inset:0;width:auto;border:0;transform:translateY(100%);padding-bottom:env(safe-area-inset-bottom,0px)}
- .phead{padding-top:calc(12px + env(safe-area-inset-top,0px))}
- .pbody h2{font-size:28px}
- body.sheet{overflow:hidden}
-}
-@media (max-width:620px){
+/* canvas */
+.viewport{position:relative;height:calc(100svh - 61px - 84px);min-height:560px;overflow:hidden;background-color:var(--bg);background-image:radial-gradient(#2c2238 1.3px,transparent 1.4px);background-size:26px 26px;cursor:grab;touch-action:none;user-select:none}
+.viewport.drag{cursor:grabbing}
+.viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 20% 40%,rgba(128,104,217,.10),transparent 70%),radial-gradient(40% 40% at 85% 20%,rgba(67,201,160,.06),transparent 70%)}
+.world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.wire{fill:none;stroke-width:4;stroke-linecap:round;opacity:.9}
+.wire.glow{stroke-width:12;opacity:.14}
+.wire.hot{stroke:url(#iri);stroke-width:4.5;opacity:1}
+.wire.flow{stroke:#fff;stroke-width:2;opacity:.55;stroke-dasharray:.06 .94;animation:flow 2.4s linear infinite}
+.wire.born{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.port{stroke:var(--bg);stroke-width:3}
+.nd{position:absolute;left:0;top:0;width:270px;transform-origin:0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.nd:hover{border-color:#5a4570}
+.nd.sel{border-color:transparent;box-shadow:0 0 0 1.5px var(--ice),0 0 0 6px rgba(131,221,235,.12),0 18px 40px -20px rgba(128,104,217,.6)}
+.nd .hd{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;font:500 11.5px/1.2 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.nd .hd .ic{width:16px;height:16px;border-radius:5px;flex:none}
+.nd .hd .n{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nd .hd .chev{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--berry);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nd[aria-expanded=true] .hd .chev{transform:rotate(90deg);background:var(--vio)}
+.nd h3{font-size:16px;padding:0 4px 8px;color:var(--ink)}
+.nd .bd{background:var(--bg2);border:1px solid #2a2036;border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.5;color:#cfc7dc}
+.nd .bd a{color:var(--ice);word-break:break-word}
+.nd.branch{width:280px;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(140deg,rgba(131,221,235,.45),rgba(128,104,217,.35) 60%,rgba(243,148,199,.3)) border-box;border:1px solid transparent}
+.nd.branch h3{font-size:19px;padding-bottom:4px}
+.nd.branch .bd{background:none;border:0;padding:0 4px 2px;font-size:13px;color:var(--muted)}
+.hud.bl{transition:opacity .5s}
+.hud.bl.gone{opacity:0;pointer-events:none}
+.nd.leaf .bd{background:transparent;border-color:transparent;padding:0 4px 2px}
+.nd .st{display:inline-block;font:500 11px/1.4 "JetBrains Mono",monospace;padding:1px 8px;border-radius:999px;margin-bottom:6px}
+.st.ok{background:rgba(67,201,160,.16);color:var(--pea)}.st.part{background:rgba(131,221,235,.14);color:var(--ice)}.st.no{background:rgba(243,148,199,.14);color:var(--pink)}
+.nd.video{width:330px}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#000 url(media/amda-trailer-poster.webp) center/cover}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(17,14,25,.85))}
+.thumb span{position:absolute;left:10px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:#2a0f22;border-radius:999px;padding:6px 14px 6px 8px;font-weight:600;font-size:13.5px}
+.thumb span i{width:22px;height:22px;border-radius:50%;background:#2a0f22;display:grid;place-items:center}
+.thumb span i::before{content:"";border-left:8px solid var(--pink);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.nd .cap{font-size:12.5px;color:var(--muted);margin-top:8px}
+.nd.link .go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;background:var(--iri);color:#120d1c;text-decoration:none;font-weight:600;border-radius:10px;padding:9px 12px;font-size:14px}
+/* root */
+.nd.root{width:320px;padding:16px;cursor:default;background:linear-gradient(#1a1424,#1a1424) padding-box,conic-gradient(from var(--a,0deg),#83DDEB,#43C9A0,#8068D9,#F394C7,#83DDEB) border-box;border:1.5px solid transparent;animation:spin 8s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.nd.root .who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.nd.root img{width:54px;height:54px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pink)}
+.nd.root h1{font-size:30px}
+.nd.root .role{font:500 12px/1.3 "JetBrains Mono",monospace;color:var(--ice);margin-top:4px}
+.nd.root p{font-size:14px;margin:0 0 12px;color:#d9d2e4}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg2)}
+.pills span.ai{border-color:transparent;background:var(--pink);color:#2a0f22;font-weight:600}
+/* hud */
+.hud{position:absolute;z-index:5;display:flex;gap:6px;align-items:center}
+.hud.tl{left:14px;top:12px;right:200px;flex-wrap:wrap}
+.hud.tr{right:14px;top:12px}
+.hud.bl{left:14px;bottom:12px;font:500 11.5px/1.3 "JetBrains Mono",monospace;color:var(--muted);background:rgba(17,14,25,.8);border:1px solid var(--berry);border-radius:999px;padding:6px 12px}
+.crumb{border:1px solid var(--line);background:rgba(23,18,31,.9);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.crumb:last-child{color:var(--ink);border-color:var(--vio)}
+.tool{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(23,18,31,.9);cursor:pointer;display:grid;place-items:center;font-size:16px}
+.tool.wide{width:auto;padding:0 12px;font-size:13px}
+.tool:hover{border-color:var(--ice)}
+/* avatar bar (replaces the footer) */
+.avbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(3vw,16px) calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--berry);background:linear-gradient(90deg,rgba(128,104,217,.08),transparent 40%)}
+.avbtn{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:6px 18px 6px 6px;cursor:pointer;text-align:left}
+.avbtn:hover{border-color:var(--pink)}
+.avbtn img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pink),0 0 18px 2px rgba(131,221,235,.35)}
+.avbtn b{display:block;font-size:15px}
+.avbtn small{display:block;font-size:12.5px;color:var(--muted)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--pea);box-shadow:0 0 10px var(--pea);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.credit{font-size:12.5px;color:var(--muted);max-width:70ch}
+/* dialogs */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(8,6,13,.72)}
+.dlg{background:var(--bg2);border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);overflow:hidden}
+.x{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(17,14,25,.85);cursor:pointer;font-size:18px}
+#tv .dlg{width:min(960px,94vw);position:relative}
+#tv video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#tv p{margin:0;padding:12px 16px;font-size:13px;color:var(--muted)}
+#chat .dlg{position:relative;width:min(940px,96vw);height:min(640px,92svh);display:grid;grid-template-columns:300px 1fr}
+.fig{position:relative;background:radial-gradient(70% 60% at 50% 60%,rgba(128,104,217,.35),transparent 70%),radial-gradient(40% 30% at 50% 95%,rgba(67,201,160,.25),transparent 70%),var(--bg);border-right:1px solid var(--berry);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 12px 14px}
+.fig img{height:78%;max-height:470px;object-fit:contain;filter:drop-shadow(0 0 1px #83DDEB) drop-shadow(0 0 14px rgba(128,104,217,.55))}
+.fig .who{margin-top:10px;text-align:center}
+.fig .who b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px}
+.fig .who small{font:500 11px/1.4 "JetBrains Mono",monospace;color:var(--ice)}
+.chatcol{display:flex;flex-direction:column;min-height:0}
+.chathead{padding:16px 60px 12px 18px;border-bottom:1px solid var(--berry)}
+.chathead b{font-size:16px}
+.chathead p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.log{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-line}
+.msg.bot{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-top-left-radius:6px}
+.msg.me{align-self:flex-end;background:linear-gradient(120deg,rgba(131,221,235,.22),rgba(128,104,217,.3));border:1px solid rgba(131,221,235,.35);border-top-right-radius:6px}
+.msg .act{display:inline-block;margin-top:8px;border:1px solid var(--ice);color:var(--ice);background:none;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-4px);opacity:.5}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 10px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.chips button:hover{border-color:var(--pink);color:var(--pink)}
+.ask{display:flex;gap:8px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--berry)}
+.ask input{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ask input:focus{outline:none;border-color:var(--ice)}
+.ask button{border:0;border-radius:12px;padding:0 16px;font-weight:600;background:var(--iri);color:#120d1c;cursor:pointer}
+/* phone: outline tree */
+@media (max-width:760px){
  .brand span{display:none}
- .top{gap:10px}
- .toplink{font-size:14px}
+ .viewport{height:auto;min-height:0;cursor:auto;touch-action:auto;user-select:auto}
+ .world{position:relative;transform:none!important}
+ .hud.tr .z,.hud.bl{display:none}
+ .hud.tl{position:relative;left:auto;top:auto;right:auto;padding:12px 16px 0}
+ .hud.tr{position:relative;right:auto;top:auto;justify-content:flex-end;padding:8px 16px 0}
+ #fit{display:none}
+ .nd,.nd.branch,.nd.video,.nd.root{width:auto}
+ #chat .dlg{grid-template-columns:1fr;grid-template-rows:200px 1fr;height:96svh}
+ .fig{flex-direction:row;justify-content:flex-start;gap:12px;border-right:0;border-bottom:1px solid var(--berry);padding:10px 16px 0;align-items:flex-end}
+ .fig img{height:190px}
+ .fig .who{text-align:left;margin:0 0 14px}
 }
 @media (prefers-reduced-motion:reduce){
- .graph,.node,.root,.panel,.wire{transition:none!important}
- .wire.on{animation:none;stroke-dasharray:none}
- .node:hover{transform:none}
+ .wire.flow,.wire.born,.nd.root,.live,.typing i{animation:none!important}
+ .wire.born{stroke-dasharray:none;stroke-dashoffset:0}
+ .nd .hd .chev{transition:none}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#map" data-t="skip">Skip to the map</a>
+<a class="skip" href="#map" data-t="skip">Skip to the mind map</a>
 <header class="top">
-  <a class="brand" href="./" data-t="brand">Zhen Jia <span>· Technical Project Manager</span></a>
+  <a class="brand" href="./">Zhen <i>Jia</i> <span data-t="role">· Technical Project Manager</span></a>
   <span class="sp"></span>
   <a class="toplink" href="projects/ai-meeting-delivery-assistant/index.html" data-t="topProject">AI project</a>
   <div class="lang" role="group" aria-label="Language">
@@ -152,271 +180,396 @@ footer img{width:36px;height:36px;border-radius:50%}
   </div>
 </header>
 
-<main class="stage" id="map">
-  <div class="canvas" id="canvas">
-    <div class="graph" id="graph">
-      <svg class="wires" id="wires" aria-hidden="true"></svg>
-      <section class="root" id="root" aria-labelledby="rootName">
-        <div class="who">
-          <img src="media/guide-avatar-256.webp" alt="" width="58" height="58" />
-          <div><h1 id="rootName">Zhen Jia</h1><div class="role" data-t="role">Technical Project Manager</div></div>
-        </div>
-        <p class="lede" id="rootLede"></p>
-        <div class="pillars" id="pillars"></div>
-        <div class="fig" data-t="avatarNote">Portrait: AI-generated illustration of Zhen</div>
-      </section>
-      <div class="list" id="nodes"></div>
-    </div>
-    <div class="hint" data-t="hint">Choose a node to open it · Esc returns to the overview</div>
-    <aside class="panel" id="panel" aria-labelledby="pTitle" hidden>
-      <div class="phead">
-        <button type="button" class="back" id="back"><span aria-hidden="true">←</span> <span data-t="back">Overview</span></button>
-        <span class="crumb" id="crumb"></span>
-      </div>
-      <div class="pbody" id="pbody" tabindex="-1"></div>
-    </aside>
+<main class="viewport" id="map">
+  <div class="hud tl" id="crumbs" aria-label="Path"></div>
+  <div class="hud tr">
+    <button class="tool z" type="button" id="zout" aria-label="Zoom out">−</button>
+    <button class="tool z" type="button" id="zin" aria-label="Zoom in">+</button>
+    <button class="tool wide" type="button" id="fit" data-t="fit">Fit</button>
+    <button class="tool wide" type="button" id="reset" data-t="reset">Collapse</button>
   </div>
+  <div class="world" id="world" role="tree" aria-label="Zhen Jia mind map">
+    <svg class="wires" id="wires" aria-hidden="true"><defs><linearGradient id="iri" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#83DDEB"/><stop offset=".5" stop-color="#43C9A0"/><stop offset="1" stop-color="#8068D9"/></linearGradient></defs><g id="wg"></g></svg>
+  </div>
+  <div class="hud bl" data-t="hint">Click a node to branch out · drag to pan · Ctrl/pinch to zoom · arrow keys move</div>
 </main>
 
-<footer>
-  <img src="media/guide-avatar-256.webp" alt="" width="36" height="36" />
-  <span id="credit"></span>
-  <span data-t="likeness">The portrait is an AI-generated likeness.</span>
-</footer>
+<section class="avbar" aria-label="AI avatar">
+  <button type="button" class="avbtn" id="openChat">
+    <img src="media/guide-avatar-256.webp" alt="" width="44" height="44" />
+    <span><b data-t="avTitle">Chat with my AI avatar</b><small data-t="avSub">Ask about my work · answers from my verified profile</small></span>
+    <span class="live" aria-hidden="true"></span>
+  </button>
+  <p class="credit" data-t="credit">Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.</p>
+</section>
 
-<script id="profile-data" type="application/json">__PROFILE_JSON__</script>
+<dialog id="tv" aria-label="Trailer">
+  <div class="dlg">
+    <button class="x" type="button" data-close aria-label="Close">✕</button>
+    <video id="trailer" controls playsinline preload="none" poster="media/amda-trailer-poster.webp"><source src="media/amda-release-61s-v3.mp4" type="video/mp4" /></video>
+    <p data-t="tvCap">61 s motion trailer, no sound. Real app screens with a synthetic meeting; it states that translation and external writes are not yet live-verified.</p>
+  </div>
+</dialog>
+
+<dialog id="chat" aria-labelledby="chatTitle">
+  <div class="dlg">
+    <button class="x" type="button" data-close aria-label="Close">✕</button>
+    <div class="fig"><img id="figImg" src="media/guide-wave-640.webp" alt="Full-body AI-generated illustration of Zhen" /><div class="who"><b>Zhen · AI</b><small data-t="figSub">AI-generated likeness</small></div></div>
+    <div class="chatcol">
+      <div class="chathead"><b id="chatTitle" data-t="chatTitle">Zhen's AI avatar</b><p data-t="chatNote">Scripted from my verified profile. It is not a live AI model and doesn't store what you type.</p></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="ask" id="ask"><input id="q" autocomplete="off" aria-label="Your question" /><button type="submit" data-t="send">Send</button></form>
+    </div>
+  </div>
+</dialog>
+
+<script id="mindmap-data" type="application/json">__MINDMAP_JSON__</script>
 <script>
 {
-const P = JSON.parse(document.getElementById("profile-data").textContent);
+const DATA = JSON.parse(document.getElementById("mindmap-data").textContent);
 const UI = {
-  en: { skip:"Skip to the map", brand:'Zhen Jia <span>· Technical Project Manager</span>', topProject:"AI project", role:"Technical Project Manager", back:"Overview", hint:"Choose a node to open it · Esc returns to the overview", avatarNote:"Portrait: AI-generated illustration of Zhen", likeness:"The portrait is an AI-generated likeness.",
-    pillars:["Logical analysis","Communication & coordination","Project delivery","AI, with evidence"], overview:"Overview",
-    tags:{career:"2019–2026",strengths:"STAR stories",work:"ESTJ",growth:"Certificates",ai:"Trailer + demo",contact:"Sydney · remote"},
-    nodes:{ career:["Career","2019 → 2026: from analyst to technical PM"], strengths:["Core strengths","Analysis, coordination and delivery, each with a STAR story"], work:["How I work","Six working principles, plus a self-described ESTJ"], growth:["Growth & certifications","PSM II, Google AI certificate, PMP in progress"], ai:["AI work","AI Meeting & Delivery Assistant: trailer and evidence"], contact:["Contact","Open to TPM roles in Sydney or remote"] },
-    groups:{analysis:"Logical analysis",comm:"Communication & coordination",delivery:"Project delivery",ai:"AI in practice"},
-    star:["Situation","Action","Result"], estjTitle:"Self-described ESTJ", certs:"Certifications", edu:"Education & languages", tools:"Hands-on tools", learning:"Learning in practice",
-    learn:["Promoted from Programmer Analyst to Project Manager (Technical) within six months.","Built a working AI assistant with Claude and Codex in 2026, tested step by step.","Commercial view from co-founding XGIMI Australia: margins, stock and customers."],
-    watch:"Watch the trailer", trailerCap:"61 s motion trailer, no sound. Built from real app screens with a synthetic meeting; it says on screen that translation and external writes are not yet live-verified.",
-    explore:"Explore the project & demo", evidence:"What is verified", evLegend:{ok:"Verified",part:"Partly verified",no:"Not yet live"},
-    ev:[["ok","42 automated tests pass: requirements with acceptance criteria and a citation per fact, approvals bound to a version, Jira matching and append-only diffs (against mock services)."],["ok","Bilingual speech-to-text with local Whisper: a 30 s microphone test gave 8 segments, a 56 s upload gave 11."],["part","Jira project and Confluence space connected and read; no issue or page has been written live yet."],["no","Claude translation and analysis, and Gmail sending, are built but not yet run live."]],
-    contactLinks:"LinkedIn", emailLabel:"Email" },
-  zh: { skip:"跳到节点图", brand:'Zhen Jia <span>· 技术项目经理</span>', topProject:"AI 项目", role:"技术项目经理", back:"总览", hint:"选择一个节点展开 · 按 Esc 返回总览", avatarNote:"头像：Zhen 的 AI 生成插画", likeness:"头像为 AI 生成的形象。",
-    pillars:["逻辑分析","沟通协调","项目交付","有证据的 AI 能力"], overview:"总览",
-    tags:{career:"2019–2026",strengths:"STAR 案例",work:"ESTJ",growth:"证书",ai:"宣传片 + 演示",contact:"悉尼 · 远程"},
-    nodes:{ career:["职业生涯","2019 → 2026：从分析师到技术项目经理"], strengths:["核心强项","分析、协调、交付，每项都有 STAR 案例"], work:["工作方式","六条工作原则，以及自评 ESTJ"], growth:["个人发展与证书","PSM II、Google AI 证书、PMP 进行中"], ai:["AI 作品","AI 会议与交付助手：宣传片与证据"], contact:["联系","寻找悉尼或远程的技术项目经理机会"] },
-    groups:{analysis:"逻辑分析",comm:"沟通协调",delivery:"项目交付",ai:"AI 实践"},
-    star:["情境","行动","结果"], estjTitle:"自评 ESTJ", certs:"证书", edu:"教育与语言", tools:"会用的工具", learning:"在实践中成长",
-    learn:["六个月内由程序分析师晋升为技术项目经理。","2026 年用 Claude 和 Codex 做出可用的 AI 助手，逐步测试。","联合创办 XGIMI Australia，从利润、库存和客户看业务。"],
-    watch:"观看宣传片", trailerCap:"61 秒动态宣传片，无声。用真实应用画面和合成会议制作；片中注明翻译和外部写入尚未真实验证。",
-    explore:"查看项目详情与演示", evidence:"已经验证了什么", evLegend:{ok:"已验证",part:"部分验证",no:"尚未真实运行"},
-    ev:[["ok","42 项自动化测试通过：带验收标准和逐条引用的需求、绑定版本的审批、Jira 匹配与只追加的变更（基于模拟服务）。"],["ok","本地 Whisper 中英语音转写：30 秒麦克风测试得到 8 段，56 秒上传得到 11 段。"],["part","已连接并读取 Jira 测试项目和 Confluence 空间；尚未真实写入工单或页面。"],["no","Claude 翻译与分析、Gmail 发送已实现，但尚未真实运行。"]],
-    contactLinks:"LinkedIn", emailLabel:"邮件" }
+  en: { skip:"Skip to the mind map", role:"· Technical Project Manager", topProject:"AI project", fit:"Fit", reset:"Collapse", hint:"Click a node to branch out · drag to pan · Ctrl/pinch to zoom · arrow keys move",
+    avTitle:"Chat with my AI avatar", avSub:"Ask about my work · answers from my verified profile", credit:"Created with AI assistance. Directed, reviewed and validated by Zhen Jia. The avatar is an AI-generated likeness.",
+    tvCap:"61 s motion trailer, no sound. Real app screens with a synthetic meeting; it states that translation and external writes are not yet live-verified.", chatTitle:"Zhen's AI avatar", chatNote:"Scripted from my verified profile. It is not a live AI model and doesn't store what you type.", send:"Send", figSub:"AI-generated likeness", q:"Ask me something…", show:"Show it on the map", open:"open", levels:"levels", watch:"Watch the trailer" },
+  zh: { skip:"跳到思维导图", role:"· 技术项目经理", topProject:"AI 项目", fit:"适应画面", reset:"收起", hint:"点击节点逐级展开 · 拖动平移 · Ctrl/双指缩放 · 方向键移动",
+    avTitle:"和我的 AI 分身聊聊", avSub:"问问我的工作 · 回答来自已核实的资料", credit:"借助 AI 制作，由 Zhen Jia 主导、审阅和验证。AI 分身为 AI 生成的形象。",
+    tvCap:"61 秒动态宣传片，无声。真实应用画面 + 合成会议；片中注明翻译和外部写入尚未真实验证。", chatTitle:"Zhen 的 AI 分身", chatNote:"回答基于我已核实的资料预先编写，不是实时 AI 模型，也不会保存你输入的内容。", send:"发送", figSub:"AI 生成的形象", q:"想问我什么？", show:"在导图里查看", open:"展开", levels:"层", watch:"观看宣传片" }
 };
-const ICONS = {
-  career:'<path d="M3 13h10M5 13V6h6v7M7 6V4h2v2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
-  strengths:'<path d="M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3 4.3 13.3l.8-4.1L2 6.3l4.2-.5z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>',
-  work:'<path d="M3 4h10M3 8h7M3 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
-  growth:'<path d="M3 12l4-4 2.5 2.5L13 6M10 6h3v3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  ai:'<path d="M3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8zm3-1.5l4 1.5-4 1.5z" fill="currentColor"/>',
-  contact:'<path d="M2.5 4.5h11v7h-11zM2.5 4.5L8 9l5.5-4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>'
-};
-// Node order and their position on the canvas (fractions of width/height). Left column, right column.
-const NODES = [
-  {id:"career",   x:.04, y:.10, side:"L"}, {id:"strengths", x:.04, y:.40, side:"L"}, {id:"work", x:.04, y:.70, side:"L"},
-  {id:"growth",   x:.74, y:.10, side:"R"}, {id:"ai",        x:.74, y:.40, side:"R"}, {id:"contact", x:.74, y:.70, side:"R"}
-];
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const BRANCH_COL = ["#43C9A0", "#F394C7", "#83DDEB", "#8068D9", "#43C9A0", "#F394C7", "#83DDEB"];
 let lang = "en"; try { lang = localStorage.getItem("pr-lang") === "zh" ? "zh" : "en"; } catch {}
-const L = (o) => (o && typeof o === "object" && ("en" in o || "zh" in o)) ? (o[lang] ?? o.en) : o;
 const $ = (id) => document.getElementById(id);
-const canvas = $("canvas"), graph = $("graph"), wires = $("wires"), panel = $("panel"), pbody = $("pbody");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const L = (o) => (o && typeof o === "object") ? (o[lang] ?? o.en ?? "") : (o ?? "");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const phone = matchMedia("(max-width: 960px)");
-let current = null, lastNode = null, viaClick = false;
+const phone = matchMedia("(max-width: 760px)");
+const viewport = $("map"), world = $("world"), wg = $("wg"), svg = $("wires");
 
-const exp = (id) => P.experience.find((e) => e.id === id);
-const chipsFor = (id) => ({
-  career: ["LifeByte","XGIMI AU","STAR X","AI 2026"],
-  strengths: lang === "zh" ? ["分析","协调","交付"] : ["Analysis","Coordination","Delivery"],
-  work: lang === "zh" ? ["业务优先","需求清晰","ESTJ"] : ["Business first","Clear requirements","ESTJ"],
-  growth: ["PSM II","Google AI","PMP"],
-  ai: lang === "zh" ? ["宣传片","证据","演示"] : ["Trailer","Evidence","Demo"],
-  contact: ["LinkedIn", lang === "zh" ? "邮件" : "Email"]
-}[id]);
+// ---------- index the tree ----------
+const byId = {};
+(function walk(n, parent, depth, branch) {
+  n.parent = parent; n.depth = depth; n.branch = depth === 1 ? parent.children.indexOf(n) : branch;
+  byId[n.id] = n;
+  (n.children || []).forEach((c) => walk(c, n, depth + 1, depth === 0 ? undefined : n.branch));
+})(DATA.root, null, 0, 0);
+const ROOT = DATA.root;
+const colorOf = (n) => BRANCH_COL[(n.branch ?? 0) % BRANCH_COL.length];
+const LEFT_N = 3;
+const sideOf = (n) => (n.depth === 0 || phone.matches ? 1 : (n.branch < LEFT_N ? -1 : 1));
 
+// ---------- state ----------
+const expanded = new Set(["root"]);
+let selected = "root", focusId = "root";
+const els = {}, pos = {};          // DOM per visible node; current animated position {x,y,o,s}
+let target = {}, anim = null, cam = { x: 0, y: 0, s: 1 }, camTarget = null;
+
+function visibleList() {
+  const out = [];
+  (function dfs(n) { out.push(n); if (expanded.has(n.id)) (n.children || []).forEach(dfs); })(ROOT);
+  return out;
+}
+function nodeHTML(n) {
+  const u = UI[lang], has = (n.children || []).length > 0;
+  if (n.kind === "root") {
+    return `<div class="who"><img src="media/guide-avatar-256.webp" alt="" width="54" height="54" /><div><h1>${esc(L(n.title))}</h1><div class="role">${esc(L(n.tag))}</div></div></div>
+      <p>${esc(L(n.body))}</p><div class="pills">${n.pillars.map((p, i) => `<span class="${i === 3 ? "ai" : ""}">${esc(L(p))}</span>`).join("")}</div>`;
+  }
+  const head = `<div class="hd"><span class="ic" style="background:${colorOf(n)}"></span>${esc(L(n.tag))}${has ? `<span class="n">${n.children.length}<span class="chev" aria-hidden="true">›</span></span>` : ""}</div>`;
+  let body = n.body ? esc(L(n.body)) : "";
+  if (n.url) body = `<a href="${esc(n.url)}" ${n.url.startsWith("http") ? 'rel="noopener" target="_blank"' : ""}>${body || esc(L(n.title))}</a>`;
+  if (n.status) body = `<span class="st ${n.status}">${esc(L(n.tag))}</span><br>` + body;
+  if (n.kind === "video") return head + `<h3>${esc(L(n.title))}</h3><button type="button" class="thumb" data-trailer><span><i aria-hidden="true"></i>${esc(u.watch)}</span></button><div class="cap">${body}</div>`;
+  if (n.kind === "link") return head + `<h3>${esc(L(n.title))}</h3><div class="bd">${body}</div><a class="go" href="${esc(n.href)}">${esc(L(n.title))} <span aria-hidden="true">→</span></a>`;
+  return head + `<h3>${esc(L(n.title))}</h3>` + (body ? `<div class="bd">${body}</div>` : "");
+}
+function ensureEl(n) {
+  let el = els[n.id];
+  if (!el) {
+    el = document.createElement("div");
+    el.className = `nd ${n.kind}`; el.id = "nd-" + n.id; el.dataset.id = n.id;
+    el.setAttribute("role", "treeitem"); el.tabIndex = -1;
+    world.appendChild(el); els[n.id] = el;
+  }
+  el.innerHTML = nodeHTML(n);
+  const sibs = n.parent ? n.parent.children : [n];
+  el.setAttribute("aria-level", n.depth + 1); el.setAttribute("aria-setsize", sibs.length); el.setAttribute("aria-posinset", sibs.indexOf(n) + 1);
+  el.setAttribute("aria-label", `${L(n.title)}${n.tag ? ", " + L(n.tag) : ""}`);
+  if ((n.children || []).length) el.setAttribute("aria-expanded", String(expanded.has(n.id))); else el.removeAttribute("aria-expanded");
+  el.classList.toggle("sel", n.id === selected);
+  return el;
+}
+
+// ---------- layout ----------
+const GAPX = 88, GAPY = 16;
+function widthFor(n) { return n.kind === "root" ? 320 : n.kind === "video" ? 330 : n.kind === "branch" ? 280 : 270; }
+function computeLayout(list) {
+  const t = {};
+  if (phone.matches) {
+    const W = viewport.clientWidth; let y = 12;
+    list.forEach((n) => { const x = 14 + Math.min(n.depth, 5) * 14; const el = els[n.id]; el.style.width = (W - x - 14) + "px"; t[n.id] = { x, y, h: el.offsetHeight, w: W - x - 14 }; y += el.offsetHeight + 12; });
+    t.__h = y + 8; return t;
+  }
+  list.forEach((n) => { els[n.id].style.width = widthFor(n) + "px"; });
+  // Mind-map layout: the first LEFT_N branches grow to the left of the root, the rest to the right.
+  const colW = []; for (let d = 0; d <= 6; d++) colW[d] = Math.max(d ? 270 : 320, ...list.filter((n) => n.depth === d).map(widthFor));
+  const off = [0]; for (let d = 1; d <= 6; d++) off[d] = off[d - 1] + colW[d - 1] + GAPX;   // right side: x of each column
+  const loff = [0]; for (let d = 1; d <= 6; d++) loff[d] = loff[d - 1] + colW[d] + GAPX;   // left side: distance of each column's left edge from x=0
+  const H = (n) => els[n.id].offsetHeight, sub = {};
+  const kidsOf = (n) => (expanded.has(n.id) ? (n.children || []) : []);
+  const blockOf = (kids) => kids.reduce((a, k) => a + sub[k.id], 0) + GAPY * Math.max(0, kids.length - 1);
+  (function size(n) { const kids = kidsOf(n); kids.forEach(size); sub[n.id] = Math.max(H(n), blockOf(kids)); })(ROOT);
+  const xOf = (n) => (sideOf(n) < 0 ? -loff[n.depth] + (colW[n.depth] - widthFor(n)) : off[n.depth]);
+  function place(n, top) {
+    const kids = kidsOf(n), block = blockOf(kids);
+    t[n.id] = { x: xOf(n), y: top + (sub[n.id] - H(n)) / 2, h: H(n), w: widthFor(n), side: sideOf(n) };
+    let y = top + (sub[n.id] - block) / 2; kids.forEach((k) => { place(k, y); y += sub[k.id] + GAPY; });
+  }
+  const rk = kidsOf(ROOT), left = rk.filter((k) => sideOf(k) < 0), right = rk.filter((k) => sideOf(k) > 0);
+  const bl = blockOf(left), br = blockOf(right), total = Math.max(H(ROOT), bl, br);
+  t.root = { x: 0, y: (total - H(ROOT)) / 2, h: H(ROOT), w: widthFor(ROOT), side: 1 };
+  let y = (total - bl) / 2; left.forEach((k) => { place(k, y); y += sub[k.id] + GAPY; });
+  y = (total - br) / 2; right.forEach((k) => { place(k, y); y += sub[k.id] + GAPY; });
+  return t;
+}
+
+// ---------- wires ----------
+const portY = (p) => p.y + (p.h > 70 ? 26 : p.h / 2);
+// p, q: positions of parent and child; node: the child node (decides which side it grows on)
+function outPort(p, node) { return phone.matches ? [p.x + 12, p.y + p.h] : [sideOf(node) < 0 ? p.x : p.x + p.w, portY(p)]; }
+function inPort(q, node) { return phone.matches ? [q.x, q.y + 22] : [sideOf(node) < 0 ? q.x + q.w : q.x, portY(q)]; }
+function wirePath(p, c, node) {
+  if (phone.matches) {
+    const [x0, y0] = outPort(p, node), [x1, y1] = inPort(c, node), r = 10;
+    return `M${x0},${y0} L${x0},${y1 - r} Q${x0},${y1} ${x0 + r},${y1} L${x1},${y1}`;
+  }
+  const [x0, y0] = outPort(p, node), [x1, y1] = inPort(c, node), k = Math.max(30, Math.abs(x1 - x0) * .55) * (sideOf(node) < 0 ? -1 : 1);
+  // ±0.6px on the control points keeps the bounding box non-zero, so the iridescent gradient still renders on a perfectly straight wire
+  return `M${x0},${y0} C${x0 + k},${y0 + .6} ${x1 - k},${y1 - .6} ${x1},${y1}`;
+}
+const born = new Set(), wireEls = {};
+const NS = "http://www.w3.org/2000/svg";
+function mk(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+// Wire elements persist (only their geometry changes), so the draw-in and flow animations run smoothly while nodes move.
+function drawWires(list, P) {
+  const hotIds = new Set(); for (let n = byId[selected]; n; n = n.parent) hotIds.add(n.id);
+  const seen = new Set();
+  list.forEach((c) => {
+    if (!c.parent || !P[c.id] || !P[c.parent.id]) return;
+    const p = P[c.parent.id], q = P[c.id], d = wirePath(p, q, c), col = colorOf(c), hot = hotIds.has(c.id);
+    let w = wireEls[c.id];
+    if (!w) {
+      const g = mk("g", {});
+      w = { g, glow: mk("path", { class: "wire glow" }), main: mk("path", { class: "wire" + (born.has(c.id) && !reduce.matches ? " born" : ""), pathLength: "1" }), flow: mk("path", { class: "wire flow", pathLength: "1" }), a: mk("circle", { class: "port", r: "5.5" }), b: mk("circle", { class: "port", r: "5.5" }) };
+      g.append(w.glow, w.main, w.flow, w.a, w.b); wg.appendChild(g); wireEls[c.id] = w;
+    }
+    seen.add(c.id);
+    w.g.setAttribute("opacity", Math.min(p.o ?? 1, q.o ?? 1).toFixed(3));
+    [w.glow, w.main, w.flow].forEach((e) => e.setAttribute("d", d));
+    w.glow.setAttribute("stroke", col); w.main.setAttribute("stroke", col);
+    w.main.classList.toggle("hot", hot); w.flow.style.display = hot && !reduce.matches ? "" : "none";
+    const [ax, ay] = outPort(p, c), [bx, by] = inPort(q, c);
+    w.a.setAttribute("cx", ax); w.a.setAttribute("cy", ay); w.a.setAttribute("fill", col);
+    w.b.setAttribute("cx", bx); w.b.setAttribute("cy", by); w.b.setAttribute("fill", col);
+  });
+  Object.keys(wireEls).forEach((id) => { if (!seen.has(id)) { wireEls[id].g.remove(); delete wireEls[id]; } });
+}
+
+// ---------- animation (nodes, wires and camera tween together) ----------
+const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function apply(P, list) {
+  list.forEach((n) => { const p = P[n.id], el = els[n.id]; if (!p || !el) return; el.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s ?? 1})`; el.style.opacity = p.o ?? 1; });
+  drawWires(list, P);
+  if (!phone.matches) world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
+}
+function relayout(focusOn, { fit = false } = {}) {
+  const list = visibleList();
+  const keep = new Set(list.map((n) => n.id));
+  list.forEach(ensureEl);
+  const t = computeLayout(list);
+  if (phone.matches) { world.style.height = t.__h + "px"; viewport.style.height = ""; }
+  // entering nodes start at their parent's current place; exiting ones fold into their parent's new place
+  const exiting = Object.keys(els).filter((id) => !keep.has(id));
+  list.forEach((n) => { if (!pos[n.id]) { const pp = n.parent && (pos[n.parent.id] || t[n.parent.id]); pos[n.id] = pp ? { x: pp.x + (phone.matches ? 0 : 40 * sideOf(n)), y: pp.y, h: t[n.id].h, w: t[n.id].w, o: 0, s: .9 } : { ...t[n.id], o: 1, s: 1 }; born.add(n.id); } });
+  const to = {}; list.forEach((n) => (to[n.id] = { ...t[n.id], o: 1, s: 1 }));
+  exiting.forEach((id) => { let a = byId[id].parent; while (a && !keep.has(a.id)) a = a.parent; const pt = a ? t[a.id] : { x: 0, y: 0 }; to[id] = { x: pt.x, y: pt.y, h: pos[id]?.h || 40, w: pos[id]?.w || 270, o: 0, s: .9 }; });
+  const all = list.concat(exiting.map((id) => byId[id]));
+  const from = {}; all.forEach((n) => (from[n.id] = { ...(pos[n.id] || to[n.id]) }));
+  // camera target
+  const camFrom = { ...cam }; let camTo = { ...cam };
+  if (!phone.matches) camTo = cameraFor(focusOn, t, list, fit);
+  const dur = reduce.matches ? 0 : 640, t0 = performance.now();
+  cancelAnimationFrame(anim);
+  const step = (now) => {
+    const k = dur ? ease(Math.min(1, (now - t0) / dur)) : 1;
+    const P = {};
+    all.forEach((n) => { const a = from[n.id], b = to[n.id]; P[n.id] = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, h: b.h, w: b.w, o: a.o + (b.o - a.o) * k, s: a.s + (b.s - a.s) * k }; pos[n.id] = P[n.id]; });
+    cam = { x: camFrom.x + (camTo.x - camFrom.x) * k, y: camFrom.y + (camTo.y - camFrom.y) * k, s: camFrom.s + (camTo.s - camFrom.s) * k };
+    apply(P, all);
+    if (k < 1) anim = requestAnimationFrame(step);
+    else { exiting.forEach((id) => { els[id]?.remove(); delete els[id]; delete pos[id]; }); born.clear(); drawWires(list, pos); }
+  };
+  anim = requestAnimationFrame(step);
+  renderCrumbs();
+}
+function cameraFor(id, t, list, fit) {
+  const VW = viewport.clientWidth, VH = viewport.clientHeight, pad = 60, top = 54;
+  let ids;
+  if (fit || !id) ids = list.map((n) => n.id);
+  else { const n = byId[id]; ids = [n.id, ...(expanded.has(n.id) ? (n.children || []).map((c) => c.id) : []), ...(n.parent ? [n.parent.id] : [])]; }
+  const xs = ids.map((i) => t[i]).filter(Boolean);
+  const minX = Math.min(...xs.map((p) => p.x)), maxX = Math.max(...xs.map((p) => p.x + p.w)), minY = Math.min(...xs.map((p) => p.y)), maxY = Math.max(...xs.map((p) => p.y + p.h));
+  const s = Math.max(.42, Math.min(1, (VW - pad * 2) / (maxX - minX), (VH - pad - top) / (maxY - minY)));
+  return { s, x: (VW - (maxX - minX) * s) / 2 - minX * s, y: top + (VH - top - pad / 2 - (maxY - minY) * s) / 2 - minY * s };
+}
+
+// ---------- interaction ----------
+function toggle(id) {
+  const n = byId[id]; select(id);
+  if (!(n.children || []).length) { relayout(n.parent ? n.parent.id : id); return; }
+  if (expanded.has(id) && id !== "root") { collapse(id); }
+  else {
+    // one open path per level: fold the siblings' subtrees first
+    (n.parent ? n.parent.children : []).forEach((s) => s.id !== id && collapse(s.id));
+    expanded.add(id);
+  }
+  relayout(id);
+}
+function collapse(id) { if (!expanded.has(id)) return; expanded.delete(id); (byId[id].children || []).forEach((c) => collapse(c.id)); }
+function select(id) {
+  selected = id; focusId = id;
+  Object.entries(els).forEach(([k, el]) => { el.classList.toggle("sel", k === id); el.tabIndex = k === id ? 0 : -1; });
+}
+function focusNode(id) { select(id); const el = els[id]; if (el) el.focus({ preventScroll: true }); renderCrumbs(); drawWires(visibleList(), pos); if (!phone.matches) ensureVisible(id); else el?.scrollIntoView({ block: "nearest", behavior: reduce.matches ? "auto" : "smooth" }); }
+function ensureVisible(id) {
+  const p = pos[id]; if (!p) return; const VW = viewport.clientWidth, VH = viewport.clientHeight;
+  const sx = cam.x + p.x * cam.s, sy = cam.y + p.y * cam.s, ex = sx + p.w * cam.s, ey = sy + p.h * cam.s;
+  let dx = 0, dy = 0; if (sx < 20) dx = 20 - sx; else if (ex > VW - 20) dx = VW - 20 - ex; if (sy < 56) dy = 56 - sy; else if (ey > VH - 50) dy = VH - 50 - ey;
+  if (dx || dy) { cam.x += dx; cam.y += dy; apply(pos, visibleList()); }
+}
+function renderCrumbs() {
+  const path = []; for (let n = byId[selected]; n; n = n.parent) path.unshift(n);
+  $("crumbs").innerHTML = path.map((n) => `<button type="button" class="crumb" data-go="${n.id}">${esc(n.kind === "root" ? "Zhen Jia" : L(n.title))}</button>`).join("");
+}
+$("crumbs").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) { select(b.dataset.go); relayout(b.dataset.go); els[b.dataset.go]?.focus({ preventScroll: true }); } });
+world.addEventListener("click", (e) => {
+  if (moved) return;
+  document.querySelector(".hud.bl").classList.add("gone");
+  if (e.target.closest("[data-trailer]")) { openTrailer(); return; }
+  if (e.target.closest("a")) return;
+  const el = e.target.closest(".nd"); if (!el) return;
+  toggle(el.dataset.id); el.focus({ preventScroll: true });
+});
+world.addEventListener("keydown", (e) => {
+  const n = byId[focusId]; if (!n) return;
+  const list = visibleList(), i = list.indexOf(n), kids = n.children || [];
+  const k = e.key;
+  if (k === "ArrowDown" && i < list.length - 1) focusNode(list[i + 1].id);
+  else if (k === "ArrowUp" && i > 0) focusNode(list[i - 1].id);
+  else if (k === "ArrowRight") { if (kids.length && !expanded.has(n.id)) toggle(n.id); else if (kids.length) focusNode(kids[0].id); }
+  else if (k === "ArrowLeft") { if (expanded.has(n.id) && n.id !== "root") toggle(n.id); else if (n.parent) focusNode(n.parent.id); }
+  else if (k === "Home") focusNode("root");
+  else if (k === "End") focusNode(list[list.length - 1].id);
+  else if (k === "Enter" || k === " ") { if (e.target.closest("a,button")) return; if (n.kind === "video") openTrailer(); else toggle(n.id); }
+  else if (k === "Escape" && n.parent) { toggle(n.parent.id); focusNode(n.parent.id); }
+  else return;
+  e.preventDefault();
+});
+// pan & zoom (desktop)
+let drag = null, moved = false;
+viewport.addEventListener("pointerdown", (e) => { if (phone.matches || e.button !== 0 || e.target.closest(".nd,.hud")) return; drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; moved = false; viewport.setPointerCapture(e.pointerId); viewport.classList.add("drag"); });
+viewport.addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; cam.x = drag.cx + dx; cam.y = drag.cy + dy; apply(pos, visibleList()); });
+viewport.addEventListener("pointerup", () => { drag = null; viewport.classList.remove("drag"); setTimeout(() => (moved = false), 0); });
+viewport.addEventListener("wheel", (e) => {
+  if (phone.matches) return; e.preventDefault();
+  if (e.ctrlKey || e.metaKey) { zoomAt(Math.exp(-e.deltaY * .01), e.clientX - viewport.getBoundingClientRect().left, e.clientY - viewport.getBoundingClientRect().top); }
+  else { cam.x -= e.deltaX; cam.y -= e.deltaY; apply(pos, visibleList()); }
+}, { passive: false });
+function zoomAt(f, px, py) { const s = Math.max(.35, Math.min(1.6, cam.s * f)); cam.x = px - (px - cam.x) * (s / cam.s); cam.y = py - (py - cam.y) * (s / cam.s); cam.s = s; apply(pos, visibleList()); }
+$("zin").addEventListener("click", () => zoomAt(1.2, viewport.clientWidth / 2, viewport.clientHeight / 2));
+$("zout").addEventListener("click", () => zoomAt(1 / 1.2, viewport.clientWidth / 2, viewport.clientHeight / 2));
+$("fit").addEventListener("click", () => relayout(null, { fit: true }));
+$("reset").addEventListener("click", () => { expanded.clear(); expanded.add("root"); select("root"); relayout(null, { fit: true }); });
+
+// ---------- trailer ----------
+const tv = $("tv");
+function openTrailer() { tv.showModal(); const v = $("trailer"); v.currentTime = 0; v.play().catch(() => {}); }
+tv.addEventListener("close", () => $("trailer").pause());
+document.querySelectorAll("dialog").forEach((d) => { d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); });
+
+// ---------- AI avatar chat (scripted, from the verified content) ----------
+const T = (en, zh) => ({ en, zh });
+const INTENTS = [
+  { k: ["hire","hiring","role","job","position","available","open to","招聘","职位","机会","工作机会","找工作"], a: T("I'm a Technical Project Manager, open to TPM roles in Sydney or remote. My strengths: logical analysis, communication and coordination, and project delivery, with AI I can show evidence for.", "我是技术项目经理，正在寻找悉尼或远程的 TPM 机会。我的强项是逻辑分析、沟通协调和项目交付，AI 能力有实打实的作品作证。"), node: "strengths", next: ["career","ai","contact"] },
+  { id: "career", k: ["career","experience","background","worked","经历","履历","背景","做过"], a: T("2019: Computer Science at the University of Sydney. 2020: Programmer Analyst at LifeByte, promoted to technical PM within six months. 2021–23: delivered TMGM's loyalty platform. 2024–26: technical PM at STAR X, running 3–5 projects at once. Part-time since 2021: co-founder at XGIMI Australia.", "2019 年悉尼大学计算机科学毕业；2020 年在 LifeByte 做程序分析师，六个月内升任技术项目经理；2021–23 年交付 TMGM 积分平台；2024–26 年在 STAR X 做技术项目经理，同时推进 3–5 个项目；2021 年起兼职联合创办 XGIMI Australia。"), node: "career", next: ["starx","tmgm","xgimi"] },
+  { id: "starx", k: ["star x","starx","crm","distributor","经销商"], a: T("At STAR X I ran 3–5 concurrent projects with teams of 5–10. The headline: a custom automotive CRM for a national distributor, about two months from agreed scope to production, with 1 designer and 3 developers. It's still in daily use.", "在 STAR X，我同时管理 3–5 个项目，团队 5–10 人。代表作是为一家全国性经销商做的定制汽车 CRM：从确定范围到上线约两个月，1 名设计 + 3 名开发，至今仍每天在用。"), node: "starx", next: ["tmgm","estj"] },
+  { id: "tmgm", k: ["tmgm","lifebyte","loyalty","points","积分"], a: T("At LifeByte I delivered TMGM's loyalty and rewards platform in just over three months: points earning, conversion, redemption, inventory and approvals. I found calculation errors and API / front-end mismatches before launch and still launched on schedule. The Jira workflows I designed were used by four PMs and stayed in use after I left.", "在 LifeByte，我用三个多月交付了 TMGM 的积分与奖励平台：积分获取、兑换、商品兑换、库存和审批。上线前我发现了计算错误和接口与前端不一致的问题，仍按期上线。我设计的 Jira 流程四位 PM 都在用，我离开后仍在沿用。"), node: "lifebyte-pm", next: ["starx","strengths"] },
+  { id: "xgimi", k: ["xgimi","co-founder","founder","amazon","jb hi-fi","创始","创业"], a: T("Since 2021, part-time, I'm co-founder and commercial manager at XGIMI Australia: sales channels like Amazon and JB Hi-Fi, work with Harvey Norman, and inventory and channel plans with headquarters in China. It gives me the commercial view: margins, stock and customers.", "2021 年起我兼职担任 XGIMI Australia 联合创始人和商务经理：负责 Amazon、JB Hi-Fi 等渠道，与 Harvey Norman 合作，并和中国总部协调库存与渠道计划。这让我从利润、库存和客户的角度看业务。"), node: "xgimi", next: ["career","languages"] },
+  { id: "strengths", k: ["strength","good at","skill","强项","优势","擅长","能力"], a: T("Three things: logical analysis (break rules into parts that can be checked), communication and coordination (one shared understanding across sales, risk, devs and design), and delivery (fix the scope, line up the team, hold the date). Each has a STAR story on the map.", "三件事：逻辑分析（把规则拆成能核对的部分）、沟通协调（让销售、风控、开发、设计读到同一份理解）、交付（锁范围、带团队、守日期）。导图里每项都有 STAR 案例。"), node: "strengths", next: ["estj","ai"] },
+  { id: "estj", k: ["estj","mbti","personality","性格","人格"], a: T("Self-described ESTJ. Translation: there will be a plan. E keeps people talking, S keeps requirements concrete, T keeps trade-offs honest, J keeps owners and dates clear. Open the ESTJ branch to see where each one shows up at work.", "自评 ESTJ，翻译一下：一定会有计划。E 让大家保持沟通，S 让需求具体，T 让取舍诚实，J 让负责人和日期清楚。展开 ESTJ 分支能看到每个字母在工作里怎么体现。"), node: "mbti", next: ["e","s"] },
+  { id: "e", k: ["extravert","extrovert","外向"," e "], a: T("E: I'm energised by working with people. At work that means clients, developers and business teams keep talking, so problems surface early. At STAR X I brought in a client through my own network and led the first demo.", "E：和人一起工作让我更有能量。在职场上，这意味着客户、开发和业务团队一直在沟通，问题能更早暴露。在 STAR X，我通过个人人脉引入客户，并负责首次演示。"), node: "m-e", next: ["s","estj"] },
+  { id: "s", k: ["sensing","detail","细节","实感"," s "], a: T("S: I trust facts and details. As a PM that keeps requirements concrete: real rules, real numbers, testable criteria. It's how I caught calculation errors before the TMGM launch.", "S：我相信事实和细节。做 PM 时，这让需求保持具体：真实规则、真实数字、可测试的标准。我就是这样在 TMGM 上线前发现了计算错误。"), node: "m-s", next: ["estj","tmgm"] },
+  { id: "languages", k: ["language","japanese","日语","日本","english","mandarin","chinese","语言","英语","中文","普通话"], a: T("English and Mandarin, both fluent. Japanese: conversational. 日本語で日常会話ができます。", "英语和普通话都流利，日语可以日常交流。日本語で日常会話ができます。"), node: "langs", next: ["certs","contact"] },
+  { id: "certs", k: ["cert","psm","pmp","google","scrum","证书","认证"], a: T("PSM II (Scrum.org, Nov 2026), Google AI Professional Certificate (17 Nov 2026), and PMP in progress. The verify links are on the map.", "PSM II（Scrum.org，2026 年 11 月）、Google AI 专业证书（2026 年 11 月 17 日），PMP 正在考。导图里有验证链接。"), node: "certs", next: ["languages","ai"] },
+  { id: "ai", k: ["ai","assistant","project","meeting","claude","whisper","作品","项目","助手","会议"], a: T("My AI work is the AI Meeting & Delivery Assistant: it turns a bilingual meeting into requirements, a Confluence page, Jira issues and owner emails, with a person approving each step. Honestly: 42 automated tests pass and local Whisper transcription is verified; Jira and Confluence are connected read-only; Claude and Gmail aren't run live yet.", "我的 AI 作品是 AI 会议与交付助手：把双语会议整理成需求、Confluence 页面、Jira 工单和负责人邮件，每一步都由人审批。实话实说：42 项自动化测试通过，本地 Whisper 转写已验证；Jira 和 Confluence 已连接只读；Claude 和 Gmail 还没真实运行。"), node: "ai", next: ["trailer","contact"] },
+  { id: "trailer", k: ["trailer","video","demo","宣传片","视频","演示"], a: T("There's a 61-second trailer on the AI branch, and the full project page has the demo and the 9-chapter walkthrough.", "AI 分支里有一支 61 秒的宣传片，项目详情页有演示和 9 章完整流程。"), node: "ai-trailer", next: ["ai","contact"] },
+  { id: "contact", k: ["contact","email","linkedin","reach","联系","邮箱","领英"], a: T("LinkedIn: linkedin.com/in/zhen-jia-pm · Email: jiazhen8023@gmail.com. I'm in Sydney and open to remote.", "LinkedIn：linkedin.com/in/zhen-jia-pm · 邮箱：jiazhen8023@gmail.com。我在悉尼，也可以远程。"), node: "contact", next: ["career","ai"] },
+  { id: "hi", k: ["hi","hello","hey","你好","嗨","哈喽"], a: T("Hi! Nice to meet you. What brings you here?", "你好！很高兴认识你。你是来做什么的呢？"), next: ["hire","ai","career"] },
+  { id: "thanks", k: ["thank","thx","谢谢","感谢"], a: T("Thank you for stopping by! If you'd like to talk properly, LinkedIn is the fastest way to reach me.", "谢谢你来看看！想正式聊聊的话，LinkedIn 是最快联系到我的方式。"), next: ["contact"] }
+];
+INTENTS[0].id = "hire";
+const CHIP = { hire: T("I'm hiring a TPM","我在招 TPM"), career: T("Your career?","你的经历？"), starx: T("STAR X?","STAR X 做了什么？"), tmgm: T("The TMGM project?","TMGM 项目？"), xgimi: T("XGIMI?","XGIMI？"), strengths: T("Your strengths?","你的强项？"), estj: T("Why ESTJ?","为什么是 ESTJ？"), e: T("What does E bring?","E 带来什么？"), s: T("Why S helps a PM?","S 对 PM 有什么用？"), languages: T("Languages?","会哪些语言？"), certs: T("Certificates?","有哪些证书？"), ai: T("Your AI project?","你的 AI 作品？"), trailer: T("Show the trailer","看宣传片"), contact: T("How to reach you?","怎么联系你？") };
+const byIntent = Object.fromEntries(INTENTS.map((x) => [x.id, x]));
+const log = $("log"), chips = $("chips"), chat = $("chat");
+function addMsg(text, who, node) {
+  const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
+  if (node && byId[node]) { const b = document.createElement("button"); b.type = "button"; b.className = "act"; b.textContent = UI[lang].show; b.addEventListener("click", () => showOnMap(node)); m.appendChild(document.createElement("br")); m.appendChild(b); }
+  log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
+}
+function setChips(ids) { chips.innerHTML = ids.filter((i) => CHIP[i]).map((i) => `<button type="button" data-i="${i}">${esc(L(CHIP[i]))}</button>`).join(""); }
+function reply(intent) {
+  const t = document.createElement("div"); t.className = "msg bot"; t.innerHTML = '<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
+  setTimeout(() => { t.remove(); addMsg(L(intent.a), "bot", intent.node); setChips(intent.next || []); }, reduce.matches ? 0 : 650);
+}
+function ask(text) {
+  addMsg(text, "me");
+  const q = " " + text.toLowerCase() + " ";
+  let best = null, score = 0;
+  const escRe = (x) => x.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&");
+  const hit = (w) => /^[a-z .-]+$/.test(w.trim()) ? new RegExp("(^|[^a-z])" + escRe(w.trim()) + "([^a-z]|$)").test(q) : q.includes(w);
+  INTENTS.forEach((x) => { const s = x.k.reduce((a, w) => a + (hit(w) ? w.trim().length : 0), 0); if (s > score) { score = s; best = x; } });
+  reply(best || { a: T("I only know what's in my verified profile. Try one of these:", "我只知道已核实资料里的内容，试试这些问题："), next: ["career","strengths","estj","ai","languages","contact"] });
+}
+chips.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const x = byIntent[b.dataset.i]; if (b.dataset.i === "trailer") { chat.close(); openTrailer(); return; } addMsg(b.textContent, "me"); reply(x); });
+$("ask").addEventListener("submit", (e) => { e.preventDefault(); const v = $("q").value.trim(); if (!v) return; $("q").value = ""; ask(v); });
+$("openChat").addEventListener("click", () => {
+  chat.showModal();
+  if (!log.children.length) {
+    addMsg(lang === "zh" ? "你好，我是 Zhen 的 AI 分身。可以问我关于工作、经历、ESTJ、语言或 AI 作品的问题。" : "Hi, I'm Zhen's AI avatar. Ask me about my work, my career, ESTJ, languages or my AI project.", "bot");
+    setTimeout(() => { addMsg(lang === "zh" ? "先问你一句：你今天来是为了什么？" : "First, a question for you: what brings you here today?", "bot"); setChips(["hire","ai","career","languages"]); }, reduce.matches ? 0 : 500);
+  }
+  $("q").placeholder = UI[lang].q; $("q").focus();
+});
+function showOnMap(id) {
+  chat.close();
+  const path = []; for (let n = byId[id]; n; n = n.parent) path.unshift(n.id);
+  path.slice(0, -1).forEach((pid) => { const p = byId[pid]; (p.parent ? p.parent.children : []).forEach((s) => s.id !== pid && collapse(s.id)); expanded.add(pid); });
+  select(id); relayout(id); setTimeout(() => els[id]?.focus({ preventScroll: true }), reduce.matches ? 0 : 650);
+}
+
+// ---------- language + boot ----------
 function renderStatic() {
   const u = UI[lang];
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  document.querySelectorAll("[data-t]").forEach((el) => { const v = u[el.dataset.t]; if (v != null) { if (el.dataset.t === "brand") el.innerHTML = v; else el.textContent = v; } });
+  document.querySelectorAll("[data-t]").forEach((el) => { const v = u[el.dataset.t]; if (v != null) el.textContent = v; });
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  $("rootLede").textContent = L(P.lede);
-  $("pillars").innerHTML = u.pillars.map((p, i) => `<span class="${i === 3 ? "ai" : ""}">${esc(p)}</span>`).join("");
-  $("credit").textContent = L(P.credit);
-  $("nodes").innerHTML = NODES.map((n) => {
-    const [title, line] = u.nodes[n.id];
-    return `<button type="button" class="node${n.id === "ai" ? " ai" : ""}" id="n-${n.id}" data-id="${n.id}" aria-controls="panel" aria-expanded="false">
-      <div class="k"><span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true">${ICONS[n.id]}</svg></span>${esc(u.tags[n.id])}</div>
-      <h2>${esc(title)}</h2><p>${esc(line)}</p>
-      <div class="chips">${chipsFor(n.id).map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div></button>`;
-  }).join("");
-  document.querySelectorAll(".node").forEach((b) => b.addEventListener("click", () => go(b.dataset.id)));
-  layout();
-  if (current) { openDetail(current, false); }
+  $("q").placeholder = u.q;
 }
-
-// Desktop layout: place cards and draw forked bezier connectors from the root's ports.
-function layout() {
-  const W = canvas.clientWidth;
-  if (phone.matches) { wires.innerHTML = ""; canvas.style.height = ""; return; }
-  const root = $("root"), rw = root.offsetWidth, rh = root.offsetHeight;
-  const rx = (W - rw) / 2;
-  root.style.left = rx + "px";
-  // Stack each column by the cards' real heights, evenly spaced; grow the canvas if a column needs more room.
-  const pos = {}, pad = 18, minGap = 14;
-  let need = 0;
-  for (const side of ["L", "R"]) {
-    const col = NODES.filter((n) => n.side === side).map((n) => $("n-" + n.id));
-    need = Math.max(need, col.reduce((a, el) => a + el.offsetHeight, 0) + minGap * (col.length - 1) + pad * 2 + 40);
-  }
-  if (need > canvas.clientHeight + 1) { canvas.style.height = need + "px"; }
-  const H2 = canvas.clientHeight;
-  for (const side of ["L", "R"]) {
-    const col = NODES.filter((n) => n.side === side);
-    const hs = col.map((n) => $("n-" + n.id).offsetHeight), total = hs.reduce((a, b) => a + b, 0);
-    const gap = Math.max(minGap, (H2 - 40 - pad * 2 - total) / (col.length - 1 || 1));
-    let y = pad + Math.max(0, (H2 - 40 - pad * 2 - total - gap * (col.length - 1)) / 2);
-    col.forEach((n, i) => {
-      const el = $("n-" + n.id), w = el.offsetWidth, h = hs[i];
-      const x = side === "L" ? Math.max(16, n.x * W) : Math.min(W - w - 16, n.x * W);
-      el.style.left = x + "px"; el.style.top = y + "px";
-      pos[n.id] = { x, y, w, h, side };
-      y += h + gap;
-    });
-  }
-  root.style.top = (H2 - 40 - rh) / 2 + "px";
-  // Each side: trunk from the root port to a junction, then a fork to every node on that side.
-  const ry = parseFloat(root.style.top), paths = [];
-  for (const side of ["L", "R"]) {
-    const px = side === "L" ? rx : rx + rw, py = ry + rh / 2;
-    const jx = side === "L" ? px - Math.min(70, (rx - 280) * 0.5 + 40) : px + Math.min(70, (W - rx - rw - 280) * 0.5 + 40);
-    paths.push(`<path class="wire" data-side="${side}" d="M${px},${py} L${jx},${py}"/>`);
-    NODES.filter((n) => n.side === side).forEach((n) => {
-      const p = pos[n.id], ex = side === "L" ? p.x + p.w : p.x, ey = p.y + Math.min(46, p.h / 2);
-      const c = (ex - jx) * 0.55;
-      paths.push(`<path class="wire" data-id="${n.id}" d="M${jx},${py} C${jx + c},${py} ${ex - c},${ey} ${ex},${ey}"/><circle class="dot" cx="${ex}" cy="${ey}" r="4.5"/>`);
-    });
-    paths.push(`<circle class="dot" cx="${px}" cy="${py}" r="5"/><circle class="dot" cx="${jx}" cy="${py}" r="3.5"/>`);
-  }
-  wires.setAttribute("viewBox", `0 0 ${W} ${H2}`);
-  wires.innerHTML = paths.join("");
-  if (current) focusGraph(current);
-}
-
-// Focus animation: zoom the map so the chosen node sits in the free area left of the panel.
-function focusGraph(id) {
-  if (phone.matches) { graph.style.transform = ""; return; }
-  const el = $("n-" + id), W = canvas.clientWidth, H = canvas.clientHeight;
-  const free = W - panel.offsetWidth, s = 1.22;
-  const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
-  const tx = Math.min(free / 2, free - (el.offsetWidth * s) / 2 - 20) - cx * s, ty = H / 2 - cy * s;
-  graph.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
-  wires.querySelectorAll(".wire").forEach((w) => w.classList.toggle("on", w.dataset.id === id || w.dataset.side === NODES.find((n) => n.id === id).side && !w.dataset.id));
-}
-
-function section(id) {
-  const u = UI[lang];
-  if (id === "career") {
-    const items = P.experience.map((e) => `<div class="item"><div class="when">${esc(e.period)}</div><div class="what">${esc(e.title)}</div>${e.sub ? `<div class="note">${esc(L(e.sub))}</div>` : ""}<ul>${e.facts.map((f) => `<li>${esc(L(f))}</li>`).join("")}</ul></div>`).join("");
-    return `<div class="tl">${items}</div>`;
-  }
-  if (id === "strengths") {
-    const map = [["analysis",[0,4]],["comm",[1]],["delivery",[2,3]],["ai",[5]]];
-    return map.map(([g, idx]) => `<h3><span class="group">${esc(u.groups[g])}</span></h3>` + idx.map((i) => { const s = P.strengths_star.items[i];
-      return `<div class="card"><h3 style="margin:0 0 8px">${esc(L(s.title))}</h3><div class="star"><b>${esc(u.star[0])}</b><span>${esc(L(s.situation))}</span><b>${esc(u.star[1])}</b><span>${esc(L(s.action))}</span><b>${esc(u.star[2])}</b><span>${esc(L(s.result))}</span></div></div>`; }).join("")).join("");
-  }
-  if (id === "work") {
-    return `<div class="grid2">${P.how_i_work.principles.map((p) => `<div class="card"><h3 style="margin:0 0 4px">${esc(L(p.title))}</h3><div>${esc(L(p.text))}</div></div>`).join("")}</div>
-      <h3>${esc(u.estjTitle)}</h3><div class="card"><p style="margin:0 0 8px;font-weight:600">${esc(L(P.estj.heading))}</p><ul>${P.estj.traits.map((t) => `<li>${esc(L(t))}</li>`).join("")}</ul><p class="cap" style="margin:8px 0 0">${esc(L(P.estj.note))}</p></div>`;
-  }
-  if (id === "growth") {
-    const roots = exp("roots");
-    const certs = P.certifications.map((c) => `<div class="card"><h3 style="margin:0 0 4px">${esc(c.name)}</h3><div>${c.verify ? `${esc(c.date)} · <a href="${esc(c.verify)}" rel="noopener" target="_blank">${lang === "zh" ? "验证" : "Verify"}</a>` : esc(L(c.status))}</div></div>`).join("");
-    return `<h3 style="margin-top:0">${esc(u.certs)}</h3><div class="grid2">${certs}</div>
-      <h3>${esc(u.edu)}</h3><ul><li>${esc(L(roots.facts[0]))}</li><li>${esc(L(roots.facts[1]))}</li></ul>
-      <h3>${esc(u.tools)}</h3><ul><li>${esc(L(roots.facts[2]))}</li></ul>
-      <h3>${esc(u.learning)}</h3><ul>${u.learn.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-  }
-  if (id === "ai") {
-    const a = exp("ai-practice");
-    return `<p style="margin-top:0">${esc(L(a.facts[0]))}</p>
-      <div class="player" id="player"><video id="trailer" preload="none" playsinline controls poster="media/amda-trailer-poster.webp" aria-label="${esc(u.watch)}"><source src="media/amda-release-61s-v3.mp4" type="video/mp4" /></video>
-        <button type="button" class="play" id="playBtn"><span><i aria-hidden="true"></i>${esc(u.watch)}</span></button></div>
-      <div class="cap">${esc(u.trailerCap)}</div>
-      <a class="cta" href="projects/ai-meeting-delivery-assistant/index.html">${esc(u.explore)} <span aria-hidden="true">→</span></a>
-      <h3>${lang === "zh" ? "作为项目经理的做法" : "The PM thinking behind it"}</h3>
-      <div class="grid2">${a.points.map((p) => `<div class="card"><b>${esc(L(p.label))}</b><div>${esc(L(p.text))}</div></div>`).join("")}</div>
-      <h3>${esc(u.evidence)}</h3><div class="ev">${u.ev.map(([k, t]) => `<span class="pill ${k}">${esc(u.evLegend[k])}</span><span>${esc(t)}</span>`).join("")}</div>`;
-  }
-  if (id === "contact") {
-    const c = P.contact;
-    return `<p style="margin-top:0;font-size:18px">${esc(L(c.lede))}</p><div class="card contact"><p style="margin:0 0 8px"><a href="${esc(c.linkedin)}" rel="noopener" target="_blank">LinkedIn · zhen-jia-pm</a></p>
-      <p style="margin:0">${esc(u.emailLabel)}: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div><p class="cap">${esc(L(P.location_languages_type))}</p>`;
-  }
-  return "";
-}
-
-function openDetail(id, moveFocus = true) {
-  const u = UI[lang], [title, line] = u.nodes[id];
-  current = id;
-  pbody.innerHTML = `<h2 id="pTitle">${esc(title)}</h2><p class="sub">${esc(id === "contact" ? L(P.contact.heading) : line)}</p>` + section(id);
-  $("crumb").textContent = `Zhen Jia / ${title}`;
-  panel.hidden = false;
-  requestAnimationFrame(() => { panel.classList.add("open"); canvas.classList.add("focus"); focusGraph(id); });
-  document.querySelectorAll(".node").forEach((b) => { const on = b.dataset.id === id; b.classList.toggle("sel", on); b.setAttribute("aria-expanded", String(on)); if (!phone.matches) b.tabIndex = on ? 0 : -1; });
-  document.body.classList.toggle("sheet", phone.matches);
-  const btn = $("playBtn");
-  if (btn) btn.addEventListener("click", () => { const v = $("trailer"); btn.remove(); v.play().catch(() => {}); v.focus(); });
-  if (moveFocus) setTimeout(() => pbody.focus({ preventScroll: true }), reduce.matches ? 0 : 120);
-  pbody.scrollTop = 0;
-}
-
-function closeDetail() {
-  const v = $("trailer"); if (v) v.pause();
-  current = null;
-  panel.classList.remove("open"); canvas.classList.remove("focus"); graph.style.transform = "";
-  document.body.classList.remove("sheet");
-  wires.querySelectorAll(".wire").forEach((w) => w.classList.remove("on"));
-  document.querySelectorAll(".node").forEach((b) => { b.classList.remove("sel"); b.setAttribute("aria-expanded", "false"); b.tabIndex = 0; });
-  setTimeout(() => { if (!current) panel.hidden = true; }, reduce.matches ? 0 : 560);
-  if (lastNode) $("n-" + lastNode)?.focus();
-}
-
-// Routing: #career etc. so the browser Back button returns to the overview.
-const IDS = NODES.map((n) => n.id);
-function go(id) {
-  lastNode = id;
-  if (current) { history.replaceState(null, "", "#" + id); openDetail(id); return; }
-  viaClick = true; if (location.hash !== "#" + id) location.hash = id; else openDetail(id);
-}
-function route() { const id = location.hash.slice(1); if (IDS.includes(id)) { lastNode = id; openDetail(id); } else if (current) closeDetail(); }
-$("back").addEventListener("click", () => {
-  if (viaClick && IDS.includes(location.hash.slice(1))) { viaClick = false; history.back(); return; }
-  history.replaceState(null, "", location.pathname + location.search); closeDetail();
-});
-addEventListener("hashchange", route);
-addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && current) { e.preventDefault(); $("back").click(); }
-  if (!current && ["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].includes(e.key) && document.activeElement?.classList.contains("node")) {
-    e.preventDefault(); const i = IDS.indexOf(document.activeElement.dataset.id);
-    const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : e.key === "ArrowRight" ? 3 : -3;
-    $("n-" + IDS[(i + step + IDS.length) % IDS.length]).focus();
-  }
-});
-document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("pr-lang", lang); } catch {} renderStatic(); }));
-const ro = new ResizeObserver(() => layout()); ro.observe(canvas);
-phone.addEventListener("change", () => { graph.style.transform = ""; renderStatic(); });
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("pr-lang", lang); } catch {} renderStatic(); relayout(selected); }));
+let lastPhone = phone.matches, lastW = 0;
+new ResizeObserver(() => { const w = viewport.clientWidth; if (phone.matches && w === lastW) return; lastW = w; if (phone.matches !== lastPhone) { lastPhone = phone.matches; Object.keys(pos).forEach((k) => delete pos[k]); world.style.height = ""; } relayout(selected === "root" ? null : selected, { fit: selected === "root" }); }).observe(viewport);
 renderStatic();
-route();
+select("root");
+relayout(null, { fit: true });
 }
 </script>
 </body>

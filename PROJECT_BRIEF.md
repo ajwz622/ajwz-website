@@ -15,6 +15,7 @@ If this file disagrees with an older document or with git history, this file win
 | ✅ **Kept** | Verified profile content in EN and ZH (`content/profile.*`). |
 | 🆕 **New** | **OpenDesign designs the new website visuals from scratch.** Nothing from the cancelled design should be carried over as a visual starting point. |
 | ✅ **v1 built (2026-12-01)** | Home page as a node map centred on "Zhen Jia · Technical Project Manager". Branches: career, core strengths, how I work (ESTJ), growth & certifications, AI work, contact. The AI node holds the trailer (`assets/app-demo/videos/amda-release-61s-v3.mp4`) and links to `/projects/ai-meeting-delivery-assistant/`, which is the former page moved there unchanged. The AI portrait is used only as a static credit decoration. |
+| ✅ **v2 built (2026-12-01)** | One style across the site: girlish + cyberpunk, "colourful black" (palette from Zhen: ink-violet black `#110E19` ~60 %, blackberry `#302039`, an ice `#83DDEB` / peacock `#43C9A0` / violet `#8068D9` sheen, berry pink `#F394C7` for one cute detail, moonlight `#E3DDEB` text). Mind map in the style of Zhen's node-canvas reference, with multiple levels that unfold step by step. AI avatar chat at the bottom (full-body character, simple scripted Q&A and questions back to the visitor). Japanese is listed among the abilities; the UI stays EN-first with ZH. |
 | ⏸ **Separate decision** | Replacing the live site at https://ajwz.com.au. Until Zhen approves, the old page stays live. |
 
 ## 2. Positioning (confirmed)
