@@ -20,6 +20,7 @@ fs.copyFileSync(pick(path.join(rec, "walkthrough-full.mp4"), path.join(demo, "vi
 fs.copyFileSync(pick(path.join(rec, "walkthrough-markers.json"), path.join(demo, "data/walkthrough-9ch-markers.json")), path.join(here, "src/walkthrough-markers.json"));
 // Narration from voice/tts.py (python voice/tts.py voice/sample-lines.json voice/out/sample)
 const narr = path.join(here, "../voice/out/sample");
+if (!fs.existsSync(path.join(narr, "timings.json"))) throw new Error("Narration missing: run voice/tts.py voice/sample-lines.json voice/out/sample first (all compositions are bundled together)");
 fs.mkdirSync(path.join(here, "public/sample"), { recursive: true });
 for (const f of fs.readdirSync(narr)) fs.copyFileSync(path.join(narr, f), path.join(here, "public/sample", f));
 fs.copyFileSync(path.join(narr, "timings.json"), path.join(here, "src/sample-timings.json"));

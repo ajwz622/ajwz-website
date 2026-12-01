@@ -16,7 +16,7 @@ No earlier chat is needed.
 
 | # | Item | State now | Task |
 |---|---|---|---|
-| 1 | **New website** | **v1 built** on the working branch, not live. Home: `site/index.html`, a node map; nodes open detail panels; EN/ZH; works with keyboard, phone and reduced motion. The AI node has the "Watch the trailer" player and the "Explore the project & demo" link. Project page: `site/projects/ai-meeting-delivery-assistant/`, the former page, unchanged. Waiting for Zhen's review; switching https://ajwz.com.au (merge to `main`) needs approval. | Review v1, then merge |
+| 1 | **New website** | **v1 live** on https://ajwz.com.au since 2026-12-01 (approved by Zhen, merged to `main`). Home: `site/index.html`, a node map with detail panels, EN/ZH, keyboard, phone and reduced-motion support; the AI node has the trailer and links to `/projects/ai-meeting-delivery-assistant/` (the former page). Next: replace the trailer with Zhen's updated version (with sound) when supplied; design iterations. | Iterate on v1 |
 | 2 | **Real AI translation (真实 AI 翻译)** | Claude has **never run**. The 42 s sample has real Whisper output but **mock** translation ("Translation not available"). | §9 task 1 |
 | 3 | **Bella voice for app narration (Bella 配音替换)** | `voice/sample-lines.json` is now set to `af_bella`, but the EN voice-sample video was **not re-rendered** and still has the old `af_heart`. The 42 s STT sample already uses Bella. | §9 task 2 |
 | 4 | **Jira and Confluence real writes (实际写入)** | The real clients only **authenticated and read** (AMDA project, AMDA space, parent page 425985). No issue has been created or updated, and no page published. | §9 task 5 |
@@ -46,7 +46,7 @@ The package unpacks to one folder, called `$ZP` below (for example `~/Projects/z
 | Local path | **`$ZP/ajwz-website`** | **`$ZP/ai-meeting-delivery-assistant`** |
 | GitHub | https://github.com/ajwz622/ajwz-website (public) | https://github.com/ajwz622/ai-meeting-delivery-assistant (private) |
 | Working branch | `claude/fervent-carson-l77ir5` (cleanup done here) | `claude/fervent-carson-l77ir5` |
-| `main` | `8c0beaf`: still the **old** site including the tree. It is deployed and live. | `f4b194a` |
+| `main` | Same as the working branch (website v1, deployed) | `f4b194a` |
 | Uncommitted changes | None | None |
 | Local tools | `$ZP/tools/tts` (Kokoro), `$ZP/tools/whisper` (Whisper); see `MAC_SETUP.md` | — |
 
@@ -63,7 +63,7 @@ The app branch adds `62cb494`, which removes the leftover `portfolio/` folder; i
 
 | What | URL | Note |
 |---|---|---|
-| Live site | https://ajwz.com.au | Old page (cancelled design). It still serves `/preview/tree/`, `/preview/tree3d/` and `/preview/review/` from `main`. These pages disappear once the branch is merged, which needs Zhen's approval. |
+| Live site | https://ajwz.com.au | Website v1 (node map). Project page: https://ajwz.com.au/projects/ai-meeting-delivery-assistant/ . The old `/preview/*` pages are gone. |
 | Deploy | Push to the website `main` | `.github/workflows/pages.yml` runs `node scripts/build-site.cjs`, and the result goes to GitHub Pages |
 | Canva designs used for exports | https://canva.link/cy6sa7ueerp38l8 (sprites, avatar), https://canva.link/gdyly29kbnevx1b (pose originals), https://canva.link/1az10itnxxnyeyb (character sheet) | Export helpers only |
 
